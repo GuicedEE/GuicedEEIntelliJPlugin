@@ -39,6 +39,8 @@ public class GuicedEEProjectWizardData {
         private boolean webReactiveSwagger;
         private boolean webReactiveWebServices;
         private boolean webReactiveHttpProxy;
+        private boolean webReactiveGrpc;
+        private boolean cerial;
 
         // Database sub-options
         private boolean databasePersistence;
@@ -312,6 +314,25 @@ public class GuicedEEProjectWizardData {
             if (webReactiveHttpProxy) {
                 this.webReactive = true;
             }
+        }
+
+        public boolean isWebReactiveGrpc() {
+            return webReactiveGrpc;
+        }
+
+        public void setWebReactiveGrpc(boolean webReactiveGrpc) {
+            this.webReactiveGrpc = webReactiveGrpc;
+            if (webReactiveGrpc) {
+                this.webReactive = true;
+            }
+        }
+
+        public boolean isCerial() {
+            return cerial;
+        }
+
+        public void setCerial(boolean cerial) {
+            this.cerial = cerial;
         }
 
         // Getters and setters for Database sub-options

@@ -52,6 +52,8 @@ intellijPlatform {
       <h3>2.6.0</h3>
       <ul>
         <li>Align generated Maven and Gradle projects with GuicedEE and test BOMs 2.6.0.</li>
+        <li>Generated Maven and Gradle projects can resolve 2.6.0 releases from GuicedEE GitHub Packages while they propagate to Maven Central.</li>
+        <li>Add HTTP Proxy, gRPC, Cerial and MicroProfile Metrics choices from the App Builder.</li>
         <li>Java/Kotlin project selection, 56 Kotlin file templates, mixed-source JPMS Maven/Gradle builds and generated Kotlin tests.</li>
         <li>GuicedEE 2.6.0 adds modular Firebase Admin and Commercetools SDKs with shared modular support libraries.</li>
         <li>Select Firebase Admin and Commercetools independently in the project wizard, with matching Maven/Gradle dependencies and JPMS module names.</li>

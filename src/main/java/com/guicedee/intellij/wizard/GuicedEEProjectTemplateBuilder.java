@@ -21,13 +21,16 @@ import javax.swing.Icon;
 import java.io.File;
 import com.intellij.openapi.application.ApplicationManager;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Collections;
 
 public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
 {
     private static final Icon GUICEDEE_ICON = GuicedIcons.Logo;
+    private static final String LOMBOK_VERSION = "1.18.48";
     private final GuicedEEProjectWizardData myWizardData;
 
     public GuicedEEProjectTemplateBuilder()
@@ -390,7 +393,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
             createTestModuleInfo(moduleTestSrcDir, moduleName, moduleData);
 
             // Create main application class if needed
-            if (moduleData.isWebApplication())
+            if (moduleData.isWebReactive())
             {
                 createWebApplication(moduleSrcDir, moduleData);
             }
@@ -434,6 +437,38 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
         return "        <dependency><groupId>com.guicedee.modules.services</groupId><artifactId>" + artifact + "</artifactId></dependency>\n";
     }
 
+    private static List<String> additionalModuleDependencies(GuicedEEProjectWizardData.ModuleData moduleData) {
+        List<String> dependencies = new ArrayList<>();
+        if (moduleData.isWebReactive() && moduleData.isWebReactiveHttpProxy()) {
+            dependencies.add("io.vertx:vertx-http-proxy");
+        }
+        if (moduleData.isWebReactive() && moduleData.isWebReactiveGrpc()) {
+            dependencies.add("io.vertx:vertx-grpc-server");
+            dependencies.add("io.vertx:vertx-grpc-client");
+            // The gRPC server module requires the codegen API at runtime.
+            dependencies.add("io.vertx:vertx-codegen-api:5.2.3");
+        }
+        if (moduleData.isCerial()) {
+            dependencies.add("com.guicedee:cerial");
+        }
+        return dependencies;
+    }
+
+    private static void appendAdditionalMavenDependencies(StringBuilder dependencies, GuicedEEProjectWizardData.ModuleData moduleData) {
+        for (String coordinate : additionalModuleDependencies(moduleData)) {
+            String[] parts = coordinate.split(":");
+            dependencies.append("""
+                    <dependency>
+                        <groupId>%s</groupId>
+                        <artifactId>%s</artifactId>
+                    """.formatted(parts[0], parts[1]).indent(8));
+            if (parts.length == 3) {
+                dependencies.append("            <version>").append(parts[2]).append("</version>\n");
+            }
+            dependencies.append("        </dependency>\n");
+        }
+    }
+
     private void createPomXml(File baseDir, GuicedEEProjectWizardData.ModuleData moduleData) throws IOException
     {
         Map<String, String> variables = new HashMap<>();
@@ -453,6 +488,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
         dependencies.append("        <dependency>\n");
         dependencies.append("            <groupId>org.projectlombok</groupId>\n");
         dependencies.append("            <artifactId>lombok</artifactId>\n");
+        dependencies.append("            <version>").append(LOMBOK_VERSION).append("</version>\n");
         dependencies.append("        </dependency>\n");
 
         // Web Reactive dependencies
@@ -831,6 +867,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
             }
         }
 
+        appendAdditionalMavenDependencies(dependencies, moduleData);
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin()) dependencies.append(sdkDependency("firebase-admin"));
         if (moduleData.isCloud() && moduleData.isCommercetools()) dependencies.append(sdkDependency("commercetools"));
         if (myWizardData.isNativeImagePackaging()) dependencies.append("""
@@ -1121,6 +1158,17 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
             {
                 requires.append("\trequires io.vertx.httpproxy;\n");
             }
+
+            if (moduleData.isWebReactiveGrpc())
+            {
+                requires.append("\trequires io.vertx.grpc.server;\n");
+                requires.append("\trequires io.vertx.grpc.client;\n");
+            }
+        }
+
+        if (moduleData.isCerial())
+        {
+            requires.append("\trequires transitive com.guicedee.cerial;\n");
         }
 
         // Mail Client requirements
@@ -1229,6 +1277,11 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
         // MicroProfile requirements
         if (moduleData.isMicroProfile())
         {
+            if (moduleData.isMicroProfileMetrics())
+            {
+                requires.append("\trequires transitive com.guicedee.metrics;\n");
+            }
+
             if (moduleData.isMicroProfileHealth())
             {
                 requires.append("\trequires transitive com.guicedee.health;\n");
@@ -2282,6 +2335,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "        <guicedee.version>2.6.0</guicedee.version>\n" +
                 "    </properties>\n" +
                 "\n" +
+                ReleaseRepositories.MAVEN + "\n" +
                 "    <dependencyManagement>\n" +
                 "        <dependencies>\n" +
                 "            <dependency>\n" +
@@ -2702,6 +2756,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
         dependencies.append("        <dependency>\n");
         dependencies.append("            <groupId>org.projectlombok</groupId>\n");
         dependencies.append("            <artifactId>lombok</artifactId>\n");
+        dependencies.append("            <version>").append(LOMBOK_VERSION).append("</version>\n");
         dependencies.append("        </dependency>\n");
 
         // Web Reactive dependencies
@@ -3102,6 +3157,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
             }
         }
 
+        appendAdditionalMavenDependencies(dependencies, moduleData);
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin()) dependencies.append(sdkDependency("firebase-admin"));
         if (moduleData.isCloud() && moduleData.isCommercetools()) dependencies.append(sdkDependency("commercetools"));
         if (myWizardData.isNativeImagePackaging()) dependencies.append("""
@@ -3290,6 +3346,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "\n" +
                 modules.toString() +
                 "\n" +
+                ReleaseRepositories.MAVEN + "\n" +
                 "    <dependencyManagement>\n" +
                 "        <dependencies>\n" +
                 "            <dependency>\n" +
@@ -3566,6 +3623,9 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
      */
     private String buildGradleDependencies(GuicedEEProjectWizardData.ModuleData moduleData) {
         StringBuilder deps = new StringBuilder();
+        for (String coordinate : additionalModuleDependencies(moduleData)) {
+            deps.append("    implementation(\"").append(coordinate).append("\")\n");
+        }
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin()) deps.append("    implementation(\"com.guicedee.modules.services:firebase-admin\")\n");
         if (moduleData.isCloud() && moduleData.isCommercetools()) deps.append("    implementation(\"com.guicedee.modules.services:commercetools\")\n");
         if (myWizardData.isNativeImagePackaging()) {
@@ -3574,8 +3634,8 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
         }
         deps.append("    implementation(\"com.guicedee:inject\")\n");
         deps.append("    implementation(\"com.guicedee:vertx\")\n");
-        deps.append("    compileOnly(\"org.projectlombok:lombok\")\n");
-        deps.append("    annotationProcessor(\"org.projectlombok:lombok\")\n");
+        deps.append("    compileOnly(\"org.projectlombok:lombok:").append(LOMBOK_VERSION).append("\")\n");
+        deps.append("    annotationProcessor(\"org.projectlombok:lombok:").append(LOMBOK_VERSION).append("\")\n");
 
         if (moduleData.isWebReactive()) {
             deps.append("    implementation(\"com.guicedee:web\")\n");
@@ -3649,6 +3709,10 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
         }
 
         deps.append("    testImplementation(\"org.junit.jupiter:junit-jupiter-api\")\n");
+        if (!myWizardData.isKotlin()) {
+            deps.append("    testRuntimeOnly(\"org.junit.jupiter:junit-jupiter-engine\")\n");
+            deps.append("    testRuntimeOnly(\"org.junit.platform:junit-platform-launcher\")\n");
+        }
         if (moduleData.isTestsTestContainers()) {
             deps.append("    testImplementation(\"com.guicedee.modules.services:testcontainers\")\n");
         }
@@ -3672,7 +3736,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "    }\n" +
                 "}\n\n" +
                 "repositories {\n" +
-                "    mavenCentral()\n" +
+                ReleaseRepositories.GRADLE.indent(4) +
                 "}\n\n" +
                 "dependencies {\n" +
                 "    implementation(platform(\"com.guicedee:guicedee-bom:2.6.0\"))\n" +
@@ -3684,6 +3748,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "}\n\n" +
                 "tasks.test {\n" +
                 "    useJUnitPlatform()\n" +
+                "    exclude(\"module-info.class\")\n" +
                 "}\n";
         FileUtil.writeToFile(new File(baseDir, "build.gradle.kts"), buildGradle);
     }
@@ -3709,7 +3774,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "        }\n" +
                 "    }\n\n" +
                 "    repositories {\n" +
-                "        mavenCentral()\n" +
+                ReleaseRepositories.GRADLE.indent(8) +
                 "    }\n\n" +
                 "    dependencies {\n" +
                 "        \"implementation\"(platform(\"com.guicedee:guicedee-bom:2.6.0\"))\n" +
@@ -3720,6 +3785,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "    }\n\n" +
                 "    tasks.withType<Test> {\n" +
                 "        useJUnitPlatform()\n" +
+                "        exclude(\"module-info.class\")\n" +
                 "    }\n" +
                 "}\n";
         FileUtil.writeToFile(new File(baseDir, "build.gradle.kts"), buildGradle);

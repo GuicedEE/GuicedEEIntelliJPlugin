@@ -7,6 +7,7 @@ Full **Google Guice** and **GuicedEE 2.6.0** framework support for IntelliJ IDEA
 ### GuicedEE Framework Support
 
 - **Project creation** — scaffold Java or Kotlin projects targeting JDK 25 with Maven or Gradle BOMs at 2.6.0 and `module-info.java`.
+- **App Builder modules** — select HTTP Proxy, gRPC, Cerial serial-port integration, and MicroProfile Metrics in the wizard.
 - **Cloud SDKs** — independently select Firebase Admin (Auth, Messaging, Firestore) and Commercetools (commerce API and GraphQL client). Maven and Gradle use the BOM-managed `com.guicedee.modules.services` wrappers and preserve `firebase.admin` and `commercetools.sdk.java.api` in JPMS descriptors.
 - **Native image starter** — an opt-in choice beside jlink, for single-module and multi-module Maven/Gradle projects. Generates explicit discovery, reflection metadata providers, dual JPMS/service-file registration, a modular argument-file helper and `NATIVE.md`. The entry point uses SPI discovery; add workload-specific resource/proxy/interceptor metadata and validate the selected integrations with GraalVM for JDK 25.
 - **Application startup** — basic and web entry points use `GuiceApplication.run(Runnable)`, register their JPMS module and enable scanning before injection. The runner awaits asynchronous startup and cleans up failed startup before an unsuccessful process exit.
@@ -116,11 +117,27 @@ The plugin detects conflicting standard and custom scopes marked with `@ScopeAnn
 `javax.inject.Scope`, or `jakarta.inject.Scope`. In GuicedEE projects, the existing lifetime
 inspections also check local request/session scopes on injected fields and constructor parameters.
 
+## Resolving GuicedEE 2.6.0
+
+Generated projects look in Maven Central first. While GuicedEE 2.6.0 is being published to Central, use your GitHub username and a classic personal access token with `read:packages` and access to [GuicedEE Packages](https://github.com/GuicedEE/Packages).
+
+For Maven, merge this server into the `<servers>` section of your user settings (`~/.m2/settings.xml`). Make the two environment variables available to Maven or to the IntelliJ IDEA process that imports the project.
+
+```xml
+<server>
+    <id>github</id>
+    <username>${env.GITHUB_ACTOR}</username>
+    <password>${env.GITHUB_TOKEN}</password>
+</server>
+```
+
+For Gradle, set `GITHUB_ACTOR` and `GITHUB_TOKEN` in the environment, or set `gpr.user` and `gpr.key` in your user Gradle properties (`~/.gradle/gradle.properties`). Gradle adds the GitHub Packages repository when both values are available. Keep the token in your environment or user settings.
+
 ## Compatibility verification
 
 Plugin 2.4.1 replaces the `StdModuleTypes` class removed in IntelliJ IDEA 2026.3,
 uses public PSI APIs, and avoids the scheduled-for-removal `Query.iterator()` API.
-Generated projects use GuicedEE 2.5.0.
+Generated projects use GuicedEE 2.6.0.
 
 Run the tests, build the ZIP and verify against the 2025.2 baseline and
 2026.3 EAP build 263.6800.24 with JDK 21:
@@ -132,7 +149,7 @@ $env:JAVA_HOME = 'C:/Software/jdk/21'
 
 Compatibility problems, deprecated API usage and scheduled-for-removal API usage
 fail verification. Reports are in `build/reports/pluginVerifier`; the upload ZIP
-is `build/distributions/GEEIntelliJPlugin-2.5.0.zip`.
+is `build/distributions/GEEIntelliJPlugin-2.6.0.zip`.
 
 Verified on 14 October 2026 with Plugin Verifier 1.410: both IC-252.28539.33 and
 IU-263.6800.24 report `Compatible`, with no deprecated or scheduled-for-removal

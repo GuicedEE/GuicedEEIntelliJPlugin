@@ -70,6 +70,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
     private JCheckBox myModuleDatabaseCheckBox;
     private JCheckBox myModuleMessagingCheckBox;
     private JCheckBox myModuleCachingCheckBox;
+    private JCheckBox myModuleCerialCheckBox;
     private JCheckBox myModuleMicroProfileCheckBox;
 
     // Web Reactive sub-options
@@ -79,6 +80,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
     private JCheckBox myModuleWebReactiveWebSocketsCheckBox;
     private JCheckBox myModuleWebReactiveSwaggerCheckBox;
     private JCheckBox myModuleWebReactiveWebServicesCheckBox;
+    private JCheckBox myModuleWebReactiveHttpProxyCheckBox;
+    private JCheckBox myModuleWebReactiveGrpcCheckBox;
     private JCheckBox myModuleWebReactiveAuthCheckBox;
     private JPanel myModuleAuthOptionsPanel;
     private JCheckBox myModuleAuthOAuth2CheckBox;
@@ -122,6 +125,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
     private JPanel myModuleMicroProfileOptionsPanel;
     private JCheckBox myModuleMicroProfileHealthCheckBox;
     private JCheckBox myModuleMicroProfileConfigCheckBox;
+    private JCheckBox myModuleMicroProfileMetricsCheckBox;
     private JCheckBox myModuleMicroProfileTelemetryCheckBox;
     private JCheckBox myModuleMicroProfileOpenAPICheckBox;
     private JCheckBox myModuleMicroProfileJwtCheckBox;
@@ -586,6 +590,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myModuleDatabaseCheckBox = new JCheckBox("Database");
         myModuleMessagingCheckBox = new JCheckBox("Messaging");
         myModuleCachingCheckBox = new JCheckBox("Caching");
+        myModuleCerialCheckBox = new JCheckBox("Cerial (Serial Ports)");
         myModuleMicroProfileCheckBox = new JCheckBox("MicroProfile");
 
         // Initialize Web Reactive sub-options
@@ -595,12 +600,16 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myModuleWebReactiveWebSocketsCheckBox = new JCheckBox("Web Sockets");
         myModuleWebReactiveSwaggerCheckBox = new JCheckBox("Swagger");
         myModuleWebReactiveWebServicesCheckBox = new JCheckBox("Web Services");
+        myModuleWebReactiveHttpProxyCheckBox = new JCheckBox("HTTP Proxy");
+        myModuleWebReactiveGrpcCheckBox = new JCheckBox("gRPC");
         myModuleWebReactiveAuthCheckBox = new JCheckBox("Auth");
         myModuleWebReactiveOptionsPanel.add(myModuleWebReactiveRestCheckBox);
         myModuleWebReactiveOptionsPanel.add(myModuleWebReactiveRestClientCheckBox);
         myModuleWebReactiveOptionsPanel.add(myModuleWebReactiveWebSocketsCheckBox);
         myModuleWebReactiveOptionsPanel.add(myModuleWebReactiveSwaggerCheckBox);
         myModuleWebReactiveOptionsPanel.add(myModuleWebReactiveWebServicesCheckBox);
+        myModuleWebReactiveOptionsPanel.add(myModuleWebReactiveHttpProxyCheckBox);
+        myModuleWebReactiveOptionsPanel.add(myModuleWebReactiveGrpcCheckBox);
         myModuleWebReactiveOptionsPanel.add(myModuleWebReactiveAuthCheckBox);
         myModuleWebReactiveOptionsPanel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 0));
         myModuleWebReactiveOptionsPanel.setVisible(false);
@@ -685,11 +694,13 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myModuleMicroProfileOptionsPanel = new JPanel(new GridLayout(0, 2, 5, 5));
         myModuleMicroProfileHealthCheckBox = new JCheckBox("Health");
         myModuleMicroProfileConfigCheckBox = new JCheckBox("Config");
+        myModuleMicroProfileMetricsCheckBox = new JCheckBox("Metrics");
         myModuleMicroProfileTelemetryCheckBox = new JCheckBox("Telemetry");
         myModuleMicroProfileOpenAPICheckBox = new JCheckBox("OpenAPI");
         myModuleMicroProfileJwtCheckBox = new JCheckBox("JWT");
         myModuleMicroProfileOptionsPanel.add(myModuleMicroProfileHealthCheckBox);
         myModuleMicroProfileOptionsPanel.add(myModuleMicroProfileConfigCheckBox);
+        myModuleMicroProfileOptionsPanel.add(myModuleMicroProfileMetricsCheckBox);
         myModuleMicroProfileOptionsPanel.add(myModuleMicroProfileTelemetryCheckBox);
         myModuleMicroProfileOptionsPanel.add(myModuleMicroProfileOpenAPICheckBox);
         myModuleMicroProfileOptionsPanel.add(myModuleMicroProfileJwtCheckBox);
@@ -786,6 +797,10 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
 
         // Add action listeners for main feature groups
         myModuleWebReactiveCheckBox.addActionListener(e -> {
+            if (!myModuleWebReactiveCheckBox.isSelected()) {
+                myModuleWebReactiveHttpProxyCheckBox.setSelected(false);
+                myModuleWebReactiveGrpcCheckBox.setSelected(false);
+            }
             myModuleWebReactiveOptionsPanel.setVisible(myModuleWebReactiveCheckBox.isSelected());
             if (!myModuleWebReactiveCheckBox.isSelected()) {
                 myModuleAuthOptionsPanel.setVisible(false);
@@ -828,6 +843,9 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         });
 
         myModuleMicroProfileCheckBox.addActionListener(e -> {
+            if (!myModuleMicroProfileCheckBox.isSelected()) {
+                myModuleMicroProfileMetricsCheckBox.setSelected(false);
+            }
             myModuleMicroProfileOptionsPanel.setVisible(myModuleMicroProfileCheckBox.isSelected());
             updateSelectedModule();
             revalidateFeaturePanel();
@@ -839,6 +857,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myModuleWebReactiveWebSocketsCheckBox.addActionListener(e -> updateSelectedModule());
         myModuleWebReactiveSwaggerCheckBox.addActionListener(e -> updateSelectedModule());
         myModuleWebReactiveWebServicesCheckBox.addActionListener(e -> updateSelectedModule());
+        myModuleWebReactiveHttpProxyCheckBox.addActionListener(e -> updateSelectedModule());
+        myModuleWebReactiveGrpcCheckBox.addActionListener(e -> updateSelectedModule());
         myModuleWebReactiveAuthCheckBox.addActionListener(e -> {
             myModuleAuthOptionsPanel.setVisible(myModuleWebReactiveAuthCheckBox.isSelected());
             updateSelectedModule();
@@ -894,9 +914,11 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             updateSelectedModule();
         });
         myModuleCachingEhCacheCheckBox.addActionListener(e -> updateSelectedModule());
+        myModuleCerialCheckBox.addActionListener(e -> updateSelectedModule());
 
         myModuleMicroProfileHealthCheckBox.addActionListener(e -> updateSelectedModule());
         myModuleMicroProfileConfigCheckBox.addActionListener(e -> updateSelectedModule());
+        myModuleMicroProfileMetricsCheckBox.addActionListener(e -> updateSelectedModule());
         myModuleMicroProfileTelemetryCheckBox.addActionListener(e -> updateSelectedModule());
         myModuleMicroProfileOpenAPICheckBox.addActionListener(e -> updateSelectedModule());
         myModuleMicroProfileJwtCheckBox.addActionListener(e -> updateSelectedModule());
@@ -946,6 +968,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
                 .addComponent(myModuleMessagingOptionsPanel)
                 .addComponent(myModuleCachingCheckBox)
                 .addComponent(myModuleCachingOptionsPanel)
+                .addComponent(myModuleCerialCheckBox)
                 .addComponent(myModuleMicroProfileCheckBox)
                 .addComponent(myModuleMicroProfileOptionsPanel)
                 .addComponent(myModuleCloudCheckBox)
@@ -998,6 +1021,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
 
             myModuleMessagingCheckBox.setSelected(selectedModule.isMessaging());
             myModuleCachingCheckBox.setSelected(selectedModule.isCaching());
+            myModuleCerialCheckBox.setSelected(selectedModule.isCerial());
             myModuleMicroProfileCheckBox.setSelected(selectedModule.isMicroProfile());
 
             // Set Web Reactive sub-options
@@ -1006,6 +1030,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             myModuleWebReactiveWebSocketsCheckBox.setSelected(selectedModule.isWebReactiveWebSockets());
             myModuleWebReactiveSwaggerCheckBox.setSelected(selectedModule.isWebReactiveSwagger());
             myModuleWebReactiveWebServicesCheckBox.setSelected(selectedModule.isWebReactiveWebServices());
+            myModuleWebReactiveHttpProxyCheckBox.setSelected(selectedModule.isWebReactiveHttpProxy());
+            myModuleWebReactiveGrpcCheckBox.setSelected(selectedModule.isWebReactiveGrpc());
             myModuleWebReactiveAuthCheckBox.setSelected(selectedModule.isAuthProvider());
             myModuleWebReactiveOptionsPanel.setVisible(selectedModule.isWebReactive());
 
@@ -1054,6 +1080,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             // Set MicroProfile sub-options
             myModuleMicroProfileHealthCheckBox.setSelected(selectedModule.isMicroProfileHealth());
             myModuleMicroProfileConfigCheckBox.setSelected(selectedModule.isMicroProfileConfig());
+            myModuleMicroProfileMetricsCheckBox.setSelected(selectedModule.isMicroProfileMetrics());
             myModuleMicroProfileTelemetryCheckBox.setSelected(selectedModule.isMicroProfileTelemetry());
             myModuleMicroProfileOpenAPICheckBox.setSelected(selectedModule.isMicroProfileOpenAPI());
             myModuleMicroProfileJwtCheckBox.setSelected(selectedModule.isMicroProfileJwt());
@@ -1092,6 +1119,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             myModuleDatabaseCheckBox.setSelected(false);
             myModuleMessagingCheckBox.setSelected(false);
             myModuleCachingCheckBox.setSelected(false);
+            myModuleCerialCheckBox.setSelected(false);
             myModuleMicroProfileCheckBox.setSelected(false);
 
             // Clear Web Reactive sub-options
@@ -1100,6 +1128,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             myModuleWebReactiveWebSocketsCheckBox.setSelected(false);
             myModuleWebReactiveSwaggerCheckBox.setSelected(false);
             myModuleWebReactiveWebServicesCheckBox.setSelected(false);
+            myModuleWebReactiveHttpProxyCheckBox.setSelected(false);
+            myModuleWebReactiveGrpcCheckBox.setSelected(false);
             myModuleWebReactiveAuthCheckBox.setSelected(false);
             myModuleWebReactiveOptionsPanel.setVisible(false);
 
@@ -1148,6 +1178,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             // Clear MicroProfile sub-options
             myModuleMicroProfileHealthCheckBox.setSelected(false);
             myModuleMicroProfileConfigCheckBox.setSelected(false);
+            myModuleMicroProfileMetricsCheckBox.setSelected(false);
             myModuleMicroProfileTelemetryCheckBox.setSelected(false);
             myModuleMicroProfileOpenAPICheckBox.setSelected(false);
             myModuleMicroProfileJwtCheckBox.setSelected(false);
@@ -1190,6 +1221,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             selectedModule.setDatabase(myModuleDatabaseCheckBox.isSelected());
             selectedModule.setMessaging(myModuleMessagingCheckBox.isSelected());
             selectedModule.setCaching(myModuleCachingCheckBox.isSelected());
+            selectedModule.setCerial(myModuleCerialCheckBox.isSelected());
             selectedModule.setMicroProfile(myModuleMicroProfileCheckBox.isSelected());
 
             // Update Web Reactive sub-options
@@ -1198,6 +1230,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             selectedModule.setWebReactiveWebSockets(myModuleWebReactiveWebSocketsCheckBox.isSelected());
             selectedModule.setWebReactiveSwagger(myModuleWebReactiveSwaggerCheckBox.isSelected());
             selectedModule.setWebReactiveWebServices(myModuleWebReactiveWebServicesCheckBox.isSelected());
+            selectedModule.setWebReactiveHttpProxy(myModuleWebReactiveHttpProxyCheckBox.isSelected());
+            selectedModule.setWebReactiveGrpc(myModuleWebReactiveGrpcCheckBox.isSelected());
             selectedModule.setAuthProvider(myModuleWebReactiveAuthCheckBox.isSelected());
 
             // Update Auth sub-options
@@ -1238,6 +1272,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             // Update MicroProfile sub-options
             selectedModule.setMicroProfileHealth(myModuleMicroProfileHealthCheckBox.isSelected());
             selectedModule.setMicroProfileConfig(myModuleMicroProfileConfigCheckBox.isSelected());
+            selectedModule.setMicroProfileMetrics(myModuleMicroProfileMetricsCheckBox.isSelected());
             selectedModule.setMicroProfileTelemetry(myModuleMicroProfileTelemetryCheckBox.isSelected());
             selectedModule.setMicroProfileOpenAPI(myModuleMicroProfileOpenAPICheckBox.isSelected());
             selectedModule.setMicroProfileJwt(myModuleMicroProfileJwtCheckBox.isSelected());

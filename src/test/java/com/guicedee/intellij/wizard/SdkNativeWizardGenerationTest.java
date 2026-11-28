@@ -29,6 +29,56 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
         assertTrue(data.getModules().get(0).isCommercetools());
     }
 
+    public void testAppBuilderOptionsPersistAndGenerateForMavenAndGradle() throws Exception {
+        for (boolean gradle : new boolean[]{false, true}) {
+            for (boolean multi : new boolean[]{false, true}) {
+                var builder = new GuicedEEProjectTemplateBuilder();
+                var data = data(builder);
+                var step = new GuicedEEProjectWizardStep(null, data);
+                checkbox(step, "myModuleWebReactiveCheckBox").doClick();
+                checkbox(step, "myModuleWebReactiveHttpProxyCheckBox").doClick();
+                checkbox(step, "myModuleWebReactiveGrpcCheckBox").doClick();
+                checkbox(step, "myModuleCerialCheckBox").doClick();
+                checkbox(step, "myModuleMicroProfileCheckBox").doClick();
+                checkbox(step, "myModuleMicroProfileMetricsCheckBox").doClick();
+                step.updateDataModel();
+                data.setUseGradle(gradle);
+                data.setMultiModuleProject(multi);
+
+                Path root = generate(builder, multi ? "createMultiModuleProject" : "createSingleModuleProject");
+                var module = data.getModules().getFirst();
+                Path app = multi ? root.resolve(module.getArtifactId().replace(data.getArtifactId() + "-", "")) : root;
+                String buildFile = gradle ? "build.gradle.kts" : "pom.xml";
+                String rootBuild = Files.readString(root.resolve(buildFile));
+                String build = Files.readString(app.resolve(buildFile));
+                String descriptor = Files.readString(app.resolve("src/main/java/module-info.java"));
+                for (String dependency : new String[]{"vertx-http-proxy", "vertx-grpc-server", "vertx-grpc-client", "vertx-codegen-api", "cerial", "metrics"}) {
+                    assertTrue(build.contains(dependency));
+                }
+                for (String jpmsModule : new String[]{"io.vertx.httpproxy", "io.vertx.grpc.server", "io.vertx.grpc.client",
+                        "com.guicedee.cerial", "com.guicedee.metrics"}) {
+                    assertTrue(descriptor.contains(jpmsModule + ";"));
+                }
+                Path packageDir = app.resolve("src/main/java").resolve(data.getGroupId().replace('.', '/'));
+                assertTrue(Files.exists(packageDir.resolve("WebApplication.java")));
+                assertTrue(rootBuild.contains("2.6.0"));
+                int central = rootBuild.indexOf(gradle ? "mavenCentral()" : "<id>central</id>");
+                int github = rootBuild.indexOf("https://maven.pkg.github.com/guicedee/packages");
+                assertTrue(central >= 0 && central < github);
+                if (gradle) {
+                    assertTrue(rootBuild.contains("environmentVariable(\"GITHUB_TOKEN\")"));
+                } else {
+                    DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(root.resolve(buildFile).toFile());
+                    assertTrue(rootBuild.contains("<id>github</id>"));
+                    assertTrue(rootBuild.contains("<snapshots><enabled>false</enabled></snapshots>"));
+                }
+                if (multi) {
+                    assertFalse(build.contains("https://maven.pkg.github.com/guicedee/packages"));
+                }
+            }
+        }
+    }
+
     private javax.swing.JCheckBox checkbox(GuicedEEProjectWizardStep step, String name) throws Exception {
         var field = GuicedEEProjectWizardStep.class.getDeclaredField(name);
         field.setAccessible(true);
