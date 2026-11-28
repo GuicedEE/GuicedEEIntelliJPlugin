@@ -262,7 +262,7 @@ public class CreateProviderAction extends AnAction implements DumbAware {
                 String content = new String(pom.contentsToByteArray());
                 if (!content.contains("<artifactId>persistence</artifactId>")) {
                     String depXml = "\n        <dependency>\n"
-                            + "            <groupId>com.guicedee</groupId>\n"
+                            + "            <groupId>guiced.net</groupId>\n"
                             + "            <artifactId>persistence</artifactId>\n"
                             + "        </dependency>";
                     int idx = content.lastIndexOf("</dependencies>");

@@ -3,7 +3,7 @@ plugins {
   id("org.jetbrains.intellij.platform") version "2.5.0"
 }
 
-group = "com.guicedee.intellij"
+group = "guiced.net.intellij"
 version = "2.6.0"
 
 repositories {
@@ -51,8 +51,8 @@ intellijPlatform {
     changeNotes = """
       <h3>2.6.0</h3>
       <ul>
-        <li>Align generated Maven and Gradle projects with GuicedEE and test BOMs 2.6.0.</li>
-        <li>Generated Maven and Gradle projects can resolve 2.6.0 releases from GuicedEE GitHub Packages while they propagate to Maven Central.</li>
+        <li>Generated Maven and Gradle projects import the GuicedEE and test BOMs under the guiced.net group.</li>
+        <li>Generated projects include optional GitHub Packages configuration.</li>
         <li>Add HTTP Proxy, gRPC, Cerial and MicroProfile Metrics choices from the App Builder.</li>
         <li>Java/Kotlin project selection, 56 Kotlin file templates, mixed-source JPMS Maven/Gradle builds and generated Kotlin tests.</li>
         <li>GuicedEE 2.6.0 adds modular Firebase Admin and Commercetools SDKs with shared modular support libraries.</li>

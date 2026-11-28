@@ -62,11 +62,15 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 Path packageDir = app.resolve("src/main/java").resolve(data.getGroupId().replace('.', '/'));
                 assertTrue(Files.exists(packageDir.resolve("WebApplication.java")));
                 assertTrue(rootBuild.contains("2.6.0"));
+                assertTrue(rootBuild.contains(gradle
+                        ? "platform(\"guiced.net:bom:2.6.0\")"
+                        : "<groupId>guiced.net</groupId>\n                <artifactId>bom</artifactId>"));
                 int central = rootBuild.indexOf(gradle ? "mavenCentral()" : "<id>central</id>");
                 int github = rootBuild.indexOf("https://maven.pkg.github.com/guicedee/packages");
                 assertTrue(central >= 0 && central < github);
                 if (gradle) {
                     assertTrue(rootBuild.contains("environmentVariable(\"GITHUB_TOKEN\")"));
+                    assertTrue(rootBuild.contains("includeGroupByRegex(\"guiced[.]net([.].*)?\")"));
                 } else {
                     DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(root.resolve(buildFile).toFile());
                     assertTrue(rootBuild.contains("<id>github</id>"));
@@ -85,6 +89,32 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
         return (javax.swing.JCheckBox) field.get(step);
     }
 
+    public void testAuthProvidersUseVertxArtifactsInMavenAndGradle() throws Exception {
+        for (boolean gradle : new boolean[]{false, true}) {
+            var builder = new GuicedEEProjectTemplateBuilder();
+            var data = data(builder);
+            data.setUseGradle(gradle);
+            var module = data.addModule("Orders", "orders");
+            module.setWebReactive(true);
+            module.setAuthOAuth2(true);
+            module.setAuthAbac(true);
+            module.setAuthOtp(true);
+            module.setAuthPropertyFile(true);
+            module.setAuthLdap(true);
+            module.setAuthHtpasswd(true);
+            module.setAuthHtdigest(true);
+            Path root = generate(builder, "createSingleModuleProject");
+            String build = Files.readString(root.resolve(gradle ? "build.gradle.kts" : "pom.xml"));
+            String descriptor = Files.readString(root.resolve("src/main/java/module-info.java"));
+            for (String provider : new String[]{"oauth2", "abac", "otp", "properties", "ldap", "htpasswd", "htdigest"}) {
+                String artifact = "vertx-auth-" + provider;
+                assertTrue(build.contains(gradle ? "io.vertx:" + artifact
+                        : "<groupId>io.vertx</groupId>\n            <artifactId>" + artifact + "</artifactId>"));
+                assertTrue(descriptor.contains("requires transitive io.vertx.auth." + provider + ";"));
+            }
+        }
+    }
+
     public void testSdkSelectionsAreIndependentInMavenAndGradle() throws Exception {
         for (boolean gradle : new boolean[]{false, true}) {
             for (boolean firebase : new boolean[]{false, true}) {
@@ -100,9 +130,10 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 String descriptor = Files.readString(root.resolve("src/main/java/module-info.java"));
                 assertEquals(firebase, build.contains("firebase-admin"));
                 assertEquals(!firebase, build.contains("commercetools"));
+                assertTrue(build.contains(gradle ? "guiced.net.services:" : "<groupId>guiced.net.services</groupId>"));
                 assertEquals(firebase, descriptor.contains("requires firebase.admin;"));
                 assertEquals(!firebase, descriptor.contains("requires commercetools.sdk.java.api;"));
-                assertFalse(build.contains("com.guicedee:native-image"));
+                assertFalse(build.contains("guiced.net:native-image"));
                 assertFalse(Files.exists(root.resolve("NativeBuild.java")));
                 if (!gradle) DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(root.resolve("pom.xml").toFile());
             }
@@ -143,7 +174,7 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 assertFalse(Files.readString(root.resolve("NATIVE.md")).contains("@ARTIFACT@"));
                 assertTrue(Files.readString(root.resolve("NATIVE.md")).contains("orders/example.orders.Application"));
                 String build = Files.readString(root.resolve(gradle ? "build.gradle.kts" : "pom.xml"));
-                assertTrue(build.contains("native-image"));
+                assertTrue(build.contains(gradle ? "guiced.net:native-image" : "<groupId>guiced.net</groupId><artifactId>native-image</artifactId>"));
                 assertTrue(build.contains("firebase-admin"));
                 assertTrue(build.contains("commercetools"));
                 if (gradle) assertTrue(build.contains("copyNativeDependencies"));

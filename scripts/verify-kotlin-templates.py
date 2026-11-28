@@ -42,7 +42,7 @@ plugins = (resources / 'kotlin-starter/maven-plugins.xml.txt').read_text()
 (out / 'pom.xml').write_text('''<project xmlns="http://maven.apache.org/POM/4.0.0">
 <modelVersion>4.0.0</modelVersion><groupId>fixture</groupId><artifactId>kotlin-templates</artifactId><version>1</version>
 <properties><maven.compiler.release>25</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
-<dependencyManagement><dependencies><dependency><groupId>com.guicedee</groupId><artifactId>guicedee-bom</artifactId><version>2.6.0</version><type>pom</type><scope>import</scope></dependency></dependencies></dependencyManagement>
-<dependencies>''' + ''.join('<dependency><groupId>com.guicedee</groupId><artifactId>' + dep + '</artifactId><version>2.6.0</version></dependency>' for dep in deps) +
+<dependencyManagement><dependencies><dependency><groupId>guiced.net</groupId><artifactId>bom</artifactId><version>2.6.0</version><type>pom</type><scope>import</scope></dependency></dependencies></dependencyManagement>
+<dependencies>''' + ''.join('<dependency><groupId>guiced.net</groupId><artifactId>' + dep + '</artifactId><version>2.6.0</version></dependency>' for dep in deps) +
 '''</dependencies><build><plugins>''' + plugins + '''</plugins></build></project>''')
 print(f'Rendered {len(templates)} Kotlin templates into {out}')

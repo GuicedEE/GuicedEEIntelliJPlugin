@@ -9,7 +9,7 @@ final class ReleaseRepositories {
                         <id>central</id>
                         <url>https://repo.maven.apache.org/maven2</url>
                     </repository>
-                    <!-- While 2.6.0 is on GitHub Packages, set server "github" in ~/.m2/settings.xml with a read:packages token. -->
+                    <!-- To read GuicedEE releases from GitHub Packages, configure server "github" with a read:packages token. -->
                     <repository>
                         <id>github</id>
                         <url>%s</url>
@@ -33,7 +33,10 @@ final class ReleaseRepositories {
                         password = githubToken.get()
                     }
                     mavenContent { releasesOnly() }
-                    content { includeGroupByRegex("com[.]guicedee([.].*)?") }
+                    content {
+                        includeGroupByRegex("guiced[.]net([.].*)?")
+                        includeGroup("com.guicedee.persistence")
+                    }
                 }
             }
             """.formatted(GITHUB_PACKAGES_URL);
