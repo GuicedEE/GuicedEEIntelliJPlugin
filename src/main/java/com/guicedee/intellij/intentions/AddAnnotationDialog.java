@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Dialog for selecting which GuicedEE annotation to add to a package-info file.
+ * Dialog for selecting which Guiced annotation to add to a package-info file.
  */
 public class AddAnnotationDialog extends DialogWrapper {
 
@@ -31,7 +31,7 @@ public class AddAnnotationDialog extends DialogWrapper {
 
     public AddAnnotationDialog(Project project) {
         super(project);
-        setTitle("Add GuicedEE Annotation");
+        setTitle("Add Guiced Annotation");
         init();
     }
 

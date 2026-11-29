@@ -9,8 +9,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Provides run line markers for Guiced EE applications.
- * A Guiced EE Application is identified by having GuiceContext.inject() inside a public static void main method.
+ * Provides run line markers for Guiced applications.
+ * A Guiced Application is identified by having GuiceContext.inject() inside a public static void main method.
  */
 public class GuicedEERunLineMarkerContributor extends RunLineMarkerContributor {
 

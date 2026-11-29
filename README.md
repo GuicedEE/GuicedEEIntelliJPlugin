@@ -1,10 +1,10 @@
 # Guiced — IntelliJ IDEA Plugin
 
-Full **Google Guice** and **GuicedEE 2.7.0-SNAPSHOT** framework support for IntelliJ IDEA 2025.2+.
+Full **Google Guice** and **Guiced 2.7.0-SNAPSHOT** framework support for IntelliJ IDEA 2025.2+.
 
 ## Features
 
-### GuicedEE Framework Support
+### Guiced Framework Support
 
 - **Project creation** — scaffold Java or Kotlin projects targeting JDK 25 with Maven or Gradle BOMs at 2.7.0-SNAPSHOT and `module-info.java`.
 - **App Builder modules** — select HTTP Proxy, gRPC, Cerial serial-port integration, and MicroProfile Metrics in the wizard.
@@ -13,7 +13,7 @@ Full **Google Guice** and **GuicedEE 2.7.0-SNAPSHOT** framework support for Inte
 - **Application startup** — basic and web entry points use `GuiceApplication.run(Runnable)`, register their JPMS module and enable scanning before injection. The runner awaits asynchronous startup and cleans up failed startup before an unsuccessful process exit.
 - **Java 25 compilation** — generated Maven module POMs pin Compiler Plugin 3.15.0; JPMS descriptors require `com.guicedee.guicedinjection` for the application runner.
 - **Explicit clustering** — separate Hazelcast cache-only and Vert.x cluster choices; generate TCP membership, advertised event-bus endpoints and local node examples
-- **File templates** for common GuicedEE components:
+- **File templates** for common Guiced components:
   - Guice Modules
   - Lifecycle Hooks (Pre-Startup, Post-Startup, Pre-Destroy)
   - REST Services (with optional service class and DB session)
@@ -36,7 +36,7 @@ Full **Google Guice** and **GuicedEE 2.7.0-SNAPSHOT** framework support for Inte
     - `@KafkaConnectionOptions`
     - `@Verticle` and `package-info.java` annotations
 - **Entry-point recognition** — methods (and classes) annotated with `@VertxEventDefinition` are treated as framework entry points, so event-bus consumers invoked reflectively by the runtime are never reported as unused
-- **Run configurations** — detect and run GuicedEE applications directly from the gutter
+- **Run configurations** — detect and run Guiced applications directly from the gutter
 
 ### Clustering and WebSocket continuity
 
@@ -70,9 +70,9 @@ bound slow peers and release consumers, groups and connection state. See the web
 - **Intention actions** to move bindings and scopes to class annotations
 - **File templates** for Guice modules, providers, binding annotations, scope annotations, and method interceptors
 
-### GuicedEE guice-core
+### Guiced guice-core
 
-The plugin documents the **GuicedEE guice-core** module — an enhanced, JPMS-ready fork of Google Guice:
+The plugin documents the **Guiced guice-core** module — an enhanced, JPMS-ready fork of Google Guice:
 
 - Full `module-info.java` (`module com.google.guice`) with explicit exports, requires, and uses
 - JDK 25+ compatibility without `--add-opens` hacks
@@ -93,7 +93,7 @@ The plugin documents the **GuicedEE guice-core** module — an enhanced, JPMS-re
 
 ### Local dependency scopes
 
-GuicedEE supports scope annotations on injected constructor parameters and fields:
+Guiced supports scope annotations on injected constructor parameters and fields:
 
 ```java
 @Inject Handler(@RequestScoped RequestState state) { ... }
@@ -114,12 +114,12 @@ Unregistered scopes fail injector creation. Applications own request boundaries 
 context propagation.
 
 The plugin detects conflicting standard and custom scopes marked with `@ScopeAnnotation`,
-`javax.inject.Scope`, or `jakarta.inject.Scope`. In GuicedEE projects, the existing lifetime
+`javax.inject.Scope`, or `jakarta.inject.Scope`. In Guiced projects, the existing lifetime
 inspections also check local request/session scopes on injected fields and constructor parameters.
 
-## Resolving GuicedEE 2.7.0-SNAPSHOT
+## Resolving Guiced 2.7.0-SNAPSHOT
 
-Generated projects import `guiced.net:bom:2.7.0-SNAPSHOT` and configure the [public release repository](https://maven.guiced.net/releases/) and [snapshot repository](https://maven.guiced.net/snapshots/). For an unpublished build, use the Maven repository where you installed the GuicedEE artifacts. The [GitHub Packages](https://github.com/GuicedEE/Packages) fallback accepts a GitHub username and a classic personal access token with `read:packages`.
+Generated projects import `guiced.net:bom:2.7.0-SNAPSHOT` and configure the [public release repository](https://maven.guiced.net/releases/) and [snapshot repository](https://maven.guiced.net/snapshots/). For an unpublished build, use the Maven repository where you installed the Guiced artifacts. The [GitHub Packages](https://github.com/GuicedEE/Packages) fallback accepts a GitHub username and a classic personal access token with `read:packages`.
 
 For Maven, merge this server into the `<servers>` section of your user settings (`~/.m2/settings.xml`). Make the two environment variables available to Maven or to the IntelliJ IDEA process that imports the project.
 
@@ -137,7 +137,7 @@ For Gradle, set `GITHUB_ACTOR` and `GITHUB_TOKEN` in the environment, or set `gp
 
 Plugin 2.4.1 replaces the `StdModuleTypes` class removed in IntelliJ IDEA 2026.3,
 uses public PSI APIs, and avoids the scheduled-for-removal `Query.iterator()` API.
-Generated projects use GuicedEE 2.7.0-SNAPSHOT.
+Generated projects use Guiced 2.7.0-SNAPSHOT.
 
 Run the tests, build the ZIP and verify against the 2025.2 baseline and
 2026.3 EAP build 263.6800.24 with JDK 21:
@@ -168,7 +168,7 @@ See [LICENSE](LICENSE).
 
 Choose **Kotlin** beside Maven/Gradle in the project wizard. Single-module and multi-module projects include
 Kotlin 2.4.21, `guiced.net:kotlin:2.7.0-SNAPSHOT`, Kotlin source/test roots, compiler configuration, and JUnit tests.
-The New GuicedEE File dialog offers Kotlin variants for all 56 class/interface/annotation templates.
+The New Guiced File dialog offers Kotlin variants for all 56 class/interface/annotation templates.
 The nine package-annotation templates remain Java `package-info.java` files; JPMS descriptors and native
 registration/build helpers also remain Java. Kotlin and Java compile into the same named application module.
 Classes and service methods are open where Guice interception may be used.

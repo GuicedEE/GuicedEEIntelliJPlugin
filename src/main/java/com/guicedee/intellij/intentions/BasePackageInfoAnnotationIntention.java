@@ -98,7 +98,7 @@ public abstract class BasePackageInfoAnnotationIntention extends PsiElementBaseI
     @NotNull
     @Override
     public String getFamilyName() {
-        return "GuicedEE";
+        return "Guiced";
     }
 
 }

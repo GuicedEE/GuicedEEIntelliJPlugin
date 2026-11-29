@@ -23,7 +23,7 @@ public final class AnnotationUtils {
       type, GuiceAnnotations.SCOPE_META_ANNOTATIONS, 0);
   }
 
-  /** Local dependency scopes belong to the GuicedEE fork, and only apply to fields and constructors. */
+  /** Local dependency scopes belong to the Guiced fork, and only apply to fields and constructors. */
   public static boolean isLocalScopeInjectionPoint(PsiModifierListOwner owner) {
     if (JavaPsiFacade.getInstance(owner.getProject()).findClass(
         GuiceAnnotations.BIND_SCOPE_PROVIDER, owner.getResolveScope()) == null) {

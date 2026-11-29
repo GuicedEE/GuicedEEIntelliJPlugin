@@ -60,7 +60,7 @@ public class AddRegisteredServiceIntention extends PsiElementBaseIntentionAction
     @NotNull
     @Override
     public String getFamilyName() {
-        return "GuicedEE";
+        return "Guiced";
     }
 }
 

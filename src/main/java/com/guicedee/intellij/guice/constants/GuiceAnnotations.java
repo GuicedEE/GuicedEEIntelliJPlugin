@@ -27,15 +27,15 @@ public final class GuiceAnnotations {
   public static final String ASSISTED = "com.google.inject.assistedinject.Assisted";
   public static final String ASSISTED_INJECT = "com.google.inject.assistedinject.AssistedInject";
 
-  // GuicedEE SPI-driven injection point annotations (registered via InjectionPointProvider)
+  // Guiced SPI-driven injection point annotations (registered via InjectionPointProvider)
   public static final String ENDPOINT = "com.guicedee.rest.client.annotations.Endpoint";
   public static final String CONFIG_PROPERTY = "org.eclipse.microprofile.config.inject.ConfigProperty";
 
-  // GuicedEE Vert.x event-bus consumer annotation. Methods (and classes) annotated with it are
+  // Guiced Vert.x event-bus consumer annotation. Methods (and classes) annotated with it are
   // invoked reflectively by the event bus, so they are framework entry points.
   public static final String VERTX_EVENT_DEFINITION = "com.guicedee.vertx.VertxEventDefinition";
 
-  // GuicedEE Vert.x event-bus publisher. Injected via @Named("address") VertxEventPublisher<T>.
+  // Guiced Vert.x event-bus publisher. Injected via @Named("address") VertxEventPublisher<T>.
   public static final String VERTX_EVENT_PUBLISHER = "com.guicedee.vertx.VertxEventPublisher";
 
   // Scope annotations
@@ -54,7 +54,7 @@ public final class GuiceAnnotations {
 
   /**
    * All annotations that mark injection points — includes standard @Inject variants
-   * plus GuicedEE SPI-driven annotations (@Endpoint, @ConfigProperty).
+   * plus Guiced SPI-driven annotations (@Endpoint, @ConfigProperty).
    */
   public static final Collection<String> INJECTS = List.of(
     INJECT, JAVAX_INJECT, JAKARTA_INJECT, ENDPOINT, CONFIG_PROPERTY
@@ -70,7 +70,7 @@ public final class GuiceAnnotations {
 
   /**
    * Framework entry-point annotations. Methods or classes annotated with these are invoked
-   * reflectively by the GuicedEE runtime (e.g. the Vert.x event bus), so they must not be
+   * reflectively by the Guiced runtime (e.g. the Vert.x event bus), so they must not be
    * reported as unused.
    */
   public static final Collection<String> ENTRY_POINTS = List.of(

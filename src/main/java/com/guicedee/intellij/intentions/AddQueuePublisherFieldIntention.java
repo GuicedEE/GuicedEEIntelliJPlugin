@@ -160,7 +160,7 @@ public class AddQueuePublisherFieldIntention extends PsiElementBaseIntentionActi
     @NotNull
     @Override
     public String getFamilyName() {
-        return "GuicedEE";
+        return "Guiced";
     }
 
     /**

@@ -4,7 +4,7 @@ import com.guicedee.client.services.lifecycle.IGuiceConfigurator;
 import com.guicedee.client.services.IGuiceConfig;
 
 /**
- * A configurator that configures the GuicedEE framework.
+ * A configurator that configures the Guiced framework.
  */
 public class ${NAME} implements IGuiceConfigurator<${NAME}> {
 

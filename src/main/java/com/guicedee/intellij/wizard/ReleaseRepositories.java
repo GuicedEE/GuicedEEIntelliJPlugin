@@ -22,7 +22,7 @@ final class ReleaseRepositories {
                         <releases><enabled>false</enabled></releases>
                         <snapshots><enabled>true</enabled></snapshots>
                     </repository>
-                    <!-- To read GuicedEE snapshots from GitHub Packages, configure server "github" with a read:packages token. -->
+                    <!-- To read Guiced snapshots from GitHub Packages, configure server "github" with a read:packages token. -->
                     <repository>
                         <id>github</id>
                         <url>%s</url>

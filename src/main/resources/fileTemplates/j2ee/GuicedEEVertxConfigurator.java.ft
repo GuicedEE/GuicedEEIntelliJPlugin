@@ -18,7 +18,7 @@ public class ${NAME} implements VertxConfigurator {
     @Override
     public VertxBuilder builder(VertxBuilder builder) {
         // Compose builder extensions without replacing shared VertxOptions.
-        // GuicedEE's Hazelcast module supplies its own enabled cluster manager.
+        // Guiced's Hazelcast module supplies its own enabled cluster manager.
         return builder;
     }
 }

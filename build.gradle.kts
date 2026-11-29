@@ -51,17 +51,17 @@ intellijPlatform {
     changeNotes = """
       <h3>2.6.0</h3>
       <ul>
-        <li>Generated Maven and Gradle projects import the GuicedEE and test BOMs under the guiced.net group.</li>
+        <li>Generated Maven and Gradle projects import the Guiced and test BOMs under the guiced.net group.</li>
         <li>Generated projects include optional GitHub Packages configuration.</li>
         <li>Add HTTP Proxy, gRPC, Cerial and MicroProfile Metrics choices from the App Builder.</li>
         <li>Java/Kotlin project selection, 56 Kotlin file templates, mixed-source JPMS Maven/Gradle builds and generated Kotlin tests.</li>
-        <li>GuicedEE 2.6.0 adds modular Firebase Admin and Commercetools SDKs with shared modular support libraries.</li>
+        <li>Guiced 2.6.0 adds modular Firebase Admin and Commercetools SDKs with shared modular support libraries.</li>
         <li>Select Firebase Admin and Commercetools independently in the project wizard, with matching Maven/Gradle dependencies and JPMS module names.</li>
         <li>Opt-in native-image starter beside jlink: SPI discovery, reflection registration and a modular GraalVM build guide.</li>
       </ul>
       <h3>2.5.0</h3>
       <ul>
-        <li>Generated Maven and Gradle projects target GuicedEE and test BOMs 2.5.0</li>
+        <li>Generated Maven and Gradle projects target Guiced and test BOMs 2.5.0</li>
       </ul>
       <h3>2.4.1</h3>
       <ul>
@@ -69,12 +69,12 @@ intellijPlatform {
         <li>Use public PSI APIs for package lookup and annotation values</li>
         <li>Avoid the scheduled-for-removal Query.iterator API in event-bus publisher navigation</li>
         <li>Use OpenFileDescriptor navigation for newly created providers</li>
-        <li>Generated applications use GuicedEE 2.4.1 with Jackson 3 cloud logging and Hazelcast packaging fixes</li>
+        <li>Generated applications use Guiced 2.4.1 with Jackson 3 cloud logging and Hazelcast packaging fixes</li>
       </ul>
       <h3>2.4.0</h3>
       <ul>
-        <li>Generated single-module and multi-module Maven and Gradle projects use GuicedEE and test BOMs 2.4.0</li>
-        <li>Java 25 baseline with ClassGraph 6.0.0 managed by the GuicedEE BOM</li>
+        <li>Generated single-module and multi-module Maven and Gradle projects use Guiced and test BOMs 2.4.0</li>
+        <li>Java 25 baseline with ClassGraph 6.0.0 managed by the Guiced BOM</li>
         <li>Separate cache-only and clustered Hazelcast options with explicit TCP membership and advertised event-bus endpoints</li>
         <li>Application entry points await asynchronous startup through GuiceApplication.run</li>
         <li>Shared Vert.x options and shutdownSortOrder lifecycle templates</li>
@@ -85,7 +85,7 @@ intellijPlatform {
         <li>Basic and web entry points use GuiceApplication.run with explicit scanning and await asynchronous startup</li>
         <li>Hazelcast cache-only scaffolding and annotation intentions remain unclustered; event-bus options have a dedicated intention</li>
         <li>Vert.x configurator templates compose shared options; destroy hooks use shutdownSortOrder</li>
-        <li>Generated Maven and Gradle projects use GuicedEE and test BOMs 2.3.0, with Vert.x 5.2.1 and Netty 4.2.19.Final managed by the GuicedEE BOM</li>
+        <li>Generated Maven and Gradle projects use Guiced and test BOMs 2.3.0, with Vert.x 5.2.1 and Netty 4.2.19.Final managed by the Guiced BOM</li>
         <li>Single-module and multi-module Maven projects use the Java 25 baseline</li>
         <li>Local dependency scope support for injected constructor parameters and fields</li>
         <li>Scope conflict inspections recognise custom scope annotations; lifetime inspections include local request and session scopes</li>
@@ -94,13 +94,13 @@ intellijPlatform {
       </ul>
       <h3>2.2.0</h3>
       <ul>
-        <li>GuicedEE 2.2.0 baseline — generated projects now reference com.guicedee BOMs 2.2.0 (Vert.x 5.1.5, Jackson 3.2.1, Hibernate ORM 7.4.3)</li>
+        <li>Guiced 2.2.0 baseline — generated projects now reference com.guicedee BOMs 2.2.0 (Vert.x 5.1.5, Jackson 3.2.1, Hibernate ORM 7.4.3)</li>
         <li>GraphQL instrumentation fix — Vert.x future and JSON object adapters now combine through a single ChainedInstrumentation</li>
         <li>GraphQL dependency hygiene — GraphQL-Java's shaded Guava copy stripped and rewired to canonical com.google.common (clean JPMS graph, tracks Guava CVE fixes)</li>
         <li>Telemetry — module now supports 3 new endpoints, with its underlying dependency upgraded to the latest version</li>
         <li>Hibernate ORM 7.4.3 + Hibernate Reactive 4.5.1 — version-locked pair; hibernate-maven-plugin and hibernate-processor pinned to the same ORM build</li>
         <li>Security updates — pgJDBC 42.7.13, SCRAM 3.4, Jackson 3.2.1 and Spring 6.2.19 close four advisories; Bouncy Castle 1.85</li>
-        <li>Deterministic BOM resolution — GuicedEE BOMs no longer emit Maven 4 "Ignored POM import" model problems</li>
+        <li>Deterministic BOM resolution — Guiced BOMs no longer emit Maven 4 "Ignored POM import" model problems</li>
       </ul>
       <h3>2.1.0</h3>
       <ul>
@@ -124,24 +124,24 @@ intellijPlatform {
         <li>Redis Module file template for Vert.x Redis integration</li>
         <li>HTTP Proxy Module file template for Vert.x HttpProxy reverse proxy</li>
         <li>Persistence template updated to use ConnectionBaseInfoFactory</li>
-        <li>Updated GuicedEE brand colour in SVG icons</li>
+        <li>Updated Guiced brand colour in SVG icons</li>
         <li>Removed deprecated Query.forEach(Consumer) usage</li>
       </ul>
       <h3>2.0.0</h3>
       <ul>
-        <li>Merged JetBrains Guice plugin with GuicedEE framework support</li>
+        <li>Merged JetBrains Guice plugin with Guiced framework support</li>
         <li>Full JIT (just-in-time) binding support — click-through navigation for concrete class injection</li>
         <li>Bidirectional gutter navigation between injection points and bound classes</li>
         <li>@Inject fields correctly marked as implicitly used, read, and written</li>
         <li>REST Service creation with optional service class and DB session support</li>
         <li>REST Client template with @Endpoint support</li>
-        <li>Mail Client template for GuicedEE mail module</li>
+        <li>Mail Client template for Guiced mail module</li>
         <li>MicroProfile Health Check template</li>
         <li>Authentication and Authorization Provider templates</li>
         <li>Hazelcast caching support in project wizard</li>
         <li>MicroProfile Config, Health, Metrics, Telemetry, and OpenAPI wizard options</li>
         <li>REST Client checkbox in Web Reactive wizard options</li>
-        <li>GuicedEE guice-core documentation and SPI extension points</li>
+        <li>Guiced guice-core documentation and SPI extension points</li>
         <li>Support for @ImplementedBy and @ProvidedBy navigation</li>
       </ul>
     """.trimIndent()

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Data class to store GuicedEE project wizard settings.
+ * Data class to store Guiced project wizard settings.
  */
 public class GuicedEEProjectWizardData {
 

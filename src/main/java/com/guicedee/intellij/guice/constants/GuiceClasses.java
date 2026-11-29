@@ -12,7 +12,7 @@ public final class GuiceClasses {
   public static final String SCOPED_BINDING_BUILDER = "com.google.inject.binder.ScopedBindingBuilder";
   public static final String LINKED_BINDING_BUILDER = "com.google.inject.binder.LinkedBindingBuilder";
 
-  // GuicedEE IGuiceModule SPI — implementations extend AbstractModule and implement this interface
+  // Guiced IGuiceModule SPI — implementations extend AbstractModule and implement this interface
   public static final String GUICEDEE_ABSTRACT_MODULE = "com.guicedee.client.services.lifecycle.IGuiceModule";
 
   public static final String MATCHERS = "com.google.inject.matcher.Matchers";

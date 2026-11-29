@@ -30,14 +30,14 @@ import java.util.Collection;
 import java.util.Properties;
 
 /**
- * Action group for creating new GuicedEE files from the right-click menu.
- * This action group only appears for projects that meet the criteria for a GuicedEE Application.
+ * Action group for creating new Guiced files from the right-click menu.
+ * This action group only appears for projects that meet the criteria for a Guiced Application.
  */
 public class GuicedEENewFileActionGroup extends DefaultActionGroup implements DumbAware {
     private static final Icon GUICEDEE_ICON = GuicedIcons.Logo;
 
     public GuicedEENewFileActionGroup() {
-        super("GuicedEE", true);
+        super("Guiced", true);
         getTemplatePresentation().setIcon(GUICEDEE_ICON);
 
         // Add action for creating module-info.java and project structure
@@ -260,21 +260,21 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             return;
         }
 
-        // Always show the menu if a directory is selected, regardless of whether it's a GuicedEE Application or not
+        // Always show the menu if a directory is selected, regardless of whether it's a Guiced Application or not
         PsiElement element = e.getData(LangDataKeys.PSI_ELEMENT);
         if (element instanceof PsiDirectory) {
             e.getPresentation().setEnabledAndVisible(true);
             return;
         }
 
-        // For non-directory elements, only show if it's a GuicedEE Application
+        // For non-directory elements, only show if it's a Guiced Application
         boolean isGuicedEEApplication = isGuicedEEApplication(project);
         e.getPresentation().setEnabledAndVisible(isGuicedEEApplication);
     }
 
     /**
-     * Checks if the project is a GuicedEE Application.
-     * A GuicedEE Application is identified by having:
+     * Checks if the project is a Guiced Application.
+     * A Guiced Application is identified by having:
      * 1. A reference to IGuiceContext in the project
      * 2. A reference to Inject in the project
      */
@@ -289,7 +289,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             if (file == null) continue;
             if (file instanceof PsiJavaFile) {
                 String text = file.getText();
-                // Check if the module-info.java file contains references to GuicedEE dependencies
+                // Check if the module-info.java file contains references to Guiced dependencies
                 if (text.contains("requires") && 
                     (text.contains("com.guicedee.client") ||
                      text.contains("com.guicedee.vertx") ||
@@ -299,7 +299,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             }
         }
 
-        // If no module-info.java files with GuicedEE dependencies, check for class existence
+        // If no module-info.java files with Guiced dependencies, check for class existence
         JavaPsiFacade javaPsiFacade = JavaPsiFacade.getInstance(project);
         GlobalSearchScope scope = GlobalSearchScope.projectScope(project);
 
@@ -346,7 +346,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             // Show information dialog with instructions
             Messages.showInfoMessage(project, 
                 "To create or update module-info.java and project structure:\n\n" +
-                "1. Use the GuicedEE Project Wizard to create a new project with the desired features\n" +
+                "1. Use the Guiced Project Wizard to create a new project with the desired features\n" +
                 "2. Copy the generated module-info.java and other files to your project\n" +
                 "3. Modify the files as needed for your project\n\n" +
                 "This approach ensures that all dependencies and configurations are properly set up.",
@@ -361,7 +361,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 return;
             }
 
-            // Only enable for directories and when the project is NOT a GuicedEE Application
+            // Only enable for directories and when the project is NOT a Guiced Application
             PsiElement element = e.getData(LangDataKeys.PSI_ELEMENT);
             boolean isDirectory = element instanceof PsiDirectory;
             boolean isGuicedEEApplication = isGuicedEEApplication(project);
@@ -371,7 +371,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
     }
 
     /**
-     * Dialog for selecting GuicedEE features.
+     * Dialog for selecting Guiced features.
      */
     private static class GuicedEEFeatureDialog extends DialogWrapper {
         private JCheckBox webReactiveCheckBox;
@@ -392,7 +392,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
 
         public GuicedEEFeatureDialog(Project project) {
             super(project);
-            setTitle("Select GuicedEE Features");
+            setTitle("Select Guiced Features");
             moduleData = new GuicedEEProjectWizardData.ModuleData("Default Module", "app");
             init();
         }
@@ -508,7 +508,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
     }
 
     /**
-     * Action for creating a new GuicedEE file from a template.
+     * Action for creating a new Guiced file from a template.
      */
     private static class CreateGuicedEEFileAction extends CreateFileFromTemplateAction {
         private final String templateName;
@@ -1555,7 +1555,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 return;
             }
 
-            // For all other templates, check if it's a GuicedEE Application
+            // For all other templates, check if it's a Guiced Application
             boolean isGuicedEEApplication = isGuicedEEApplication(project);
             if (!isGuicedEEApplication) {
                 e.getPresentation().setEnabledAndVisible(false);

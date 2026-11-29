@@ -14,5 +14,5 @@ try {
     }
     registration.inspectMemberInjection(Class.forName("io.vertx.core.impl.VertxImpl", false, loader));
 } catch (ClassNotFoundException e) {
-    throw new IllegalStateException("GuicedEE bootstrap dependencies are missing from the native module path", e);
+    throw new IllegalStateException("Guiced bootstrap dependencies are missing from the native module path", e);
 }

@@ -142,7 +142,7 @@ public final class GuiceInjectorManager {
       if (abstractModuleClass != null) {
         psiClasses.addAll(ClassInheritorsSearch.search(abstractModuleClass, scope, true).findAll());
       }
-      // Also search for GuicedEE module classes
+      // Also search for Guiced module classes
       final PsiClass guicedeeModuleClass = JavaPsiFacade.getInstance(module.getProject()).findClass(GuiceClasses.GUICEDEE_ABSTRACT_MODULE, scope);
       if (guicedeeModuleClass != null) {
         psiClasses.addAll(ClassInheritorsSearch.search(guicedeeModuleClass, scope, true).findAll());

@@ -21,7 +21,7 @@ import java.awt.*;
 import java.util.List;
 
 /**
- * Dialog shown when creating a new GuicedEE Guice {@code Provider}.
+ * Dialog shown when creating a new Guiced Guice {@code Provider}.
  * <p>
  * Collects the provider class name, the provided type (which may be generic, e.g.
  * {@code com.example.Farm<?>}), whether the provider should participate in

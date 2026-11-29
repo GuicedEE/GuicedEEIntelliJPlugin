@@ -9,7 +9,7 @@ import com.intellij.openapi.project.Project;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Configuration type for Guiced EE applications.
+ * Configuration type for Guiced applications.
  */
 public class GuicedEEApplicationConfigurationType extends ConfigurationTypeBase {
 
@@ -21,7 +21,7 @@ public class GuicedEEApplicationConfigurationType extends ConfigurationTypeBase 
         addFactory(new ConfigurationFactory(this) {
             @Override
             public @NotNull RunConfiguration createTemplateConfiguration(@NotNull Project project) {
-                return new GuicedEEApplicationConfiguration(project, this, "Guiced EE Application");
+                return new GuicedEEApplicationConfiguration(project, this, "Guiced Application");
             }
             
             @Override

@@ -6,7 +6,7 @@ import jakarta.jws.WebService;
  * Implementation of the ${INTERFACE_NAME} SOAP endpoint.
  * <p>
  * This class is discovered automatically via classpath scanning
- * and published by GuicedEE's WebServicePostStartup.
+ * and published by Guiced's WebServicePostStartup.
  */
 @WebService(endpointInterface = "${PACKAGE_NAME}.${INTERFACE_NAME}",
         serviceName = "${INTERFACE_NAME}",

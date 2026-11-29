@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Generates intentional configuration using the built-in GuicedEE cluster manager. */
+/** Generates intentional configuration using the built-in Guiced cluster manager. */
 final class HazelcastProjectSupport {
     private HazelcastProjectSupport() { }
 
@@ -49,7 +49,7 @@ final class HazelcastProjectSupport {
                 and event-bus bind/advertised addresses for another host or deployment.
                 single-instance.env.example disables clustering and starts no member or client.
 
-                The built-in GuicedEE configurator owns the manager; do not create a second one.
+                The built-in Guiced configurator owns the manager; do not create a second one.
                 Configure only one HazelcastServerOptions annotation per assembled application.
                 Dependency selection alone does not activate clustering. Cache-only wizard selection explicitly
                 starts an owned member with clustered=false, without clustering the event bus.

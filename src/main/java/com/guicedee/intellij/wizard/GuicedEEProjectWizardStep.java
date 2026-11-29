@@ -719,7 +719,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myModuleCloudGraphQLCheckBox = new JCheckBox("GraphQL");
         myModuleCloudMCPCheckBox = new JCheckBox("MCP Server");
         myModuleCloudMCPCheckBox.setEnabled(false);
-        myModuleCloudMCPCheckBox.setToolTipText("The MCP server has no buildable Maven artifact in this GuicedEE release.");
+        myModuleCloudMCPCheckBox.setToolTipText("The MCP server has no buildable Maven artifact in this Guiced release.");
         myFirebaseAdminCheckBox = new JCheckBox("Firebase Admin (Auth, Messaging, Firestore)");
         myCommercetoolsCheckBox = new JCheckBox("Commercetools SDK (API + GraphQL client)");
         myModuleCloudOptionsPanel.add(myModuleCloudServiceDiscoveryCheckBox);

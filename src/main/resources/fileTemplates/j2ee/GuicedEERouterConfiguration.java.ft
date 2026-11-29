@@ -15,7 +15,7 @@ public class ${NAME} implements VertxRouterConfigurator<${NAME}> {
         // router.route("/api/example").handler(ctx -> {
         //     ctx.response()
         //        .putHeader("content-type", "application/json")
-        //        .end("{\"message\":\"Hello from GuicedEE!\"}");
+        //        .end("{\"message\":\"Hello from Guiced!\"}");
         // });
         
         return router;

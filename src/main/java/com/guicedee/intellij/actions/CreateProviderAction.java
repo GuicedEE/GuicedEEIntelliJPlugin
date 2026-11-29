@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Creates a new GuicedEE {@code Provider} implementation with a default {@code get()} method.
+ * Creates a new Guiced {@code Provider} implementation with a default {@code get()} method.
  * <p>
  * When the provided type is generic (e.g. {@code Farm<?>}), an explicit
  * {@code bind(new TypeLiteral<Farm<?>>(){}).toProvider(...)} binding is added to the

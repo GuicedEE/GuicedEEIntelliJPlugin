@@ -23,12 +23,12 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * Provides gutter navigation between GuicedEE Vert.x event-bus publishers and consumers.
+ * Provides gutter navigation between Guiced Vert.x event-bus publishers and consumers.
  *
  * <ul>
- *   <li>On a {@code @Named("address") VertxEventPublisher} injection point, the GuicedEE logo
+ *   <li>On a {@code @Named("address") VertxEventPublisher} injection point, the Guiced logo
  *       navigates to the {@code @VertxEventDefinition("address")} consumer(s).</li>
- *   <li>On a {@code @VertxEventDefinition("address")} consumer method/class, the GuicedEE logo
+ *   <li>On a {@code @VertxEventDefinition("address")} consumer method/class, the Guiced logo
  *       navigates to the publisher injection point(s) for that address.</li>
  * </ul>
  *

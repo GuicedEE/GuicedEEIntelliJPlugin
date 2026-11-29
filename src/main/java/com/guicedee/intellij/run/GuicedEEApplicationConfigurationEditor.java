@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
 import javax.swing.*;
 
 /**
- * Editor for Guiced EE application run configurations.
+ * Editor for Guiced application run configurations.
  */
 public class GuicedEEApplicationConfigurationEditor extends SettingsEditor<GuicedEEApplicationConfiguration> {
 

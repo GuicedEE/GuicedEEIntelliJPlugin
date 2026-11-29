@@ -8,7 +8,7 @@ import com.intellij.psi.*;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Produces run configurations for Guiced EE applications.
+ * Produces run configurations for Guiced applications.
  */
 public class GuicedEERunConfigurationProducer extends LazyRunConfigurationProducer<GuicedEEApplicationConfiguration> {
 

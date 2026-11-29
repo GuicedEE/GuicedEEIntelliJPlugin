@@ -10,7 +10,7 @@ import com.intellij.util.IncorrectOperationException;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Provides quick assist functionality for adding GuicedEE annotations to package-info files.
+ * Provides quick assist functionality for adding Guiced annotations to package-info files.
  */
 public class PackageInfoAnnotationIntention extends PsiElementBaseIntentionAction implements IntentionAction {
 
@@ -66,12 +66,12 @@ public class PackageInfoAnnotationIntention extends PsiElementBaseIntentionActio
     @NotNull
     @Override
     public String getText() {
-        return "Add GuicedEE annotations to package-info";
+        return "Add Guiced annotations to package-info";
     }
 
     @NotNull
     @Override
     public String getFamilyName() {
-        return "GuicedEE";
+        return "Guiced";
     }
 }

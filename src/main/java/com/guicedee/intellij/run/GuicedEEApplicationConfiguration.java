@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Run configuration for Guiced EE applications.
+ * Run configuration for Guiced applications.
  */
 public class GuicedEEApplicationConfiguration extends RunConfigurationBase<RunConfigurationOptions> {
 

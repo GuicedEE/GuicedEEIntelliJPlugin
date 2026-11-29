@@ -8,21 +8,21 @@
   <name>Guiced</name>
 
   <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
-  <vendor url="https://guicedee.com">GuicedEE</vendor>
+  <vendor url="https://guicedee.com">Guiced</vendor>
 
   <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
        Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description -->
   <description><![CDATA[
-    <p><b>Guiced </b> is an IntelliJ IDEA plugin based on the JetBrains Guice plugin, providing full Google Guice and GuicedEE 2.7.0-SNAPSHOT framework support for IntelliJ IDEA 2025.2+.</p>
+    <p><b>Guiced </b> is an IntelliJ IDEA plugin based on the JetBrains Guice plugin, providing full Google Guice and Guiced 2.7.0-SNAPSHOT framework support for IntelliJ IDEA 2025.2+.</p>
 
     <p>☕ <b>Support this plugin:</b> <a href="https://patreon.com/GedMarc">Buy me a coffee on Patreon</a></p>
 
-    <h3>GuicedEE Framework Support</h3>
+    <h3>Guiced Framework Support</h3>
     <ul>
-      <li>Create new GuicedEE projects with proper Maven dependencies</li>
+      <li>Create new Guiced projects with proper Maven dependencies</li>
       <li>Generate <code>module-info.java</code> files with required dependencies</li>
       <li>Create service loader implementations</li>
-      <li>Create various GuicedEE component templates:
+      <li>Create various Guiced component templates:
         <ul>
           <li>Guice Modules</li>
           <li>Lifecycle Hooks (Pre-Startup, Post-Startup, Pre-Destroy)</li>
@@ -47,12 +47,12 @@
       <li>Explicit Vert.x clustering wizard option with Hazelcast TCP and advertised event-bus node examples</li>
       <li>Basic and web entry points use GuiceApplication.run with explicit scanning and await asynchronous startup</li>
       <li>Cache-only Hazelcast defaults, EventBusOptions intention, shared-options and shutdown-order templates</li>
-      <li>Identify GuicedEE applications in the Services window</li>
+      <li>Identify Guiced applications in the Services window</li>
       <li>Recognise <code>@VertxEventDefinition</code> methods and classes as framework entry points so event-bus consumers are not flagged as unused</li>
     </ul>
 
-    <h3>GuicedEE guice-core — Enhanced Google Guice</h3>
-    <p><b>Upstream policy:</b> this module tracks Google Guice releases and carries documented GuicedEE extensions for JPMS, annotation SPIs, and local dependency scoping. Local scoping follows the proposal in <a href="https://github.com/google/guice/pull/1949">google/guice#1949</a>.</p>
+    <h3>Guiced guice-core — Enhanced Google Guice</h3>
+    <p><b>Upstream policy:</b> this module tracks Google Guice releases and carries documented Guiced extensions for JPMS, annotation SPIs, and local dependency scoping. Local scoping follows the proposal in <a href="https://github.com/google/guice/pull/1949">google/guice#1949</a>.</p>
     <ul>
       <li><b>Full JPMS module</b> — ships a real <code>module-info.java</code> (<code>module com.google.guice</code>) with explicit <code>exports</code>, <code>requires</code>, and <code>uses</code> directives</li>
       <li><b>JDK 25 compatibility</b> — access-level and reflection fixes so Guice runs cleanly on the module path without <code>--add-opens</code> hacks</li>
@@ -80,7 +80,7 @@
     </table>
 
     <h4>Local scopes on injected dependencies</h4>
-    <p>GuicedEE allows a scope annotation on an injected constructor parameter or field. Locally scoped providers are shared by the consuming constructor or field group, scope annotation, and dependency key. Other consumers remain isolated, and any existing binding scope stays underneath the local wrapper. Method-injection and provider-method parameters retain their existing behavior.</p>
+    <p>Guiced allows a scope annotation on an injected constructor parameter or field. Locally scoped providers are shared by the consuming constructor or field group, scope annotation, and dependency key. Other consumers remain isolated, and any existing binding scope stays underneath the local wrapper. Method-injection and provider-method parameters retain their existing behavior.</p>
     <pre>@Inject Handler(@RequestScoped RequestState state) { ... }
 @Inject @RequestScoped RequestState fieldState;</pre>
     <p>Define custom scopes with runtime retention and <code>@ScopeAnnotation</code>, including <code>PARAMETER</code> and <code>FIELD</code> targets. Bind the concrete annotation to a <code>Scope</code> with <code>Binder.bindScope()</code> or a <code>BindScopeProvider</code>. Register that provider through JPMS <code>provides</code> or <code>META-INF/services</code> on the classpath. An unregistered scope fails injector creation.</p>
@@ -105,7 +105,7 @@
       <li>Navigate between injection points and bindings (explicit <code>bind()</code> and JIT bindings)</li>
       <li>18 Guice-specific inspections for common mistakes</li>
       <li>Intention actions to move bindings and scopes to class annotations</li>
-      <li>Works with both Google Guice and GuicedEE guice-core dependencies</li>
+      <li>Works with both Google Guice and Guiced guice-core dependencies</li>
       <li><b>SPI-driven injection point recognition</b> — fields annotated with <code>@Endpoint</code> (REST Client)
           or <code>@ConfigProperty</code> (MicroProfile Config) are treated as injection points,
           with full implicit usage detection, gutter icons, and click-through navigation</li>
@@ -115,29 +115,29 @@
   <change-notes><![CDATA[
     <h3>2.7.0-SNAPSHOT</h3>
       <ul>
-        <li>Align generated Maven and Gradle projects with GuicedEE and test BOMs 2.6.0.</li>
+        <li>Align generated Maven and Gradle projects with Guiced and test BOMs 2.6.0.</li>
         <li>Generated Maven and Gradle projects use the guiced.net group and include optional GitHub Packages configuration.</li>
         <li>Add HTTP Proxy, gRPC, Cerial and MicroProfile Metrics choices from the App Builder.</li>
         <li>Java/Kotlin project selection, 56 Kotlin file templates, mixed-source JPMS Maven/Gradle builds and generated Kotlin tests.</li>
-        <li>GuicedEE 2.7.0-SNAPSHOT adds modular Firebase Admin and Commercetools SDKs with shared modular support libraries.</li>
+        <li>Guiced 2.7.0-SNAPSHOT adds modular Firebase Admin and Commercetools SDKs with shared modular support libraries.</li>
         <li>Select Firebase Admin and Commercetools independently in the project wizard, with matching Maven/Gradle dependencies and JPMS module names.</li>
         <li>Opt-in native-image starter beside jlink: SPI discovery, reflection registration and a modular GraalVM build guide.</li>
       </ul>
       <h3>2.5.0</h3>
     <ul>
-      <li>Generated Maven and Gradle projects target GuicedEE and test BOMs 2.5.0</li>
+      <li>Generated Maven and Gradle projects target Guiced and test BOMs 2.5.0</li>
     </ul>
     <h3>2.4.1</h3>
     <ul>
-      <li>Generated single-module and multi-module Maven and Gradle projects use GuicedEE and test BOMs 2.4.1</li>
-      <li>Java 25 baseline with ClassGraph 6.0.0 managed by the GuicedEE BOM</li>
+      <li>Generated single-module and multi-module Maven and Gradle projects use Guiced and test BOMs 2.4.1</li>
+      <li>Java 25 baseline with ClassGraph 6.0.0 managed by the Guiced BOM</li>
       <li>Separate cache-only and clustered Hazelcast options with explicit TCP membership and advertised event-bus endpoints</li>
       <li>Application entry points await asynchronous startup through GuiceApplication.run</li>
       <li>Shared Vert.x options and shutdownSortOrder lifecycle templates</li>
     </ul>
     <h3>2.3.0</h3>
     <ul>
-      <li>Generated Maven and Gradle projects use GuicedEE and test BOMs 2.3.0, with Vert.x 5.2.1 and Netty 4.2.19.Final managed by the GuicedEE BOM</li>
+      <li>Generated Maven and Gradle projects use Guiced and test BOMs 2.3.0, with Vert.x 5.2.1 and Netty 4.2.19.Final managed by the Guiced BOM</li>
       <li>Single-module and multi-module Maven projects use the Java 25 baseline</li>
       <li>Local dependency scope support for injected constructor parameters and fields</li>
       <li>Scope conflict inspections recognise custom scope annotations; lifetime inspections include local request and session scopes</li>
@@ -146,7 +146,7 @@
     </ul>
     <h3>2.2.0</h3>
     <ul>
-      <li><b>GuicedEE 2.2.0 baseline</b> — generated projects now reference <code>com.guicedee</code> BOMs
+      <li><b>Guiced 2.2.0 baseline</b> — generated projects now reference <code>com.guicedee</code> BOMs
           <code>2.2.0</code> (Vert.x 5.1.5, Jackson 3.2.1, Hibernate ORM 7.4.3)</li>
       <li><b>GraphQL instrumentation fix</b> — the GraphQL module now combines the Vert.x future and
           JSON object adapters through a single <code>ChainedInstrumentation</code>, so both
@@ -165,7 +165,7 @@
           static metamodels always match the runtime</li>
       <li><b>Security updates</b> — pgJDBC 42.7.13 and SCRAM 3.4 (CVE-2026-54291 / CVE-2026-53712),
           Jackson 3.2.1 (CVE-2026-59889) and Spring 6.2.19 (CVE-2024-22233); Bouncy Castle 1.85</li>
-      <li><b>Deterministic BOM resolution</b> — the GuicedEE BOMs no longer emit Maven 4
+      <li><b>Deterministic BOM resolution</b> — the Guiced BOMs no longer emit Maven 4
           "Ignored POM import" model problems, which previously made dependency versions depend on
           import order and could break Maven project import in the IDE</li>
     </ul>
@@ -195,7 +195,7 @@
   <!-- Extension points defined by the plugin.
        Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
   <extensions defaultExtensionNs="com.intellij">
-    <!-- ========== GuicedEE Extensions ========== -->
+    <!-- ========== Guiced Extensions ========== -->
 
     <!-- Project Template Builder -->
     <moduleBuilder builderClass="com.guicedee.intellij.wizard.GuicedEEProjectTemplateBuilder"
@@ -210,58 +210,58 @@
     <runConfigurationProducer implementation="com.guicedee.intellij.run.GuicedEERunConfigurationProducer"/>
     <runLineMarkerContributor language="JAVA" implementationClass="com.guicedee.intellij.run.GuicedEERunLineMarkerContributor"/>
 
-    <!-- GuicedEE Intentions -->
+    <!-- Guiced Intentions -->
     <intentionAction>
       <className>com.guicedee.intellij.intentions.PackageInfoAnnotationIntention</className>
-      <category>GuicedEE</category>
+      <category>Guiced</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddKafkaConnectionOptionsIntention</className>
-      <category>GuicedEE</category>
+      <category>Guiced</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddHazelcastServerOptionsIntention</className>
-      <category>GuicedEE</category>
+      <category>Guiced</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddEventBusOptionsIntention</className>
-      <category>GuicedEE</category>
+      <category>Guiced</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddHazelcastClientOptionsIntention</className>
-      <category>GuicedEE</category>
+      <category>Guiced</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddQueueExchangeIntention</className>
-      <category>GuicedEE</category>
+      <category>Guiced</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddRabbitConnectionOptionsIntention</className>
-      <category>GuicedEE</category>
+      <category>Guiced</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddVerticleIntention</className>
-      <category>GuicedEE</category>
+      <category>Guiced</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddQueuePublisherFieldIntention</className>
-      <category>GuicedEE</category>
+      <category>Guiced</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddIBMMQConnectionOptionsIntention</className>
-      <category>GuicedEE</category>
+      <category>Guiced</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddServiceRegistryOptionsIntention</className>
-      <category>GuicedEE/Cloud</category>
+      <category>Guiced/Cloud</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddRegisteredServiceIntention</className>
-      <category>GuicedEE/Cloud</category>
+      <category>Guiced/Cloud</category>
     </intentionAction>
     <intentionAction>
       <className>com.guicedee.intellij.intentions.AddAzureContainerAppsIntention</className>
-      <category>GuicedEE/Cloud</category>
+      <category>Guiced/Cloud</category>
     </intentionAction>
 
     <!-- ========== Guice Extensions ========== -->
@@ -368,9 +368,9 @@
   </extensions>
 
   <actions>
-    <!-- GuicedEE New File Action Group -->
+    <!-- Guiced New File Action Group -->
     <group id="GuicedEE.NewFileGroup" class="com.guicedee.intellij.actions.GuicedEENewFileActionGroup"
-           popup="true" text="GuicedEE" description="Create new GuicedEE files"
+           popup="true" text="Guiced" description="Create new Guiced files"
            icon="com.guicedee.intellij.GuicedIcons.Logo">
       <add-to-group group-id="NewGroup" anchor="after" relative-to-action="NewFile"/>
     </group>

@@ -74,7 +74,7 @@ public class GuicedEEFileTemplateProvider implements FileTemplateGroupDescriptor
 
     @Override
     public FileTemplateGroupDescriptor getFileTemplatesDescriptor() {
-        FileTemplateGroupDescriptor group = new FileTemplateGroupDescriptor("GuicedEE", GUICEDEE_ICON);
+        FileTemplateGroupDescriptor group = new FileTemplateGroupDescriptor("Guiced", GUICEDEE_ICON);
 
         group.addTemplate(new FileTemplateDescriptor(GUICE_MODULE_TEMPLATE, GUICEDEE_ICON));
 

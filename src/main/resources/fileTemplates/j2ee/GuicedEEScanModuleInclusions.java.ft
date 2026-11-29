@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Registers modules for scanning in the GuicedEE framework.
+ * Registers modules for scanning in the Guiced framework.
  */
 public class ${NAME} implements IGuiceScanModuleInclusions<${NAME}> {
 

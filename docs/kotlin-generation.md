@@ -1,6 +1,6 @@
 # Kotlin generator validation
 
-Validated locally on 2026-11-16 with GuicedEE 2.7.0-SNAPSHOT artifacts, JDK 25, Maven 4 and Gradle 9.4.1.
+Validated locally on 2026-11-16 with Guiced 2.7.0-SNAPSHOT artifacts, JDK 25, Maven 4 and Gradle 9.4.1.
 The IntelliJ plugin itself builds with its JBR 21 toolchain.
 
 | Generated project | Maven verify | Gradle build |
