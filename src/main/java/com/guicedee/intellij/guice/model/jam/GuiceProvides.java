@@ -12,41 +12,41 @@ import java.util.List;
 import java.util.Set;
 
 public abstract class GuiceProvides<T extends PsiMember> {
-  private final T myPsiElement;
+    private final T myPsiElement;
 
-  protected GuiceProvides(T psiElement) {
-    myPsiElement = psiElement;
-  }
-
-  public T getPsiElement() {
-    return myPsiElement;
-  }
-
-  public abstract List<InjectionPointDescriptor> getInjectionPoints();
-
-  public @NotNull Set<PsiAnnotation> getBindingAnnotations() {
-    return GuiceInjectorManager.getBindingAnnotations(getPsiElement());
-  }
-
-  public abstract @Nullable PsiType getProductType();
-
-  public static final class Method extends GuiceProvides<PsiMethod> {
-    public Method(PsiMethod method) {
-      super(method);
+    protected GuiceProvides(T psiElement) {
+        myPsiElement = psiElement;
     }
 
-    @Override
-    public PsiType getProductType() {
-      return getPsiElement().getReturnType();
+    public T getPsiElement() {
+        return myPsiElement;
     }
 
-    @Override
-    public List<InjectionPointDescriptor> getInjectionPoints() {
-      List<InjectionPointDescriptor> descriptors = new ArrayList<>();
-      for (PsiParameter parameter : getPsiElement().getParameterList().getParameters()) {
-        descriptors.add(new InjectionPointDescriptor(parameter));
-      }
-      return descriptors;
+    public abstract List<InjectionPointDescriptor> getInjectionPoints();
+
+    public @NotNull Set<PsiAnnotation> getBindingAnnotations() {
+        return GuiceInjectorManager.getBindingAnnotations(getPsiElement());
     }
-  }
+
+    public abstract @Nullable PsiType getProductType();
+
+    public static final class Method extends GuiceProvides<PsiMethod> {
+        public Method(PsiMethod method) {
+            super(method);
+        }
+
+        @Override
+        public PsiType getProductType() {
+            return getPsiElement().getReturnType();
+        }
+
+        @Override
+        public List<InjectionPointDescriptor> getInjectionPoints() {
+            List<InjectionPointDescriptor> descriptors = new ArrayList<>();
+            for (PsiParameter parameter : getPsiElement().getParameterList().getParameters()) {
+                descriptors.add(new InjectionPointDescriptor(parameter));
+            }
+            return descriptors;
+        }
+    }
 }

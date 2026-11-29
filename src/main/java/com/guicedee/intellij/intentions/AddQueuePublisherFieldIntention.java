@@ -25,7 +25,8 @@ import java.util.Collection;
 public class AddQueuePublisherFieldIntention extends PsiElementBaseIntentionAction implements IntentionAction {
 
     @Override
-    public void invoke(@NotNull Project project, Editor editor, @NotNull PsiElement element) throws IncorrectOperationException {
+    public void invoke(@NotNull Project project, Editor editor, @NotNull PsiElement element)
+            throws IncorrectOperationException {
         PsiClass psiClass = PsiTreeUtil.getParentOfType(element, PsiClass.class);
         if (psiClass == null) {
             return;
@@ -53,9 +54,9 @@ public class AddQueuePublisherFieldIntention extends PsiElementBaseIntentionActi
         addImportIfNeeded(file, "com.guicedee.rabbit.QueuePublisher");
 
         // Create the field
-        String fieldText = "@Inject\n" +
-                           "    @Named(\"" + queueName + "\")\n" +
-                           "    private QueuePublisher " + getFieldName(queueName) + ";";
+        String fieldText = "@Inject\n" + "    @Named(\""
+                + queueName + "\")\n" + "    private QueuePublisher "
+                + getFieldName(queueName) + ";";
 
         PsiField field = factory.createFieldFromText(fieldText, psiClass);
 
@@ -76,17 +77,16 @@ public class AddQueuePublisherFieldIntention extends PsiElementBaseIntentionActi
 
         // Check if import already exists
         for (PsiImportStatement importStatement : importList.getImportStatements()) {
-            if (importStatement.getQualifiedName() != null && 
-                importStatement.getQualifiedName().equals(qualifiedName)) {
+            if (importStatement.getQualifiedName() != null
+                    && importStatement.getQualifiedName().equals(qualifiedName)) {
                 return; // Import already exists
             }
         }
 
         // Add the import
         PsiElementFactory factory = JavaPsiFacade.getElementFactory(file.getProject());
-        PsiImportStatement importStatement = factory.createImportStatement(
-                JavaPsiFacade.getInstance(file.getProject()).findClass(
-                        qualifiedName, GlobalSearchScope.allScope(file.getProject())));
+        PsiImportStatement importStatement = factory.createImportStatement(JavaPsiFacade.getInstance(file.getProject())
+                .findClass(qualifiedName, GlobalSearchScope.allScope(file.getProject())));
         importList.add(importStatement);
     }
 
@@ -134,8 +134,8 @@ public class AddQueuePublisherFieldIntention extends PsiElementBaseIntentionActi
     private boolean isRabbitMQEnabled(Project project) {
         // Look for module-info.java files
         PsiManager psiManager = PsiManager.getInstance(project);
-        java.util.Collection<com.intellij.openapi.vfs.VirtualFile> moduleInfoVFiles = FilenameIndex.getVirtualFilesByName(
-                "module-info.java", GlobalSearchScope.projectScope(project));
+        java.util.Collection<com.intellij.openapi.vfs.VirtualFile> moduleInfoVFiles =
+                FilenameIndex.getVirtualFilesByName("module-info.java", GlobalSearchScope.projectScope(project));
 
         for (com.intellij.openapi.vfs.VirtualFile vf : moduleInfoVFiles) {
             PsiFile file = psiManager.findFile(vf);

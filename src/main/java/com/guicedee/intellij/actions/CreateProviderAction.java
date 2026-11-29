@@ -85,8 +85,8 @@ public class CreateProviderAction extends AnAction implements DumbAware {
         final PsiClass targetModule = dialog.getSelectedModule();
 
         final String packageName = getPackageName(directory);
-        final String source = buildProviderSource(packageName, providerName, providedType,
-                usePersistence, serviceType, callScope);
+        final String source =
+                buildProviderSource(packageName, providerName, providedType, usePersistence, serviceType, callScope);
 
         WriteCommandAction.runWriteCommandAction(project, "Create Provider", null, () -> {
             try {
@@ -99,7 +99,8 @@ public class CreateProviderAction extends AnAction implements DumbAware {
                 // Add the generic binding to the chosen module
                 if (generic && targetModule != null) {
                     String providerFqn = (packageName == null || packageName.isEmpty())
-                            ? providerName : packageName + "." + providerName;
+                            ? providerName
+                            : packageName + "." + providerName;
                     addGenericBinding(project, targetModule, providedType, providerFqn);
                 }
 
@@ -118,8 +119,13 @@ public class CreateProviderAction extends AnAction implements DumbAware {
 
     // ----- source generation -----
 
-    private String buildProviderSource(String packageName, String providerName, String providedType,
-                                       boolean usePersistence, String serviceType, boolean callScope) {
+    private String buildProviderSource(
+            String packageName,
+            String providerName,
+            String providedType,
+            boolean usePersistence,
+            String serviceType,
+            boolean callScope) {
         StringBuilder out = new StringBuilder(1024);
         if (packageName != null && !packageName.isEmpty()) {
             out.append("package ").append(packageName).append(";\n\n");
@@ -135,13 +141,20 @@ public class CreateProviderAction extends AnAction implements DumbAware {
         if (callScope) {
             out.append("@com.guicedee.client.scopes.CallScope\n");
         }
-        out.append("public class ").append(providerName)
-           .append(" implements com.google.inject.Provider<").append(providedType).append("> {\n\n");
+        out.append("public class ")
+                .append(providerName)
+                .append(" implements com.google.inject.Provider<")
+                .append(providedType)
+                .append("> {\n\n");
 
         boolean hasService = usePersistence && serviceType != null && !serviceType.isEmpty();
         if (hasService) {
             out.append("    @com.google.inject.Inject\n");
-            out.append("    private ").append(serviceType).append(' ').append(serviceFieldName(serviceType)).append(";\n\n");
+            out.append("    private ")
+                    .append(serviceType)
+                    .append(' ')
+                    .append(serviceFieldName(serviceType))
+                    .append(";\n\n");
         }
         if (usePersistence) {
             out.append("    @com.google.inject.Inject\n");
@@ -151,12 +164,19 @@ public class CreateProviderAction extends AnAction implements DumbAware {
         out.append("    @Override\n");
         out.append("    public ").append(providedType).append(" get() {\n");
         if (usePersistence) {
-            out.append("        if (com.guicedee.client.IGuiceContext.instance().isBuildingInjector() || !sessionFactory.isOpen()) {\n");
+            out.append(
+                    "        if (com.guicedee.client.IGuiceContext.instance().isBuildingInjector() || !sessionFactory.isOpen()) {\n");
             out.append("            return null;\n");
             out.append("        }\n");
             out.append("        // TODO: load and return the provided value using the injected ");
-            out.append(hasService ? "service and sessionFactory" : "sessionFactory").append(", e.g.:\n");
-            out.append("        // return sessionFactory.withSession(session -> ").append(hasService ? serviceFieldName(serviceType) + ".load(session)" : "io.smallrye.mutiny.Uni.createFrom().nullItem()").append(")\n");
+            out.append(hasService ? "service and sessionFactory" : "sessionFactory")
+                    .append(", e.g.:\n");
+            out.append("        // return sessionFactory.withSession(session -> ")
+                    .append(
+                            hasService
+                                    ? serviceFieldName(serviceType) + ".load(session)"
+                                    : "io.smallrye.mutiny.Uni.createFrom().nullItem()")
+                    .append(")\n");
             out.append("        //         .await().atMost(java.time.Duration.ofSeconds(5));\n");
             out.append("        return null;\n");
         } else {
@@ -192,16 +212,18 @@ public class CreateProviderAction extends AnAction implements DumbAware {
         try {
             PsiMethod configure = findConfigureMethod(module);
             if (configure == null || configure.getBody() == null) {
-                Messages.showWarningDialog(project,
+                Messages.showWarningDialog(
+                        project,
                         "Could not find a configure() method on module '" + module.getQualifiedName()
                                 + "'. Add the binding manually:\n\n"
-                                + "bind(new TypeLiteral<" + providedType + ">(){}).toProvider(" + providerFqn + ".class);",
+                                + "bind(new TypeLiteral<" + providedType + ">(){}).toProvider(" + providerFqn
+                                + ".class);",
                         "Create Provider");
                 return;
             }
 
-            String bindingText = "bind(new com.google.inject.TypeLiteral<" + providedType + ">(){})"
-                    + ".toProvider(" + providerFqn + ".class);";
+            String bindingText = "bind(new com.google.inject.TypeLiteral<" + providedType + ">(){})" + ".toProvider("
+                    + providerFqn + ".class);";
 
             // Skip if an equivalent binding already exists
             String bodyText = configure.getBody().getText();
@@ -235,12 +257,13 @@ public class CreateProviderAction extends AnAction implements DumbAware {
         GlobalSearchScope scope = GlobalSearchScope.projectScope(project);
         JavaPsiFacade facade = JavaPsiFacade.getInstance(project);
 
-        for (String baseName : new String[]{ABSTRACT_MODULE, GUICEDEE_MODULE}) {
+        for (String baseName : new String[] {ABSTRACT_MODULE, GUICEDEE_MODULE}) {
             PsiClass base = facade.findClass(baseName, GlobalSearchScope.allScope(project));
             if (base == null) {
                 continue;
             }
-            for (PsiClass candidate : ClassInheritorsSearch.search(base, scope, true).findAll()) {
+            for (PsiClass candidate :
+                    ClassInheritorsSearch.search(base, scope, true).findAll()) {
                 if (candidate.isInterface() || candidate.hasModifierProperty(PsiModifier.ABSTRACT)) {
                     continue;
                 }
@@ -284,8 +307,7 @@ public class CreateProviderAction extends AnAction implements DumbAware {
             return;
         }
         String text = moduleInfo.getText();
-        if (text.contains("requires " + moduleName + ";")
-                || text.contains("requires transitive " + moduleName + ";")) {
+        if (text.contains("requires " + moduleName + ";") || text.contains("requires transitive " + moduleName + ";")) {
             return;
         }
         int insertIndex;
@@ -382,10 +404,7 @@ public class CreateProviderAction extends AnAction implements DumbAware {
             file = PsiTreeUtil.getParentOfType(element, PsiFile.class);
         }
         if (file != null && file.getVirtualFile() != null) {
-            new com.intellij.openapi.fileEditor.OpenFileDescriptor(project, file.getVirtualFile())
-                    .navigate(true);
+            new com.intellij.openapi.fileEditor.OpenFileDescriptor(project, file.getVirtualFile()).navigate(true);
         }
     }
 }
-
-

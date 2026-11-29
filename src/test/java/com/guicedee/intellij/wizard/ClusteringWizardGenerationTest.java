@@ -14,11 +14,14 @@ public class ClusteringWizardGenerationTest extends LightJavaCodeInsightFixtureT
         data.setArtifactId("orders");
         var module = new GuicedEEProjectWizardData.ModuleData("Orders", "orders");
         module.setVertxClustering(true);
-        Path root = com.intellij.openapi.util.io.FileUtil.createTempDirectory("clustering-wizard", "test", true).toPath();
+        Path root = com.intellij.openapi.util.io.FileUtil.createTempDirectory("clustering-wizard", "test", true)
+                .toPath();
         Path source = Files.createDirectories(root.resolve("src/main/java"));
         invoke(builder, "createModuleInfo", source, module);
-        assertTrue(Files.readString(source.resolve("module-info.java")).contains("requires transitive com.guicedee.guicedhazelcast"));
-        assertTrue(Files.readString(source.resolve("module-info.java")).contains("requires transitive com.guicedee.guicedinjection"));
+        assertTrue(Files.readString(source.resolve("module-info.java"))
+                .contains("requires transitive com.guicedee.guicedhazelcast"));
+        assertTrue(Files.readString(source.resolve("module-info.java"))
+                .contains("requires transitive com.guicedee.guicedinjection"));
         assertTrue(Files.exists(source.resolve("example/orders/cluster/package-info.java")));
         assertTrue(Files.exists(root.resolve("cluster-a.env.example")));
         invoke(builder, "createPomXml", root, module);
@@ -28,10 +31,11 @@ public class ClusteringWizardGenerationTest extends LightJavaCodeInsightFixtureT
         assertTrue(pom.contains("<artifactId>maven-compiler-plugin</artifactId>"));
         assertTrue(pom.contains("<version>3.15.0</version>"));
         invoke(builder, "createGradleBuildFile", root, module);
-        assertTrue(Files.readString(root.resolve("build.gradle.kts")).contains("implementation(\"guiced.net:hazelcast\")"));
+        assertTrue(Files.readString(root.resolve("build.gradle.kts"))
+                .contains("implementation(\"guiced.net:hazelcast\")"));
         invoke(builder, "createBasicApplication", source, module);
         invoke(builder, "createWebApplication", source, module);
-        for (String name : new String[]{"Application.java", "WebApplication.java"}) {
+        for (String name : new String[] {"Application.java", "WebApplication.java"}) {
             String application = Files.readString(source.resolve("example/orders/" + name));
             assertTrue(application.contains("import com.guicedee.guicedinjection.GuiceApplication;"));
             assertTrue(application.contains("GuiceApplication.run(() -> {"));
@@ -41,10 +45,14 @@ public class ClusteringWizardGenerationTest extends LightJavaCodeInsightFixtureT
         }
     }
 
-    private void invoke(GuicedEEProjectTemplateBuilder builder, String name, Path directory,
-                        GuicedEEProjectWizardData.ModuleData module) throws Exception {
-        var method = GuicedEEProjectTemplateBuilder.class.getDeclaredMethod(name, java.io.File.class,
-                GuicedEEProjectWizardData.ModuleData.class);
+    private void invoke(
+            GuicedEEProjectTemplateBuilder builder,
+            String name,
+            Path directory,
+            GuicedEEProjectWizardData.ModuleData module)
+            throws Exception {
+        var method = GuicedEEProjectTemplateBuilder.class.getDeclaredMethod(
+                name, java.io.File.class, GuicedEEProjectWizardData.ModuleData.class);
         method.setAccessible(true);
         method.invoke(builder, directory.toFile(), module);
     }

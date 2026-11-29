@@ -25,12 +25,14 @@ public class NewGuiceMethodInterceptorAction extends AbstractNewGuiceClassAction
     }
 
     @Override
-    protected void buildDialog(@NotNull Project project, @NotNull PsiDirectory directory,
-                               @NotNull CreateFileFromTemplateDialog.Builder builder) {
-        builder
-          .setTitle(GuiceBundle.message("new.guice.method.interceptor.action.name"))
-          .addKind(GuiceBundle.message("new.guice.method.interceptor.action.name"),
-                   AllIcons.Nodes.Class,
-                   "GuiceNewMethodInterceptor.java");
+    protected void buildDialog(
+            @NotNull Project project,
+            @NotNull PsiDirectory directory,
+            @NotNull CreateFileFromTemplateDialog.Builder builder) {
+        builder.setTitle(GuiceBundle.message("new.guice.method.interceptor.action.name"))
+                .addKind(
+                        GuiceBundle.message("new.guice.method.interceptor.action.name"),
+                        AllIcons.Nodes.Class,
+                        "GuiceNewMethodInterceptor.java");
     }
 }

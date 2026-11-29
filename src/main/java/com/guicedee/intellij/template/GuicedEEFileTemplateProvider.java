@@ -20,7 +20,8 @@ public class GuicedEEFileTemplateProvider implements FileTemplateGroupDescriptor
     public static final String REST_SERVICE_WITH_SESSION_TEMPLATE = "GuicedEERestServiceWithSession.java";
     public static final String REST_SERVICE_IMPL_TEMPLATE = "GuicedEERestServiceImpl.java";
     public static final String REST_SERVICE_IMPL_WITH_SESSION_TEMPLATE = "GuicedEERestServiceImplWithSession.java";
-    public static final String REST_SERVICE_IMPL_WITH_SESSION_PARAM_TEMPLATE = "GuicedEERestServiceImplWithSessionParam.java";
+    public static final String REST_SERVICE_IMPL_WITH_SESSION_PARAM_TEMPLATE =
+            "GuicedEERestServiceImplWithSessionParam.java";
     public static final String REST_CLIENT_TEMPLATE = "GuicedEERestClient.java";
     public static final String PERSISTENCE_MODULE_TEMPLATE = "GuicedEEPersistenceModule.java";
     public static final String WEBSOCKET_CHANNEL_TEMPLATE = "GuicedEEWebSocketChannel.java";

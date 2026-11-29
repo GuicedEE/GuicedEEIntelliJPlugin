@@ -11,28 +11,30 @@ import com.intellij.psi.PsiMethodCallExpression;
 import com.intellij.util.IncorrectOperationException;
 import org.jetbrains.annotations.NotNull;
 
-public final class MoveBindingToClassIntention extends Intention{
+public final class MoveBindingToClassIntention extends Intention {
     @Override
-    public @NotNull String getText(){
+    public @NotNull String getText() {
         return GuiceBundle.message("move.binding.to.class.text");
     }
 
     @Override
-    public @NotNull String getFamilyName(){
+    public @NotNull String getFamilyName() {
         return GuiceBundle.message("move.binding.to.class.family.name");
     }
 
     @Override
-    protected @NotNull PsiElementPredicate getElementPredicate(){
+    protected @NotNull PsiElementPredicate getElementPredicate() {
         return new MoveBindingToClassPredicate();
     }
 
     @Override
-    protected void processIntention(@NotNull PsiElement element) throws IncorrectOperationException{
+    protected void processIntention(@NotNull PsiElement element) throws IncorrectOperationException {
         final PsiMethodCallExpression originalCall = (PsiMethodCallExpression) element;
         final PsiClass implmentingClass = GuiceUtils.findImplementingClassForBinding(originalCall);
         final PsiClass implementedClass = GuiceUtils.findImplementedClassForBinding(originalCall);
-        MutationUtils.addAnnotation(implementedClass, "@com.google.inject.ImplementedBy(" + implmentingClass.getQualifiedName() + ".class)");
+        MutationUtils.addAnnotation(
+                implementedClass,
+                "@com.google.inject.ImplementedBy(" + implmentingClass.getQualifiedName() + ".class)");
         final PsiMethodCallExpression bindingCall = GuiceUtils.findBindingCallForBinding(originalCall);
         final PsiExpression qualifier = bindingCall.getMethodExpression().getQualifierExpression();
 

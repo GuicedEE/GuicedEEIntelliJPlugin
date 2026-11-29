@@ -9,7 +9,8 @@ import java.util.Properties;
 import static org.junit.Assert.*;
 
 public class HazelcastProjectSupportTest {
-    @Rule public TemporaryFolder temporary = new TemporaryFolder();
+    @Rule
+    public TemporaryFolder temporary = new TemporaryFolder();
 
     private GuicedEEProjectWizardData.ModuleData module() {
         return new GuicedEEProjectWizardData.ModuleData("Orders", "orders");
@@ -21,13 +22,15 @@ public class HazelcastProjectSupportTest {
         return path;
     }
 
-    @Test public void incidentalDependencySelectionIsAbsentByDefault() throws Exception {
+    @Test
+    public void incidentalDependencySelectionIsAbsentByDefault() throws Exception {
         Path source = source();
         HazelcastProjectSupport.write(source, "example.orders", module());
         assertFalse(Files.exists(source.resolve("example/orders/cluster/package-info.java")));
     }
 
-    @Test public void cacheOnlyCreatesOwnedMemberWithoutEventBusCluster() throws Exception {
+    @Test
+    public void cacheOnlyCreatesOwnedMemberWithoutEventBusCluster() throws Exception {
         var module = module();
         module.setCachingHazelcast(true);
         Path source = source();
@@ -39,7 +42,8 @@ public class HazelcastProjectSupportTest {
         assertFalse(Files.exists(source.getParent().getParent().getParent().resolve("cluster-a.env.example")));
     }
 
-    @Test public void clusterCreatesSeparateMembershipAndAdvertisedBusEndpoints() throws Exception {
+    @Test
+    public void clusterCreatesSeparateMembershipAndAdvertisedBusEndpoints() throws Exception {
         var module = module();
         module.setVertxClustering(true);
         assertTrue(module.isCachingHazelcast());
@@ -54,7 +58,8 @@ public class HazelcastProjectSupportTest {
         Path root = source.getParent().getParent().getParent();
         for (int node = 1; node <= 2; node++) {
             Properties env = new Properties();
-            try (var reader = Files.newBufferedReader(root.resolve("cluster-" + (node == 1 ? "a" : "b") + ".env.example"))) {
+            try (var reader =
+                    Files.newBufferedReader(root.resolve("cluster-" + (node == 1 ? "a" : "b") + ".env.example"))) {
                 env.load(reader);
             }
             assertEquals("true", env.getProperty("VERTX_CLUSTER_ENABLED"));
@@ -64,11 +69,13 @@ public class HazelcastProjectSupportTest {
             assertEquals("780" + node, env.getProperty("VERTX_EVENTBUS_PORT"));
             assertEquals("780" + node, env.getProperty("VERTX_EVENTBUS_CLUSTER_PUBLIC_PORT"));
         }
-        assertTrue(Files.readString(root.resolve("single-instance.env.example")).contains("VERTX_CLUSTER_ENABLED=false"));
+        assertTrue(
+                Files.readString(root.resolve("single-instance.env.example")).contains("VERTX_CLUSTER_ENABLED=false"));
         assertTrue(Files.readString(root.resolve("CLUSTERING.md")).contains("not loaded automatically"));
     }
 
-    @Test public void removingHazelcastClearsClusterChoice() {
+    @Test
+    public void removingHazelcastClearsClusterChoice() {
         var module = module();
         module.setVertxClustering(true);
         module.setCachingHazelcast(false);
@@ -77,7 +84,8 @@ public class HazelcastProjectSupportTest {
         assertFalse(module.isVertxClustering());
     }
 
-    @Test public void disablingClusterPreservesCacheSelection() {
+    @Test
+    public void disablingClusterPreservesCacheSelection() {
         var module = module();
         module.setVertxClustering(true);
         module.setVertxClustering(false);

@@ -13,7 +13,8 @@ import org.jetbrains.annotations.Nullable;
  */
 public class GuicedEEApplicationConfiguration extends RunConfigurationBase<RunConfigurationOptions> {
 
-    protected GuicedEEApplicationConfiguration(@NotNull Project project, @NotNull ConfigurationFactory factory, String name) {
+    protected GuicedEEApplicationConfiguration(
+            @NotNull Project project, @NotNull ConfigurationFactory factory, String name) {
         super(project, factory, name);
     }
 

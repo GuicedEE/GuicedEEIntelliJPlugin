@@ -15,7 +15,8 @@ import org.jetbrains.annotations.NotNull;
 public class PackageInfoAnnotationIntention extends PsiElementBaseIntentionAction implements IntentionAction {
 
     @Override
-    public void invoke(@NotNull Project project, Editor editor, @NotNull PsiElement element) throws IncorrectOperationException {
+    public void invoke(@NotNull Project project, Editor editor, @NotNull PsiElement element)
+            throws IncorrectOperationException {
         PsiJavaFile file = (PsiJavaFile) element.getContainingFile();
         if (!isPackageInfoFile(file)) {
             return;
@@ -35,7 +36,8 @@ public class PackageInfoAnnotationIntention extends PsiElementBaseIntentionActio
         }
     }
 
-    private void addAnnotationIfMissing(Project project, PsiJavaFile file, PsiPackageStatement packageStatement, String annotationName) {
+    private void addAnnotationIfMissing(
+            Project project, PsiJavaFile file, PsiPackageStatement packageStatement, String annotationName) {
         PsiModifierList modifierList = packageStatement.getAnnotationList();
         if (modifierList == null) {
             GuicedEEAnnotationDefaults.addAnnotation(project, packageStatement, annotationName);
@@ -44,7 +46,8 @@ public class PackageInfoAnnotationIntention extends PsiElementBaseIntentionActio
 
         // Check if the annotation is already present
         for (PsiAnnotation annotation : modifierList.getAnnotations()) {
-            if (annotation.getQualifiedName() != null && annotation.getQualifiedName().equals(annotationName)) {
+            if (annotation.getQualifiedName() != null
+                    && annotation.getQualifiedName().equals(annotationName)) {
                 return; // Annotation already exists
             }
         }

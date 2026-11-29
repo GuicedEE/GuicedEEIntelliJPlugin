@@ -10,17 +10,17 @@ import java.util.Set;
 
 public class GuiceInjectorManagerTest extends LightJavaCodeInsightFixtureTestCase {
 
-  @Override
-  protected void setUp() throws Exception {
-    super.setUp();
-    myFixture.addClass("""
+    @Override
+    protected void setUp() throws Exception {
+        super.setUp();
+        myFixture.addClass("""
       package com.google.inject;
 
       @java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)
       @java.lang.annotation.Target(java.lang.annotation.ElementType.ANNOTATION_TYPE)
       public @interface BindingAnnotation {}
       """);
-    myFixture.addClass("""
+        myFixture.addClass("""
       package com.google.inject;
 
       @java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)
@@ -28,7 +28,7 @@ public class GuiceInjectorManagerTest extends LightJavaCodeInsightFixtureTestCas
                                     java.lang.annotation.ElementType.CONSTRUCTOR})
       public @interface Inject {}
       """);
-    myFixture.addClass("""
+        myFixture.addClass("""
       package com.google.inject.name;
 
       @com.google.inject.BindingAnnotation
@@ -39,10 +39,10 @@ public class GuiceInjectorManagerTest extends LightJavaCodeInsightFixtureTestCas
         String value();
       }
       """);
-  }
+    }
 
-  public void testImportedNamedIsRetainedAsBindingAnnotation() {
-    PsiField field = configureField("""
+    public void testImportedNamedIsRetainedAsBindingAnnotation() {
+        PsiField field = configureField("""
       import com.google.inject.Inject;
       import com.google.inject.name.Named;
 
@@ -53,11 +53,11 @@ public class GuiceInjectorManagerTest extends LightJavaCodeInsightFixtureTestCas
       }
       """);
 
-    assertNamedBinding(field, "FarmUpdate");
-  }
+        assertNamedBinding(field, "FarmUpdate");
+    }
 
-  public void testFullyQualifiedNamedIsRetainedAsBindingAnnotation() {
-    PsiField field = configureField("""
+    public void testFullyQualifiedNamedIsRetainedAsBindingAnnotation() {
+        PsiField field = configureField("""
       class PublisherOwner {
         @com.google.inject.Inject
         @com.google.inject.name.Named("StaffUpdate")
@@ -65,20 +65,21 @@ public class GuiceInjectorManagerTest extends LightJavaCodeInsightFixtureTestCas
       }
       """);
 
-    assertNamedBinding(field, "StaffUpdate");
-  }
+        assertNamedBinding(field, "StaffUpdate");
+    }
 
-  private PsiField configureField(String source) {
-    PsiJavaFile file = (PsiJavaFile)myFixture.configureByText("PublisherOwner.java", source);
-    return file.getClasses()[0].getFields()[0];
-  }
+    private PsiField configureField(String source) {
+        PsiJavaFile file = (PsiJavaFile) myFixture.configureByText("PublisherOwner.java", source);
+        return file.getClasses()[0].getFields()[0];
+    }
 
-  private static void assertNamedBinding(PsiField field, String expectedValue) {
-    Set<PsiAnnotation> annotations = GuiceInjectorManager.getBindingAnnotations(field);
-    assertEquals(1, annotations.size());
+    private static void assertNamedBinding(PsiField field, String expectedValue) {
+        Set<PsiAnnotation> annotations = GuiceInjectorManager.getBindingAnnotations(field);
+        assertEquals(1, annotations.size());
 
-    PsiAnnotation annotation = annotations.iterator().next();
-    assertEquals(GuiceAnnotations.NAMED, annotation.getQualifiedName());
-    assertEquals(expectedValue, annotation.findAttributeValue("value").getText().replace("\"", ""));
-  }
+        PsiAnnotation annotation = annotations.iterator().next();
+        assertEquals(GuiceAnnotations.NAMED, annotation.getQualifiedName());
+        assertEquals(
+                expectedValue, annotation.findAttributeValue("value").getText().replace("\"", ""));
+    }
 }

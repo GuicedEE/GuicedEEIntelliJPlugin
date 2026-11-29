@@ -18,26 +18,27 @@ import java.util.Map;
 // these methods must be on objects that were created by Guice and they must not be private.
 final class GuiceImplicitSubclassProvider extends ImplicitSubclassProvider {
 
-  @Override
-  public boolean isApplicableTo(@NotNull PsiClass psiClass) {
-    return GuiceUtils.isInstantiable(psiClass);
-  }
+    @Override
+    public boolean isApplicableTo(@NotNull PsiClass psiClass) {
+        return GuiceUtils.isInstantiable(psiClass);
+    }
 
-  @Override
-  public @Nullable SubclassingInfo getSubclassingInfo(@NotNull PsiClass psiClass) {
-    Map<PsiMethod, OverridingInfo> methodsToOverride = new HashMap<>();
-    for (PsiMethod method : psiClass.getMethods()) {
-      if (method.hasAnnotation(GuiceAnnotations.TRANSACTIONAL)) {
-        methodsToOverride.put(method,
-          new OverridingInfo(GuiceBundle.message("ImplicitSubclassInspection.display.forMethod.annotated")));
-      }
+    @Override
+    public @Nullable SubclassingInfo getSubclassingInfo(@NotNull PsiClass psiClass) {
+        Map<PsiMethod, OverridingInfo> methodsToOverride = new HashMap<>();
+        for (PsiMethod method : psiClass.getMethods()) {
+            if (method.hasAnnotation(GuiceAnnotations.TRANSACTIONAL)) {
+                methodsToOverride.put(
+                        method,
+                        new OverridingInfo(
+                                GuiceBundle.message("ImplicitSubclassInspection.display.forMethod.annotated")));
+            }
+        }
+        if (!methodsToOverride.isEmpty()) {
+            return new SubclassingInfo(
+                    JavaAnalysisBundle.message("inspection.implicit.subclass.display.forClass", psiClass.getName()),
+                    methodsToOverride);
+        }
+        return null;
     }
-    if (!methodsToOverride.isEmpty()) {
-      return new SubclassingInfo(
-        JavaAnalysisBundle.message("inspection.implicit.subclass.display.forClass", psiClass.getName()),
-        methodsToOverride);
-    }
-    return null;
-  }
 }
-

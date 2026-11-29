@@ -17,8 +17,7 @@ public class GuicedEERunLineMarkerContributor extends RunLineMarkerContributor {
     @Nullable
     @Override
     public Info getInfo(@NotNull PsiElement element) {
-        if (element instanceof PsiIdentifier && 
-            element.getParent() instanceof PsiMethod) {
+        if (element instanceof PsiIdentifier && element.getParent() instanceof PsiMethod) {
 
             PsiMethod method = (PsiMethod) element.getParent();
 
@@ -27,10 +26,9 @@ public class GuicedEERunLineMarkerContributor extends RunLineMarkerContributor {
                 // Check if the method contains GuiceContext.inject() call
                 if (containsGuiceContextInject(method)) {
                     return new Info(
-                        AllIcons.RunConfigurations.Application,
-                        ExecutorAction.getActions(0),
-                        psiElement -> "Run Gee Application"
-                    );
+                            AllIcons.RunConfigurations.Application,
+                            ExecutorAction.getActions(0),
+                            psiElement -> "Run Gee Application");
                 }
             }
         }

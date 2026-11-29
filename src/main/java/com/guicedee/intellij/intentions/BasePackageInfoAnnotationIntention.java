@@ -11,7 +11,8 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Base class for package-info annotation intentions.
  */
-public abstract class BasePackageInfoAnnotationIntention extends PsiElementBaseIntentionAction implements IntentionAction {
+public abstract class BasePackageInfoAnnotationIntention extends PsiElementBaseIntentionAction
+        implements IntentionAction {
 
     /**
      * Returns the fully qualified name of the annotation to add.
@@ -24,7 +25,8 @@ public abstract class BasePackageInfoAnnotationIntention extends PsiElementBaseI
     protected abstract String getAnnotationDisplayName();
 
     @Override
-    public void invoke(@NotNull Project project, Editor editor, @NotNull PsiElement element) throws IncorrectOperationException {
+    public void invoke(@NotNull Project project, Editor editor, @NotNull PsiElement element)
+            throws IncorrectOperationException {
         PsiJavaFile file = (PsiJavaFile) element.getContainingFile();
         if (!isPackageInfoFile(file)) {
             return;
@@ -48,7 +50,8 @@ public abstract class BasePackageInfoAnnotationIntention extends PsiElementBaseI
 
         // Check if the annotation is already present
         for (PsiAnnotation annotation : modifierList.getAnnotations()) {
-            if (annotation.getQualifiedName() != null && annotation.getQualifiedName().equals(getAnnotationName())) {
+            if (annotation.getQualifiedName() != null
+                    && annotation.getQualifiedName().equals(getAnnotationName())) {
                 return; // Annotation already exists
             }
         }
@@ -77,7 +80,8 @@ public abstract class BasePackageInfoAnnotationIntention extends PsiElementBaseI
         }
 
         for (PsiAnnotation annotation : modifierList.getAnnotations()) {
-            if (annotation.getQualifiedName() != null && annotation.getQualifiedName().equals(getAnnotationName())) {
+            if (annotation.getQualifiedName() != null
+                    && annotation.getQualifiedName().equals(getAnnotationName())) {
                 return false; // Annotation already exists
             }
         }
@@ -100,5 +104,4 @@ public abstract class BasePackageInfoAnnotationIntention extends PsiElementBaseI
     public String getFamilyName() {
         return "Guiced";
     }
-
 }

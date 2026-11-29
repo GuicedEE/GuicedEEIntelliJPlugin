@@ -10,25 +10,25 @@ import com.intellij.psi.PsiElementVisitor;
 import org.jetbrains.annotations.NotNull;
 
 public abstract class BaseInspection extends LocalInspectionTool {
-  protected abstract @NotNull @InspectionMessage String buildErrorString(Object... infos);
+    protected abstract @NotNull @InspectionMessage String buildErrorString(Object... infos);
 
-  protected boolean buildQuickFixesOnlyForOnTheFlyErrors() {
-    return false;
-  }
+    protected boolean buildQuickFixesOnlyForOnTheFlyErrors() {
+        return false;
+    }
 
-  public abstract BaseInspectionVisitor buildVisitor();
+    public abstract BaseInspectionVisitor buildVisitor();
 
-  @Override
-  public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
-    BaseInspectionVisitor visitor = buildVisitor();
+    @Override
+    public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
+        BaseInspectionVisitor visitor = buildVisitor();
 
-    visitor.setProblemsHolder(holder);
-    visitor.setOnTheFly(isOnTheFly);
-    visitor.setInspection(this);
-    return visitor;
-  }
+        visitor.setProblemsHolder(holder);
+        visitor.setOnTheFly(isOnTheFly);
+        visitor.setInspection(this);
+        return visitor;
+    }
 
-  public LocalQuickFix buildFix(PsiElement location, Object[] infos) {
-    return null;
-  }
+    public LocalQuickFix buildFix(PsiElement location, Object[] infos) {
+        return null;
+    }
 }

@@ -17,20 +17,20 @@ public class GuicedEEApplicationConfigurationType extends ConfigurationTypeBase 
 
     protected GuicedEEApplicationConfigurationType() {
         super(ID, "G Application", "Run G Application", AllIcons.RunConfigurations.Application);
-        
+
         addFactory(new ConfigurationFactory(this) {
             @Override
             public @NotNull RunConfiguration createTemplateConfiguration(@NotNull Project project) {
                 return new GuicedEEApplicationConfiguration(project, this, "Guiced Application");
             }
-            
+
             @Override
             public @NotNull String getId() {
                 return "GuicedEEApplicationConfigurationFactory";
             }
         });
     }
-    
+
     public static GuicedEEApplicationConfigurationType getInstance() {
         return ConfigurationType.CONFIGURATION_TYPE_EP.findExtensionOrFail(GuicedEEApplicationConfigurationType.class);
     }

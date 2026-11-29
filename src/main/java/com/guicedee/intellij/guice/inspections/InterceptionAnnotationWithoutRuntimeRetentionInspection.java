@@ -9,48 +9,48 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
 
-public final class InterceptionAnnotationWithoutRuntimeRetentionInspection extends BaseInspection{
+public final class InterceptionAnnotationWithoutRuntimeRetentionInspection extends BaseInspection {
 
     @Override
-    protected @NotNull String buildErrorString(Object... infos){
+    protected @NotNull String buildErrorString(Object... infos) {
         return GuiceBundle.message("interception.annotation.without.runtime.retention.problem.descriptor");
     }
 
     @Override
-    public BaseInspectionVisitor buildVisitor(){
+    public BaseInspectionVisitor buildVisitor() {
         return new Visitor();
     }
 
-    private static class Visitor extends BaseInspectionVisitor{
+    private static class Visitor extends BaseInspectionVisitor {
         @Override
-        public void visitMethodCallExpression(@NotNull PsiMethodCallExpression expression){
+        public void visitMethodCallExpression(@NotNull PsiMethodCallExpression expression) {
             super.visitMethodCallExpression(expression);
             final PsiReferenceExpression methodExpression = expression.getMethodExpression();
             final String name = methodExpression.getReferenceName();
-            if(!"annotatedWith".equals(name)){
+            if (!"annotatedWith".equals(name)) {
                 return;
             }
             final PsiExpression[] args = expression.getArgumentList().getExpressions();
-            if(args.length != 1){
+            if (args.length != 1) {
                 return;
             }
-            if(!(args[0] instanceof PsiClassObjectAccessExpression arg)){
+            if (!(args[0] instanceof PsiClassObjectAccessExpression arg)) {
                 return;
             }
             final PsiMethod method = expression.resolveMethod();
-            if(method == null){
+            if (method == null) {
                 return;
             }
             final PsiClass containingClass = method.getContainingClass();
-            if(!GuiceClasses.MATCHERS.equals(containingClass.getQualifiedName())){
+            if (!GuiceClasses.MATCHERS.equals(containingClass.getQualifiedName())) {
                 return;
             }
-          final PsiTypeElement operandType = arg.getOperand();
+            final PsiTypeElement operandType = arg.getOperand();
             final PsiClassType operandAnnotationType = (PsiClassType) operandType.getType();
             final PsiClass operantAnnotation = operandAnnotationType.resolve();
-            final PsiAnnotation retentionAnnotation =
-                    AnnotationUtil.findAnnotation(operantAnnotation, Collections.singleton("java.lang.annotation.Retention"));
-            if(retentionAnnotation == null || !retentionAnnotation.getText().contains("RUNTIME")){
+            final PsiAnnotation retentionAnnotation = AnnotationUtil.findAnnotation(
+                    operantAnnotation, Collections.singleton("java.lang.annotation.Retention"));
+            if (retentionAnnotation == null || !retentionAnnotation.getText().contains("RUNTIME")) {
                 registerError(operandType);
             }
         }

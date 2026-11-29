@@ -11,21 +11,22 @@ import javax.swing.*;
 
 public final class GuiceTemplatesFactory implements FileTemplateGroupDescriptorFactory {
 
-  @Override
-  public FileTemplateGroupDescriptor getFileTemplatesDescriptor() {
-    final Icon icon = GuiceIcons.GoogleSmall;
-    final FileTemplateGroupDescriptor group = new FileTemplateGroupDescriptor(GuiceBundle.message("group.GuiceActionGroup.text"), icon);
+    @Override
+    public FileTemplateGroupDescriptor getFileTemplatesDescriptor() {
+        final Icon icon = GuiceIcons.GoogleSmall;
+        final FileTemplateGroupDescriptor group =
+                new FileTemplateGroupDescriptor(GuiceBundle.message("group.GuiceActionGroup.text"), icon);
 
-    group.addTemplate(new FileTemplateDescriptor("GuiceNewModule.java", icon));
-    group.addTemplate(new FileTemplateDescriptor("GuiceNewBindingAnnotation.java", icon));
-    group.addTemplate(new FileTemplateDescriptor("GuiceNewScopeAnnotation.java", icon));
-    group.addTemplate(new FileTemplateDescriptor("GuiceNewMethodInterceptor.java", icon));
+        group.addTemplate(new FileTemplateDescriptor("GuiceNewModule.java", icon));
+        group.addTemplate(new FileTemplateDescriptor("GuiceNewBindingAnnotation.java", icon));
+        group.addTemplate(new FileTemplateDescriptor("GuiceNewScopeAnnotation.java", icon));
+        group.addTemplate(new FileTemplateDescriptor("GuiceNewMethodInterceptor.java", icon));
 
-    group.addTemplate(new FileTemplateDescriptor("GuiceNewBindingAnnotation.kt", icon));
-    group.addTemplate(new FileTemplateDescriptor("GuiceNewMethodInterceptor.kt", icon));
-    group.addTemplate(new FileTemplateDescriptor("GuiceNewModule.kt", icon));
-    group.addTemplate(new FileTemplateDescriptor("GuiceNewScopeAnnotation.kt", icon));
+        group.addTemplate(new FileTemplateDescriptor("GuiceNewBindingAnnotation.kt", icon));
+        group.addTemplate(new FileTemplateDescriptor("GuiceNewMethodInterceptor.kt", icon));
+        group.addTemplate(new FileTemplateDescriptor("GuiceNewModule.kt", icon));
+        group.addTemplate(new FileTemplateDescriptor("GuiceNewScopeAnnotation.kt", icon));
 
-    return group;
-  }
+        return group;
+    }
 }

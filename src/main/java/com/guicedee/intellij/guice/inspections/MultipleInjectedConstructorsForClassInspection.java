@@ -9,44 +9,44 @@ import com.intellij.psi.PsiMethod;
 import org.jetbrains.annotations.NotNull;
 
 public final class MultipleInjectedConstructorsForClassInspection extends BaseInspection {
-  @Override
-  protected @NotNull String buildErrorString(Object... infos) {
-    return GuiceBundle.message("multiple.injected.constructors.for.class.problem.descriptor");
-  }
-
-  @Override
-  public BaseInspectionVisitor buildVisitor() {
-    return new Visitor();
-  }
-
-  private static class Visitor extends BaseInspectionVisitor {
     @Override
-    public void visitMethod(@NotNull PsiMethod method) {
-      super.visitMethod(method);
-      if (!method.isConstructor()) {
-        return;
-      }
-      final PsiClass containingClass = method.getContainingClass();
-      if (containingClass == null) {
-        return;
-      }
-      final PsiMethod[] constructors = containingClass.getConstructors();
-      if (constructors.length <= 1) {
-        return;
-      }
-      if (!AnnotationUtil.isAnnotated(method, GuiceAnnotations.INJECTS, AnnotationUtil.CHECK_HIERARCHY)) {
-        return;
-      }
-
-      int annotatedConstructorCount = 0;
-      for (PsiMethod constructor : constructors) {
-        if (AnnotationUtil.isAnnotated(constructor, GuiceAnnotations.INJECTS, AnnotationUtil.CHECK_HIERARCHY)) {
-          annotatedConstructorCount++;
-        }
-      }
-      if (annotatedConstructorCount > 1) {
-        registerMethodError(method);
-      }
+    protected @NotNull String buildErrorString(Object... infos) {
+        return GuiceBundle.message("multiple.injected.constructors.for.class.problem.descriptor");
     }
-  }
+
+    @Override
+    public BaseInspectionVisitor buildVisitor() {
+        return new Visitor();
+    }
+
+    private static class Visitor extends BaseInspectionVisitor {
+        @Override
+        public void visitMethod(@NotNull PsiMethod method) {
+            super.visitMethod(method);
+            if (!method.isConstructor()) {
+                return;
+            }
+            final PsiClass containingClass = method.getContainingClass();
+            if (containingClass == null) {
+                return;
+            }
+            final PsiMethod[] constructors = containingClass.getConstructors();
+            if (constructors.length <= 1) {
+                return;
+            }
+            if (!AnnotationUtil.isAnnotated(method, GuiceAnnotations.INJECTS, AnnotationUtil.CHECK_HIERARCHY)) {
+                return;
+            }
+
+            int annotatedConstructorCount = 0;
+            for (PsiMethod constructor : constructors) {
+                if (AnnotationUtil.isAnnotated(constructor, GuiceAnnotations.INJECTS, AnnotationUtil.CHECK_HIERARCHY)) {
+                    annotatedConstructorCount++;
+                }
+            }
+            if (annotatedConstructorCount > 1) {
+                registerMethodError(method);
+            }
+        }
+    }
 }

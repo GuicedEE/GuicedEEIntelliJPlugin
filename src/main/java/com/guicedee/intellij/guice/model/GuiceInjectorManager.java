@@ -31,188 +31,203 @@ import java.util.*;
 
 public final class GuiceInjectorManager {
 
-  public static @NotNull Set<BindDescriptor> getInjectBindingDescriptors(@NotNull InjectionPointDescriptor ip,
-                                                                         @NotNull Set<? extends BindDescriptor> allDescriptors) {
-    Set<BindDescriptor> descriptors = new HashSet<>();
-    final PsiType type = ip.getType();
-    if (type instanceof PsiClassType) {
-      final PsiClass psiClass = ((PsiClassType)type).resolve();
-      if (psiClass != null) {
-        for (BindDescriptor descriptor : allDescriptors) {
-          if (psiClass.equals(descriptor.getBoundClass()) && GuiceInjectionUtil.checkBindingAnnotations(ip, descriptor)) {
-            descriptors.add(descriptor);
-          }
+    public static @NotNull Set<BindDescriptor> getInjectBindingDescriptors(
+            @NotNull InjectionPointDescriptor ip, @NotNull Set<? extends BindDescriptor> allDescriptors) {
+        Set<BindDescriptor> descriptors = new HashSet<>();
+        final PsiType type = ip.getType();
+        if (type instanceof PsiClassType) {
+            final PsiClass psiClass = ((PsiClassType) type).resolve();
+            if (psiClass != null) {
+                for (BindDescriptor descriptor : allDescriptors) {
+                    if (psiClass.equals(descriptor.getBoundClass())
+                            && GuiceInjectionUtil.checkBindingAnnotations(ip, descriptor)) {
+                        descriptors.add(descriptor);
+                    }
+                }
+            }
         }
-      }
+
+        return descriptors;
     }
 
-    return descriptors;
-  }
-
-  public static @NotNull Set<GuiceProvides<?>> getInjectProvidesDescriptors(@NotNull InjectionPointDescriptor ip,
-                                                                            @NotNull List<? extends GuiceProvides> allDescriptors) {
-    Set<GuiceProvides<?>> set = new HashSet<>();
-    final PsiType type = ip.getType();
-    if (type != null) {
-      for (GuiceProvides<?> descriptor : allDescriptors) {
-        final PsiType productType = descriptor.getProductType();
-        if (productType != null) {
-          final Set<PsiAnnotation> bindingAnnotations = descriptor.getBindingAnnotations();
-          if (type.isAssignableFrom(productType) &&
-              GuiceInjectionUtil.checkBindingAnnotations(ip.getBindingAnnotations(), bindingAnnotations)) {
-            set.add(descriptor);
-          }
+    public static @NotNull Set<GuiceProvides<?>> getInjectProvidesDescriptors(
+            @NotNull InjectionPointDescriptor ip, @NotNull List<? extends GuiceProvides> allDescriptors) {
+        Set<GuiceProvides<?>> set = new HashSet<>();
+        final PsiType type = ip.getType();
+        if (type != null) {
+            for (GuiceProvides<?> descriptor : allDescriptors) {
+                final PsiType productType = descriptor.getProductType();
+                if (productType != null) {
+                    final Set<PsiAnnotation> bindingAnnotations = descriptor.getBindingAnnotations();
+                    if (type.isAssignableFrom(productType)
+                            && GuiceInjectionUtil.checkBindingAnnotations(
+                                    ip.getBindingAnnotations(), bindingAnnotations)) {
+                        set.add(descriptor);
+                    }
+                }
+            }
         }
-      }
+
+        return set;
     }
 
-    return set;
-  }
+    public static @NotNull Set<BindDescriptor> getBindingDescriptors(final @Nullable Module module) {
+        if (module == null) return Collections.emptySet();
 
-  public static @NotNull Set<BindDescriptor> getBindingDescriptors(final @Nullable Module module) {
-    if (module == null) return Collections.emptySet();
-
-    Set<VirtualFile> files = new HashSet<>();
-    for (PsiClass aClass : getGuiceModuleClasses(module)) {
-      final PsiFile file = aClass.getContainingFile();
-      if (file != null) {
-        final VirtualFile virtualFile = file.getVirtualFile();
-        if (virtualFile != null) {
-          files.add(virtualFile);
+        Set<VirtualFile> files = new HashSet<>();
+        for (PsiClass aClass : getGuiceModuleClasses(module)) {
+            final PsiFile file = aClass.getContainingFile();
+            if (file != null) {
+                final VirtualFile virtualFile = file.getVirtualFile();
+                if (virtualFile != null) {
+                    files.add(virtualFile);
+                }
+            }
         }
-      }
+
+        if (files.isEmpty()) return Collections.emptySet();
+        final GlobalSearchScope fileScope = GlobalSearchScope.filesScope(module.getProject(), files);
+
+        return CachedValuesManager.getManager(module.getProject())
+                .getCachedValue(
+                        module,
+                        () -> CachedValueProvider.Result.create(
+                                getBindingDescriptors(module.getProject(), fileScope),
+                                getModificationsTrackers(module)));
     }
 
-    if (files.isEmpty()) return Collections.emptySet();
-    final GlobalSearchScope fileScope = GlobalSearchScope.filesScope(module.getProject(), files);
+    public static @NotNull Set<BindDescriptor> getBindingDescriptors(final @NotNull PsiElement scope) {
+        return CachedValuesManager.getCachedValue(
+                scope,
+                () -> CachedValueProvider.Result.create(
+                        getBindingDescriptors(scope.getProject(), new LocalSearchScope(scope)), scope));
+    }
 
-    return CachedValuesManager.getManager(module.getProject()).getCachedValue(module,
-                                                                              () -> CachedValueProvider.Result
-                                                                                .create(
-                                                                                  getBindingDescriptors(module.getProject(), fileScope),
-                                                                                  getModificationsTrackers(module)));
-  }
+    public static @NotNull Set<BindDescriptor> getBindingDescriptors(
+            @NotNull Project project, @NotNull SearchScope scope) {
+        Set<BindDescriptor> descriptors = ConcurrentCollectionFactory.createConcurrentSet();
 
-  public static @NotNull Set<BindDescriptor> getBindingDescriptors(final @NotNull PsiElement scope) {
-    return CachedValuesManager.getCachedValue(scope, () -> CachedValueProvider.Result
-      .create(getBindingDescriptors(scope.getProject(), new LocalSearchScope(scope)), scope));
-  }
+        descriptors.addAll(getToBindingDescriptors(project, scope));
+        descriptors.addAll(getToInstanceBindingDescriptors(project, scope));
+        descriptors.addAll(getToProviderBindingDescriptors(project, scope));
+        descriptors.addAll(getToConstructorBindingDescriptors(project, scope));
 
-  public static @NotNull Set<BindDescriptor> getBindingDescriptors(@NotNull Project project, @NotNull SearchScope scope) {
-    Set<BindDescriptor> descriptors = ConcurrentCollectionFactory.createConcurrentSet();
+        return descriptors;
+    }
 
-    descriptors.addAll(getToBindingDescriptors(project, scope));
-    descriptors.addAll(getToInstanceBindingDescriptors(project, scope));
-    descriptors.addAll(getToProviderBindingDescriptors(project, scope));
-    descriptors.addAll(getToConstructorBindingDescriptors(project, scope));
+    public static @NotNull Set<BindDescriptor> getToBindingDescriptors(
+            @NotNull Project project, @NotNull SearchScope scope) {
+        return getDescriptors(project, scope, "to");
+    }
 
-    return descriptors;
-  }
+    private static @Unmodifiable Set<BindDescriptor> getDescriptors(
+            @NotNull Project project, @NotNull SearchScope scope, @NotNull String name) {
+        final Set<PsiMethodCallExpression> expressions = getLinkedBindingBuilderExpressions(project, scope, name);
+        return ContainerUtil.map2Set(expressions, expression -> new BindToDescriptor(expression));
+    }
 
-  public static @NotNull Set<BindDescriptor> getToBindingDescriptors(@NotNull Project project, @NotNull SearchScope scope) {
-    return getDescriptors(project, scope, "to");
-  }
+    public static @NotNull Set<BindDescriptor> getToInstanceBindingDescriptors(
+            @NotNull Project project, @NotNull SearchScope scope) {
+        return getDescriptors(project, scope, "toInstance");
+    }
 
-  private static @Unmodifiable Set<BindDescriptor> getDescriptors(@NotNull Project project, @NotNull SearchScope scope, @NotNull String name) {
-    final Set<PsiMethodCallExpression> expressions = getLinkedBindingBuilderExpressions(project, scope, name);
-    return ContainerUtil.map2Set(expressions, expression -> new BindToDescriptor(expression));
-  }
+    public static @NotNull Set<BindDescriptor> getToProviderBindingDescriptors(
+            @NotNull Project project, @NotNull SearchScope scope) {
+        return getDescriptors(project, scope, "toProvider");
+    }
 
-  public static @NotNull Set<BindDescriptor> getToInstanceBindingDescriptors(@NotNull Project project, @NotNull SearchScope scope) {
-    return getDescriptors(project, scope, "toInstance");
-  }
+    public static @NotNull Set<BindDescriptor> getToConstructorBindingDescriptors(
+            @NotNull Project project, @NotNull SearchScope scope) {
+        return getDescriptors(project, scope, "toConstructor");
+    }
 
-  public static @NotNull Set<BindDescriptor> getToProviderBindingDescriptors(@NotNull Project project, @NotNull SearchScope scope) {
-    return getDescriptors(project, scope, "toProvider");
-  }
+    public static PsiClass @NotNull [] getGuiceModuleClasses(final @NotNull Module module) {
+        final GlobalSearchScope scope = GlobalSearchScope.moduleWithDependenciesScope(module);
 
-  public static @NotNull Set<BindDescriptor> getToConstructorBindingDescriptors(@NotNull Project project, @NotNull SearchScope scope) {
-    return getDescriptors(project, scope, "toConstructor");
-  }
+        return CachedValuesManager.getManager(module.getProject()).getCachedValue(module, () -> {
+            Set<PsiClass> psiClasses = new HashSet<>() {};
 
-  public static PsiClass @NotNull [] getGuiceModuleClasses(final @NotNull Module module) {
-    final GlobalSearchScope scope = GlobalSearchScope.moduleWithDependenciesScope(module);
-
-    return CachedValuesManager.getManager(module.getProject()).getCachedValue(module, () -> {
-      Set<PsiClass> psiClasses = new HashSet<>() {
-
-      };
-
-      final PsiClass abstractModuleClass = JavaPsiFacade.getInstance(module.getProject()).findClass(GuiceClasses.ABSTRACT_MODULE, scope);
-      if (abstractModuleClass != null) {
-        psiClasses.addAll(ClassInheritorsSearch.search(abstractModuleClass, scope, true).findAll());
-      }
-      // Also search for Guiced module classes
-      final PsiClass guicedeeModuleClass = JavaPsiFacade.getInstance(module.getProject()).findClass(GuiceClasses.GUICEDEE_ABSTRACT_MODULE, scope);
-      if (guicedeeModuleClass != null) {
-        psiClasses.addAll(ClassInheritorsSearch.search(guicedeeModuleClass, scope, true).findAll());
-      }
-      final PsiClass[] classes = psiClasses.toArray(PsiClass.EMPTY_ARRAY);
-      return CachedValueProvider.Result.createSingleDependency(classes, PsiModificationTracker.MODIFICATION_COUNT);
-    });
-  }
-
-  private static Collection<?> getModificationsTrackers(@NotNull Module module) {
-    final Set<Object> deps = ContainerUtil.newHashSet(getGuiceModuleClasses(module));
-    deps.add(PsiModificationTracker.MODIFICATION_COUNT);
-
-    return deps;
-  }
-
-  private static @NotNull Set<PsiMethodCallExpression> getLinkedBindingBuilderExpressions(@NotNull Project project,
-                                                                                          @NotNull SearchScope scope,
-                                                                                          @NotNull String methodName) {
-    Set<PsiMethodCallExpression> expressions = ConcurrentCollectionFactory.createConcurrentSet();
-    final PsiClass
-      moduleClass = JavaPsiFacade.getInstance(project).findClass(GuiceClasses.LINKED_BINDING_BUILDER, GlobalSearchScope.allScope(project));
-    if (moduleClass != null) {
-      final PsiMethod[] binds = moduleClass.findMethodsByName(methodName, false);
-      for (PsiMethod bind : binds) {
-        MethodReferencesSearch.search(bind, scope, true).forEach(ref -> {
-          PsiElement element = ref.getElement();
-          PsiElement parent = element.getParent();
-          if (parent instanceof PsiMethodCallExpression) {
-            expressions.add((PsiMethodCallExpression) parent);
-          }
-          return true;
+            final PsiClass abstractModuleClass =
+                    JavaPsiFacade.getInstance(module.getProject()).findClass(GuiceClasses.ABSTRACT_MODULE, scope);
+            if (abstractModuleClass != null) {
+                psiClasses.addAll(ClassInheritorsSearch.search(abstractModuleClass, scope, true)
+                        .findAll());
+            }
+            // Also search for Guiced module classes
+            final PsiClass guicedeeModuleClass = JavaPsiFacade.getInstance(module.getProject())
+                    .findClass(GuiceClasses.GUICEDEE_ABSTRACT_MODULE, scope);
+            if (guicedeeModuleClass != null) {
+                psiClasses.addAll(ClassInheritorsSearch.search(guicedeeModuleClass, scope, true)
+                        .findAll());
+            }
+            final PsiClass[] classes = psiClasses.toArray(PsiClass.EMPTY_ARRAY);
+            return CachedValueProvider.Result.createSingleDependency(
+                    classes, PsiModificationTracker.MODIFICATION_COUNT);
         });
-      }
     }
-    return expressions;
-  }
 
-  public static @NotNull Collection<PsiClass> getBindingAnnotations(@Nullable Module module) {
-    if (module == null) return Collections.emptySet();
+    private static Collection<?> getModificationsTrackers(@NotNull Module module) {
+        final Set<Object> deps = ContainerUtil.newHashSet(getGuiceModuleClasses(module));
+        deps.add(PsiModificationTracker.MODIFICATION_COUNT);
 
-    Set<PsiClass> annotations = new LinkedHashSet<>();
-    for (String metaAnnotation : GuiceAnnotations.BINDING_META_ANNOTATIONS) {
-      annotations.addAll(MetaAnnotationUtil.getAnnotationTypesWithChildren(module, metaAnnotation, false));
+        return deps;
     }
-    return annotations;
-  }
 
-  public static @NotNull Set<PsiAnnotation> getBindingAnnotations(@NotNull PsiModifierListOwner owner) {
-    Set<PsiAnnotation> annotations = ConcurrentCollectionFactory.createConcurrentSet();
-
-    final PsiModifierList modifierList = owner.getModifierList();
-    if (modifierList == null) return annotations;
-
-    for (PsiAnnotation annotation : modifierList.getAnnotations()) {
-      final String qualifiedName = annotation.getQualifiedName();
-      if (qualifiedName == null) continue;
-
-      if (GuiceAnnotations.NAMED_ANNOTATIONS.contains(qualifiedName)) {
-        annotations.add(annotation);
-        continue;
-      }
-
-      final PsiClass annotationType = annotation.resolveAnnotationType();
-      if (annotationType != null &&
-          AnnotationUtil.isAnnotated(annotationType, GuiceAnnotations.BINDING_META_ANNOTATIONS,
-                                     AnnotationUtil.CHECK_HIERARCHY)) {
-        annotations.add(annotation);
-      }
+    private static @NotNull Set<PsiMethodCallExpression> getLinkedBindingBuilderExpressions(
+            @NotNull Project project, @NotNull SearchScope scope, @NotNull String methodName) {
+        Set<PsiMethodCallExpression> expressions = ConcurrentCollectionFactory.createConcurrentSet();
+        final PsiClass moduleClass = JavaPsiFacade.getInstance(project)
+                .findClass(GuiceClasses.LINKED_BINDING_BUILDER, GlobalSearchScope.allScope(project));
+        if (moduleClass != null) {
+            final PsiMethod[] binds = moduleClass.findMethodsByName(methodName, false);
+            for (PsiMethod bind : binds) {
+                MethodReferencesSearch.search(bind, scope, true).forEach(ref -> {
+                    PsiElement element = ref.getElement();
+                    PsiElement parent = element.getParent();
+                    if (parent instanceof PsiMethodCallExpression) {
+                        expressions.add((PsiMethodCallExpression) parent);
+                    }
+                    return true;
+                });
+            }
+        }
+        return expressions;
     }
-    return annotations;
-  }
+
+    public static @NotNull Collection<PsiClass> getBindingAnnotations(@Nullable Module module) {
+        if (module == null) return Collections.emptySet();
+
+        Set<PsiClass> annotations = new LinkedHashSet<>();
+        for (String metaAnnotation : GuiceAnnotations.BINDING_META_ANNOTATIONS) {
+            annotations.addAll(MetaAnnotationUtil.getAnnotationTypesWithChildren(module, metaAnnotation, false));
+        }
+        return annotations;
+    }
+
+    public static @NotNull Set<PsiAnnotation> getBindingAnnotations(@NotNull PsiModifierListOwner owner) {
+        Set<PsiAnnotation> annotations = ConcurrentCollectionFactory.createConcurrentSet();
+
+        final PsiModifierList modifierList = owner.getModifierList();
+        if (modifierList == null) return annotations;
+
+        for (PsiAnnotation annotation : modifierList.getAnnotations()) {
+            final String qualifiedName = annotation.getQualifiedName();
+            if (qualifiedName == null) continue;
+
+            if (GuiceAnnotations.NAMED_ANNOTATIONS.contains(qualifiedName)) {
+                annotations.add(annotation);
+                continue;
+            }
+
+            final PsiClass annotationType = annotation.resolveAnnotationType();
+            if (annotationType != null
+                    && AnnotationUtil.isAnnotated(
+                            annotationType,
+                            GuiceAnnotations.BINDING_META_ANNOTATIONS,
+                            AnnotationUtil.CHECK_HIERARCHY)) {
+                annotations.add(annotation);
+            }
+        }
+        return annotations;
+    }
 }

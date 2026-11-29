@@ -18,4 +18,3 @@ public class AddKafkaConnectionOptionsIntention extends BasePackageInfoAnnotatio
         return DISPLAY_NAME;
     }
 }
-

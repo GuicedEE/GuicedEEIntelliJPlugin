@@ -18,4 +18,3 @@ public class AddAzureContainerAppsIntention extends BasePackageInfoAnnotationInt
         return DISPLAY_NAME;
     }
 }
-

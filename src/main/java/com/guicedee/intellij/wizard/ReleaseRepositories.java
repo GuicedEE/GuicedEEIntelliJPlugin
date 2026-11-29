@@ -63,6 +63,5 @@ final class ReleaseRepositories {
             }
             """.formatted(GUICED_RELEASES_URL, GUICED_SNAPSHOTS_URL, GITHUB_PACKAGES_URL);
 
-    private ReleaseRepositories() {
-    }
+    private ReleaseRepositories() {}
 }

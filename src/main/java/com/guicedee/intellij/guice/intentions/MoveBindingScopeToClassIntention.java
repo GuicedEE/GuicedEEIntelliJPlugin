@@ -11,24 +11,24 @@ import com.intellij.psi.PsiMethodCallExpression;
 import com.intellij.util.IncorrectOperationException;
 import org.jetbrains.annotations.NotNull;
 
-public final class MoveBindingScopeToClassIntention extends Intention{
+public final class MoveBindingScopeToClassIntention extends Intention {
     @Override
-    public @NotNull String getText(){
+    public @NotNull String getText() {
         return GuiceBundle.message("move.binding.scope.to.class.text");
     }
 
     @Override
-    public @NotNull String getFamilyName(){
+    public @NotNull String getFamilyName() {
         return GuiceBundle.message("move.binding.scope.to.class.family.name");
     }
 
     @Override
-    protected @NotNull PsiElementPredicate getElementPredicate(){
+    protected @NotNull PsiElementPredicate getElementPredicate() {
         return new MoveBindingScopeToClassPredicate();
     }
 
     @Override
-    protected void processIntention(@NotNull PsiElement element) throws IncorrectOperationException{
+    protected void processIntention(@NotNull PsiElement element) throws IncorrectOperationException {
         final PsiMethodCallExpression originalCall = (PsiMethodCallExpression) element;
         final PsiClass bindingClass = GuiceUtils.findImplementingClassForBinding(originalCall);
         final PsiMethodCallExpression scopeCall = GuiceUtils.findScopeCallForBinding(originalCall);

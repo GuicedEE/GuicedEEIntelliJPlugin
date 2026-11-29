@@ -19,54 +19,60 @@ import java.util.function.Supplier;
 
 public abstract class GeneratePluginClassAction extends CreateElementActionBase {
 
-  // length == 1 is important to make MyInputValidator close the dialog when
-  // module selection is canceled. That's some weird interface actually...
-  private static final PsiElement[] CANCELED = new PsiElement[1];
+    // length == 1 is important to make MyInputValidator close the dialog when
+    // module selection is canceled. That's some weird interface actually...
+    private static final PsiElement[] CANCELED = new PsiElement[1];
 
-  protected GeneratePluginClassAction(@NotNull Supplier<String> dynamicText, @NotNull Supplier<String> dynamicDescription, Icon icon) {
-    super(dynamicText, dynamicDescription, icon);
-  }
-
-  @Override
-  protected void invokeDialog(@NotNull Project project, @NotNull PsiDirectory directory, @NotNull Consumer<? super PsiElement[]> elementsConsumer) {
-    final PsiElement[] psiElements = invokeDialogImpl(project, directory);
-    if (psiElements == CANCELED) {
-      elementsConsumer.accept(PsiElement.EMPTY_ARRAY);
-    } else {
-      elementsConsumer.accept(psiElements);
-    }
-  }
-
-  protected abstract PsiElement[] invokeDialogImpl(Project project, PsiDirectory directory);
-
-  @Override
-  public void update(@NotNull AnActionEvent e) {
-    super.update(e);
-    final Presentation presentation = e.getPresentation();
-    if (!presentation.isEnabled()) {
-      return;
-    }
-    final DataContext context = e.getDataContext();
-    final IdeView view = LangDataKeys.IDE_VIEW.getData(context);
-    final Project project = context.getData(CommonDataKeys.PROJECT);
-    if (view == null || project == null) {
-      presentation.setEnabledAndVisible(false);
-      return;
-    }
-    final Module module = e.getData(PlatformCoreDataKeys.MODULE);
-    if (!AbstractNewGuiceClassAction.hasGuice(module)) {
-      presentation.setEnabledAndVisible(false);
-      return;
-    }
-    final ProjectFileIndex projectFileIndex = ProjectRootManager.getInstance(project).getFileIndex();
-    final PsiDirectory[] dirs = view.getDirectories();
-    for (PsiDirectory dir : dirs) {
-      if (projectFileIndex.isInSourceContent(dir.getVirtualFile()) && JavaDirectoryService.getInstance().getPackage(dir) != null) {
-        presentation.setEnabledAndVisible(true);
-        return;
-      }
+    protected GeneratePluginClassAction(
+            @NotNull Supplier<String> dynamicText, @NotNull Supplier<String> dynamicDescription, Icon icon) {
+        super(dynamicText, dynamicDescription, icon);
     }
 
-    presentation.setEnabledAndVisible(false);
-  }
+    @Override
+    protected void invokeDialog(
+            @NotNull Project project,
+            @NotNull PsiDirectory directory,
+            @NotNull Consumer<? super PsiElement[]> elementsConsumer) {
+        final PsiElement[] psiElements = invokeDialogImpl(project, directory);
+        if (psiElements == CANCELED) {
+            elementsConsumer.accept(PsiElement.EMPTY_ARRAY);
+        } else {
+            elementsConsumer.accept(psiElements);
+        }
+    }
+
+    protected abstract PsiElement[] invokeDialogImpl(Project project, PsiDirectory directory);
+
+    @Override
+    public void update(@NotNull AnActionEvent e) {
+        super.update(e);
+        final Presentation presentation = e.getPresentation();
+        if (!presentation.isEnabled()) {
+            return;
+        }
+        final DataContext context = e.getDataContext();
+        final IdeView view = LangDataKeys.IDE_VIEW.getData(context);
+        final Project project = context.getData(CommonDataKeys.PROJECT);
+        if (view == null || project == null) {
+            presentation.setEnabledAndVisible(false);
+            return;
+        }
+        final Module module = e.getData(PlatformCoreDataKeys.MODULE);
+        if (!AbstractNewGuiceClassAction.hasGuice(module)) {
+            presentation.setEnabledAndVisible(false);
+            return;
+        }
+        final ProjectFileIndex projectFileIndex =
+                ProjectRootManager.getInstance(project).getFileIndex();
+        final PsiDirectory[] dirs = view.getDirectories();
+        for (PsiDirectory dir : dirs) {
+            if (projectFileIndex.isInSourceContent(dir.getVirtualFile())
+                    && JavaDirectoryService.getInstance().getPackage(dir) != null) {
+                presentation.setEnabledAndVisible(true);
+                return;
+            }
+        }
+
+        presentation.setEnabledAndVisible(false);
+    }
 }

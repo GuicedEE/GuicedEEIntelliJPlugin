@@ -9,12 +9,12 @@ import org.jetbrains.annotations.Nullable;
 
 public class BindToDescriptor extends BindDescriptor {
 
-  public BindToDescriptor(@NotNull PsiMethodCallExpression callExpression) {
-    super(callExpression);
-  }
+    public BindToDescriptor(@NotNull PsiMethodCallExpression callExpression) {
+        super(callExpression);
+    }
 
-  @Override
-  public @Nullable PsiClass calculateBindingClass() {
-    return GuiceInjectionUtil.getCallExpressionType(getBindExpression(), "to");
-  }
+    @Override
+    public @Nullable PsiClass calculateBindingClass() {
+        return GuiceInjectionUtil.getCallExpressionType(getBindExpression(), "to");
+    }
 }

@@ -9,46 +9,46 @@ import org.jetbrains.annotations.NotNull;
 import static com.intellij.codeInsight.AnnotationUtil.CHECK_HIERARCHY;
 
 public final class MultipleBindingAnnotationsInspection extends BaseInspection {
-  @Override
-  protected @NotNull String buildErrorString(Object... infos) {
-    return GuiceBundle.message("multiple.binding.annotations.problem.descriptor");
-  }
-
-  @Override
-  public BaseInspectionVisitor buildVisitor() {
-    return new Visitor();
-  }
-
-  private static class Visitor extends BaseInspectionVisitor {
     @Override
-    public void visitVariable(@NotNull PsiVariable variable) {
-      super.visitVariable(variable);
-      final PsiModifierList modifiers = variable.getModifierList();
-      if (modifiers == null) {
-        return;
-      }
-      final PsiAnnotation[] annotations = modifiers.getAnnotations();
-      int numBindingAnnotations = 0;
-      for (PsiAnnotation annotation : annotations) {
-        if (isBindingAnnotation(annotation)) {
-          numBindingAnnotations++;
-        }
-      }
-      if (numBindingAnnotations > 1) {
-        registerVariableError(variable);
-      }
+    protected @NotNull String buildErrorString(Object... infos) {
+        return GuiceBundle.message("multiple.binding.annotations.problem.descriptor");
     }
-  }
 
-  public static boolean isBindingAnnotation(PsiAnnotation annotation) {
-    final PsiJavaCodeReferenceElement referenceElement = annotation.getNameReferenceElement();
-    if (referenceElement == null) {
-      return false;
+    @Override
+    public BaseInspectionVisitor buildVisitor() {
+        return new Visitor();
     }
-    final PsiElement element = referenceElement.resolve();
-    if (!(element instanceof PsiClass annotationClass)) {
-      return false;
+
+    private static class Visitor extends BaseInspectionVisitor {
+        @Override
+        public void visitVariable(@NotNull PsiVariable variable) {
+            super.visitVariable(variable);
+            final PsiModifierList modifiers = variable.getModifierList();
+            if (modifiers == null) {
+                return;
+            }
+            final PsiAnnotation[] annotations = modifiers.getAnnotations();
+            int numBindingAnnotations = 0;
+            for (PsiAnnotation annotation : annotations) {
+                if (isBindingAnnotation(annotation)) {
+                    numBindingAnnotations++;
+                }
+            }
+            if (numBindingAnnotations > 1) {
+                registerVariableError(variable);
+            }
+        }
     }
-    return AnnotationUtil.isAnnotated(annotationClass, "com.google.inject.BindingAnnotation", CHECK_HIERARCHY);
-  }
+
+    public static boolean isBindingAnnotation(PsiAnnotation annotation) {
+        final PsiJavaCodeReferenceElement referenceElement = annotation.getNameReferenceElement();
+        if (referenceElement == null) {
+            return false;
+        }
+        final PsiElement element = referenceElement.resolve();
+        if (!(element instanceof PsiClass annotationClass)) {
+            return false;
+        }
+        return AnnotationUtil.isAnnotated(annotationClass, "com.google.inject.BindingAnnotation", CHECK_HIERARCHY);
+    }
 }

@@ -13,29 +13,29 @@ import com.intellij.psi.util.PsiTreeUtil;
 import com.intellij.util.IncorrectOperationException;
 import org.jetbrains.annotations.NotNull;
 
-class DeleteBindingFix implements LocalQuickFix{
+class DeleteBindingFix implements LocalQuickFix {
     private static final Logger LOGGER = Logger.getInstance("RedundantToProviderBindingInspection");
 
     @Override
-    public @NotNull String getName(){
+    public @NotNull String getName() {
         return GuiceBundle.message("delete.binding");
     }
 
     @Override
-    public @NotNull String getFamilyName(){
+    public @NotNull String getFamilyName() {
         return "";
     }
 
     @Override
-    public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor){
+    public void applyFix(@NotNull Project project, @NotNull ProblemDescriptor descriptor) {
         final PsiMethodCallExpression call =
                 PsiTreeUtil.getParentOfType(descriptor.getPsiElement(), PsiMethodCallExpression.class);
         assert call != null;
         final PsiExpression qualifier = call.getMethodExpression().getQualifierExpression();
-        try{
+        try {
             assert qualifier != null;
             MutationUtils.replaceExpression(qualifier.getText(), call);
-        } catch(IncorrectOperationException e){
+        } catch (IncorrectOperationException e) {
             LOGGER.error(e);
         }
     }

@@ -7,18 +7,18 @@ import com.intellij.psi.*;
 import com.intellij.util.IncorrectOperationException;
 import org.jetbrains.annotations.NotNull;
 
-public final class ToggleInjectionRequiredIntention extends MutablyNamedIntention{
+public final class ToggleInjectionRequiredIntention extends MutablyNamedIntention {
     @Override
-    protected String getTextForElement(PsiElement element){
+    protected String getTextForElement(PsiElement element) {
         final PsiAnnotation annotation = (PsiAnnotation) element;
         final PsiAnnotationMemberValue value = annotation.findAttributeValue("optional");
-        if(value == null){
+        if (value == null) {
             return GuiceBundle.message("make.injection.optional");
         }
-        if(value instanceof PsiLiteralExpression){
-            if(value.getText().equals("false")){
+        if (value instanceof PsiLiteralExpression) {
+            if (value.getText().equals("false")) {
                 return GuiceBundle.message("make.injection.optional");
-            } else{
+            } else {
                 return GuiceBundle.message("make.injection.mandatory");
             }
         }
@@ -26,28 +26,28 @@ public final class ToggleInjectionRequiredIntention extends MutablyNamedIntentio
     }
 
     @Override
-    public @NotNull String getFamilyName(){
+    public @NotNull String getFamilyName() {
         return GuiceBundle.message("toggle.injection.required.family.name");
     }
 
     @Override
-    protected @NotNull PsiElementPredicate getElementPredicate(){
+    protected @NotNull PsiElementPredicate getElementPredicate() {
         return new ToggleInjectionRequiredPredicate();
     }
 
     @Override
-    protected void processIntention(@NotNull PsiElement element) throws IncorrectOperationException{
+    protected void processIntention(@NotNull PsiElement element) throws IncorrectOperationException {
         final PsiAnnotation annotation = (PsiAnnotation) element;
         final PsiAnnotationMemberValue value = annotation.findAttributeValue("optional");
-        if(value == null){
+        if (value == null) {
             MutationUtils.replaceAnnotation(annotation, "@com.google.inject.Inject(optional = true)");
-        } else if(value instanceof PsiLiteralExpression){
-            if(value.getText().equals("false")){
+        } else if (value instanceof PsiLiteralExpression) {
+            if (value.getText().equals("false")) {
                 MutationUtils.replaceAnnotation(annotation, "@com.google.inject.Inject(optional = true)");
-            } else{
+            } else {
                 MutationUtils.replaceAnnotation(annotation, "@com.google.inject.Inject");
             }
-        } else{
+        } else {
             MutationUtils.negateExpression((PsiExpression) value);
         }
     }

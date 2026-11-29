@@ -15,10 +15,22 @@ public class GuicedEEProjectWizardData {
         private boolean firebaseAdmin;
         private boolean commercetools;
 
-        public boolean isFirebaseAdmin() { return firebaseAdmin; }
-        public void setFirebaseAdmin(boolean value) { firebaseAdmin = value; }
-        public boolean isCommercetools() { return commercetools; }
-        public void setCommercetools(boolean value) { commercetools = value; }
+        public boolean isFirebaseAdmin() {
+            return firebaseAdmin;
+        }
+
+        public void setFirebaseAdmin(boolean value) {
+            firebaseAdmin = value;
+        }
+
+        public boolean isCommercetools() {
+            return commercetools;
+        }
+
+        public void setCommercetools(boolean value) {
+            commercetools = value;
+        }
+
         private String name;
         private String artifactId;
 
@@ -532,90 +544,144 @@ public class GuicedEEProjectWizardData {
             }
         }
 
-        public boolean isMessagingKafka() { return messagingKafka; }
+        public boolean isMessagingKafka() {
+            return messagingKafka;
+        }
+
         public void setMessagingKafka(boolean v) {
             this.messagingKafka = v;
             if (v) this.messaging = true;
         }
 
-        public boolean isMessagingIBMMQ() { return messagingIBMMQ; }
+        public boolean isMessagingIBMMQ() {
+            return messagingIBMMQ;
+        }
+
         public void setMessagingIBMMQ(boolean v) {
             this.messagingIBMMQ = v;
             if (v) this.messaging = true;
         }
 
-        public boolean isCaching() { return caching; }
-        public void setCaching(boolean caching) { this.caching = caching; }
+        public boolean isCaching() {
+            return caching;
+        }
 
-        public boolean isCachingHazelcast() { return cachingHazelcast; }
+        public void setCaching(boolean caching) {
+            this.caching = caching;
+        }
+
+        public boolean isCachingHazelcast() {
+            return cachingHazelcast;
+        }
+
         public void setCachingHazelcast(boolean v) {
             this.cachingHazelcast = v;
             if (v) this.caching = true;
             else this.vertxClustering = false;
         }
 
-        public boolean isVertxClustering() { return vertxClustering; }
+        public boolean isVertxClustering() {
+            return vertxClustering;
+        }
+
         public void setVertxClustering(boolean enabled) {
             this.vertxClustering = enabled;
             if (enabled) setCachingHazelcast(true);
         }
 
-        public boolean isCachingEhCache() { return cachingEhCache; }
+        public boolean isCachingEhCache() {
+            return cachingEhCache;
+        }
+
         public void setCachingEhCache(boolean v) {
             this.cachingEhCache = v;
             if (v) this.caching = true;
         }
 
-        public boolean isMailClient() { return mailClient; }
-        public void setMailClient(boolean v) { this.mailClient = v; }
+        public boolean isMailClient() {
+            return mailClient;
+        }
 
-        public boolean isAuthProvider() { return authProvider; }
-        public void setAuthProvider(boolean v) { this.authProvider = v; }
+        public void setMailClient(boolean v) {
+            this.mailClient = v;
+        }
+
+        public boolean isAuthProvider() {
+            return authProvider;
+        }
+
+        public void setAuthProvider(boolean v) {
+            this.authProvider = v;
+        }
 
         // Auth sub-options
-        public boolean isAuthOAuth2() { return authOAuth2; }
+        public boolean isAuthOAuth2() {
+            return authOAuth2;
+        }
+
         public void setAuthOAuth2(boolean v) {
             this.authOAuth2 = v;
             if (v) this.authProvider = true;
         }
 
-        public boolean isAuthJwt() { return authJwt; }
+        public boolean isAuthJwt() {
+            return authJwt;
+        }
+
         public void setAuthJwt(boolean v) {
             this.authJwt = v;
             if (v) this.authProvider = true;
         }
 
-        public boolean isAuthAbac() { return authAbac; }
+        public boolean isAuthAbac() {
+            return authAbac;
+        }
+
         public void setAuthAbac(boolean v) {
             this.authAbac = v;
             if (v) this.authProvider = true;
         }
 
-        public boolean isAuthOtp() { return authOtp; }
+        public boolean isAuthOtp() {
+            return authOtp;
+        }
+
         public void setAuthOtp(boolean v) {
             this.authOtp = v;
             if (v) this.authProvider = true;
         }
 
-        public boolean isAuthPropertyFile() { return authPropertyFile; }
+        public boolean isAuthPropertyFile() {
+            return authPropertyFile;
+        }
+
         public void setAuthPropertyFile(boolean v) {
             this.authPropertyFile = v;
             if (v) this.authProvider = true;
         }
 
-        public boolean isAuthLdap() { return authLdap; }
+        public boolean isAuthLdap() {
+            return authLdap;
+        }
+
         public void setAuthLdap(boolean v) {
             this.authLdap = v;
             if (v) this.authProvider = true;
         }
 
-        public boolean isAuthHtpasswd() { return authHtpasswd; }
+        public boolean isAuthHtpasswd() {
+            return authHtpasswd;
+        }
+
         public void setAuthHtpasswd(boolean v) {
             this.authHtpasswd = v;
             if (v) this.authProvider = true;
         }
 
-        public boolean isAuthHtdigest() { return authHtdigest; }
+        public boolean isAuthHtdigest() {
+            return authHtdigest;
+        }
+
         public void setAuthHtdigest(boolean v) {
             this.authHtdigest = v;
             if (v) this.authProvider = true;
@@ -623,87 +689,149 @@ public class GuicedEEProjectWizardData {
 
         // ── Backward-compatible stubs for removed features ──
 
-        public boolean isDatabaseCassandra() { return databaseCassandra; }
+        public boolean isDatabaseCassandra() {
+            return databaseCassandra;
+        }
+
         public void setDatabaseCassandra(boolean v) {
             this.databaseCassandra = v;
             if (v) this.database = true;
         }
 
-        public boolean isDatabaseMongoDB() { return databaseMongoDB; }
+        public boolean isDatabaseMongoDB() {
+            return databaseMongoDB;
+        }
+
         public void setDatabaseMongoDB(boolean v) {
             this.databaseMongoDB = v;
             if (v) this.database = true;
         }
 
-        public boolean isDatabaseRedis() { return databaseRedis; }
+        public boolean isDatabaseRedis() {
+            return databaseRedis;
+        }
+
         public void setDatabaseRedis(boolean v) {
             this.databaseRedis = v;
             if (v) this.database = true;
         }
 
-        @Deprecated public boolean isMessagingAMQP() { return false; }
-        @Deprecated public void setMessagingAMQP(boolean v) { }
+        @Deprecated
+        public boolean isMessagingAMQP() {
+            return false;
+        }
 
-        @Deprecated public boolean isMessagingMQTT() { return false; }
-        @Deprecated public void setMessagingMQTT(boolean v) { }
+        @Deprecated
+        public void setMessagingAMQP(boolean v) {}
 
+        @Deprecated
+        public boolean isMessagingMQTT() {
+            return false;
+        }
 
-        @Deprecated public boolean isCachingVertxHazelcast() { return false; }
-        @Deprecated public void setCachingVertxHazelcast(boolean v) { }
+        @Deprecated
+        public void setMessagingMQTT(boolean v) {}
 
-        @Deprecated public boolean isMicroProfileLogging() { return false; }
-        @Deprecated public void setMicroProfileLogging(boolean v) { }
+        @Deprecated
+        public boolean isCachingVertxHazelcast() {
+            return false;
+        }
 
-        @Deprecated public boolean isMicroProfileZipkin() { return false; }
-        @Deprecated public void setMicroProfileZipkin(boolean v) { }
+        @Deprecated
+        public void setCachingVertxHazelcast(boolean v) {}
+
+        @Deprecated
+        public boolean isMicroProfileLogging() {
+            return false;
+        }
+
+        @Deprecated
+        public void setMicroProfileLogging(boolean v) {}
+
+        @Deprecated
+        public boolean isMicroProfileZipkin() {
+            return false;
+        }
+
+        @Deprecated
+        public void setMicroProfileZipkin(boolean v) {}
 
         // Cloud
-        public boolean isCloud() { return cloud; }
-        public void setCloud(boolean cloud) { this.cloud = cloud; }
+        public boolean isCloud() {
+            return cloud;
+        }
 
-        public boolean isCloudServiceDiscovery() { return cloudServiceDiscovery; }
+        public void setCloud(boolean cloud) {
+            this.cloud = cloud;
+        }
+
+        public boolean isCloudServiceDiscovery() {
+            return cloudServiceDiscovery;
+        }
+
         public void setCloudServiceDiscovery(boolean v) {
             this.cloudServiceDiscovery = v;
             if (v) this.cloud = true;
         }
 
-        public boolean isCloudRuntimeAutoconfigure() { return cloudRuntimeAutoconfigure; }
+        public boolean isCloudRuntimeAutoconfigure() {
+            return cloudRuntimeAutoconfigure;
+        }
+
         public void setCloudRuntimeAutoconfigure(boolean v) {
             this.cloudRuntimeAutoconfigure = v;
             if (v) this.cloud = true;
         }
 
-        public boolean isCloudServiceRegistry() { return cloudServiceRegistry; }
+        public boolean isCloudServiceRegistry() {
+            return cloudServiceRegistry;
+        }
+
         public void setCloudServiceRegistry(boolean v) {
             this.cloudServiceRegistry = v;
             if (v) this.cloud = true;
         }
 
-        public boolean isCloudConsul() { return cloudConsul; }
+        public boolean isCloudConsul() {
+            return cloudConsul;
+        }
+
         public void setCloudConsul(boolean v) {
             this.cloudConsul = v;
             if (v) this.cloud = true;
         }
 
-        public boolean isCloudConsulServiceResolver() { return cloudConsulServiceResolver; }
+        public boolean isCloudConsulServiceResolver() {
+            return cloudConsulServiceResolver;
+        }
+
         public void setCloudConsulServiceResolver(boolean v) {
             this.cloudConsulServiceResolver = v;
             if (v) this.cloud = true;
         }
 
-        public boolean isCloudFaultTolerance() { return cloudFaultTolerance; }
+        public boolean isCloudFaultTolerance() {
+            return cloudFaultTolerance;
+        }
+
         public void setCloudFaultTolerance(boolean v) {
             this.cloudFaultTolerance = v;
             if (v) this.cloud = true;
         }
 
-        public boolean isCloudGraphQL() { return cloudGraphQL; }
+        public boolean isCloudGraphQL() {
+            return cloudGraphQL;
+        }
+
         public void setCloudGraphQL(boolean v) {
             this.cloudGraphQL = v;
             if (v) this.cloud = true;
         }
 
-        public boolean isCloudMCP() { return cloudMCP; }
+        public boolean isCloudMCP() {
+            return cloudMCP;
+        }
+
         public void setCloudMCP(boolean v) {
             this.cloudMCP = v;
             if (v) this.cloud = true;
@@ -730,13 +858,24 @@ public class GuicedEEProjectWizardData {
     private boolean jlinkPackaging;
     private boolean nativeImagePackaging;
 
-    public boolean isNativeImagePackaging() { return nativeImagePackaging; }
-    public void setNativeImagePackaging(boolean value) { nativeImagePackaging = value; }
+    public boolean isNativeImagePackaging() {
+        return nativeImagePackaging;
+    }
+
+    public void setNativeImagePackaging(boolean value) {
+        nativeImagePackaging = value;
+    }
+
     private boolean useModitect = true; // true = Moditect, false = maven-jlink-plugin
     private boolean kotlin = false;
 
-    public boolean isKotlin() { return kotlin; }
-    public void setKotlin(boolean kotlin) { this.kotlin = kotlin; }
+    public boolean isKotlin() {
+        return kotlin;
+    }
+
+    public void setKotlin(boolean kotlin) {
+        this.kotlin = kotlin;
+    }
 
     private boolean useGradle = false; // true = Gradle, false = Maven
 
@@ -745,7 +884,7 @@ public class GuicedEEProjectWizardData {
 
     /**
      * Adds a new module to the project.
-     * 
+     *
      * @param name The display name of the module
      * @param artifactId The Maven artifact ID of the module
      * @return The newly created module data
@@ -758,7 +897,7 @@ public class GuicedEEProjectWizardData {
 
     /**
      * Removes a module from the project.
-     * 
+     *
      * @param module The module to remove
      */
     public void removeModule(ModuleData module) {
@@ -767,7 +906,7 @@ public class GuicedEEProjectWizardData {
 
     /**
      * Gets the list of modules.
-     * 
+     *
      * @return The list of modules
      */
     public List<ModuleData> getModules() {

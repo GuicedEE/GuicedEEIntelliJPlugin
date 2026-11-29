@@ -14,42 +14,39 @@ import org.jetbrains.annotations.Nullable;
 
 import static com.intellij.codeInsight.intention.preview.IntentionPreviewInfo.EMPTY;
 
-public abstract class Intention implements IntentionAction{
+public abstract class Intention implements IntentionAction {
     private final PsiElementPredicate predicate;
 
     /**
      * @noinspection AbstractMethodCallInConstructor
      */
-    protected Intention(){
+    protected Intention() {
         super();
         predicate = getElementPredicate();
     }
 
     @Override
-    public void invoke(@NotNull Project project, Editor editor, PsiFile psiFile)
-            throws IncorrectOperationException{
+    public void invoke(@NotNull Project project, Editor editor, PsiFile psiFile) throws IncorrectOperationException {
         final PsiElement element = findMatchingElement(psiFile, editor);
-        if(element == null){
+        if (element == null) {
             return;
         }
 
         processIntention(element);
     }
 
-    protected abstract void processIntention(@NotNull PsiElement element)
-            throws IncorrectOperationException;
+    protected abstract void processIntention(@NotNull PsiElement element) throws IncorrectOperationException;
 
     protected abstract @NotNull PsiElementPredicate getElementPredicate();
 
-    public @Nullable PsiElement findMatchingElement(PsiFile file,
-                                                    Editor editor){
+    public @Nullable PsiElement findMatchingElement(PsiFile file, Editor editor) {
         final CaretModel caretModel = editor.getCaretModel();
         final int position = caretModel.getOffset();
         PsiElement element = file.findElementAt(position);
-        while(element != null){
-            if(predicate.satisfiedBy(element)){
+        while (element != null) {
+            if (predicate.satisfiedBy(element)) {
                 return element;
-            } else{
+            } else {
                 element = element.getParent();
             }
         }
@@ -57,17 +54,18 @@ public abstract class Intention implements IntentionAction{
     }
 
     @Override
-    public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile psiFile){
+    public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile psiFile) {
         return findMatchingElement(psiFile, editor) != null;
     }
 
     @Override
-    public boolean startInWriteAction(){
+    public boolean startInWriteAction() {
         return true;
     }
 
-  @Override
-  public @NotNull IntentionPreviewInfo generatePreview(@NotNull Project project, @NotNull Editor editor, @NotNull PsiFile psiFile) {
-    return EMPTY; // todo: ???
-  }
+    @Override
+    public @NotNull IntentionPreviewInfo generatePreview(
+            @NotNull Project project, @NotNull Editor editor, @NotNull PsiFile psiFile) {
+        return EMPTY; // todo: ???
+    }
 }

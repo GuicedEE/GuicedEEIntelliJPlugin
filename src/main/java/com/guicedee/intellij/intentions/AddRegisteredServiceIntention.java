@@ -16,7 +16,8 @@ import org.jetbrains.annotations.NotNull;
 public class AddRegisteredServiceIntention extends PsiElementBaseIntentionAction implements IntentionAction {
 
     @Override
-    public void invoke(@NotNull Project project, Editor editor, @NotNull PsiElement element) throws IncorrectOperationException {
+    public void invoke(@NotNull Project project, Editor editor, @NotNull PsiElement element)
+            throws IncorrectOperationException {
         PsiJavaFile file = (PsiJavaFile) element.getContainingFile();
         if (!file.getName().equals("package-info.java")) return;
 
@@ -63,4 +64,3 @@ public class AddRegisteredServiceIntention extends PsiElementBaseIntentionAction
         return "Guiced";
     }
 }
-

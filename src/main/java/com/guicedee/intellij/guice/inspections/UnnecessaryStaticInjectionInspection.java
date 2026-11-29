@@ -10,66 +10,68 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public final class UnnecessaryStaticInjectionInspection extends BaseInspection {
-  @Override
-  protected @NotNull String buildErrorString(Object... infos) {
-    return GuiceBundle.message("unnecessary.static.injection.problem.descriptor");
-  }
-
-  @Override
-  public BaseInspectionVisitor buildVisitor() {
-    return new Visitor();
-  }
-
-  @Override
-  public @Nullable LocalQuickFix buildFix(PsiElement location, Object[] infos) {
-    return new DeleteBindingFix();
-  }
-
-  private static class Visitor extends BaseInspectionVisitor {
     @Override
-    public void visitMethodCallExpression(@NotNull PsiMethodCallExpression expression) {
-      super.visitMethodCallExpression(expression);
-      final PsiReferenceExpression methodExpression = expression.getMethodExpression();
-      final String methodName = methodExpression.getReferenceName();
-      if (!"requestStaticInjection".equals(methodName)) {
-        return;
-      }
-      final PsiExpression[] args = expression.getArgumentList().getExpressions();
-      for (PsiExpression arg : args) {
-        if (!(arg instanceof PsiClassObjectAccessExpression)) {
-          continue;
-        }
-        final PsiTypeElement classTypeElement = ((PsiClassObjectAccessExpression)arg).getOperand();
-        final PsiType classType = classTypeElement.getType();
-        if (!(classType instanceof PsiClassType)) {
-          continue;
-        }
-        final PsiClass classToBindStatically = ((PsiClassType)classType).resolve();
-        if (classToBindStatically == null) {
-          continue;
-        }
-        if (!classHasStaticInjects(classToBindStatically)) {
-          registerError(classTypeElement);
-        }
-      }
+    protected @NotNull String buildErrorString(Object... infos) {
+        return GuiceBundle.message("unnecessary.static.injection.problem.descriptor");
     }
 
-    private static boolean classHasStaticInjects(PsiClass aClass) {
-      final PsiMethod[] methods = aClass.getMethods();
-      for (PsiMethod method : methods) {
-        if (method.hasModifierProperty(PsiModifier.STATIC) &&
-            AnnotationUtil.isAnnotated(method, GuiceAnnotations.INJECTS, AnnotationUtil.CHECK_HIERARCHY)) {
-          return true;
-        }
-      }
-      final PsiField[] fields = aClass.getFields();
-      for (PsiField field : fields) {
-        if (field.hasModifierProperty(PsiModifier.STATIC) &&
-            AnnotationUtil.isAnnotated(field, GuiceAnnotations.INJECTS, AnnotationUtil.CHECK_HIERARCHY)) {
-          return true;
-        }
-      }
-      return false;
+    @Override
+    public BaseInspectionVisitor buildVisitor() {
+        return new Visitor();
     }
-  }
+
+    @Override
+    public @Nullable LocalQuickFix buildFix(PsiElement location, Object[] infos) {
+        return new DeleteBindingFix();
+    }
+
+    private static class Visitor extends BaseInspectionVisitor {
+        @Override
+        public void visitMethodCallExpression(@NotNull PsiMethodCallExpression expression) {
+            super.visitMethodCallExpression(expression);
+            final PsiReferenceExpression methodExpression = expression.getMethodExpression();
+            final String methodName = methodExpression.getReferenceName();
+            if (!"requestStaticInjection".equals(methodName)) {
+                return;
+            }
+            final PsiExpression[] args = expression.getArgumentList().getExpressions();
+            for (PsiExpression arg : args) {
+                if (!(arg instanceof PsiClassObjectAccessExpression)) {
+                    continue;
+                }
+                final PsiTypeElement classTypeElement = ((PsiClassObjectAccessExpression) arg).getOperand();
+                final PsiType classType = classTypeElement.getType();
+                if (!(classType instanceof PsiClassType)) {
+                    continue;
+                }
+                final PsiClass classToBindStatically = ((PsiClassType) classType).resolve();
+                if (classToBindStatically == null) {
+                    continue;
+                }
+                if (!classHasStaticInjects(classToBindStatically)) {
+                    registerError(classTypeElement);
+                }
+            }
+        }
+
+        private static boolean classHasStaticInjects(PsiClass aClass) {
+            final PsiMethod[] methods = aClass.getMethods();
+            for (PsiMethod method : methods) {
+                if (method.hasModifierProperty(PsiModifier.STATIC)
+                        && AnnotationUtil.isAnnotated(
+                                method, GuiceAnnotations.INJECTS, AnnotationUtil.CHECK_HIERARCHY)) {
+                    return true;
+                }
+            }
+            final PsiField[] fields = aClass.getFields();
+            for (PsiField field : fields) {
+                if (field.hasModifierProperty(PsiModifier.STATIC)
+                        && AnnotationUtil.isAnnotated(
+                                field, GuiceAnnotations.INJECTS, AnnotationUtil.CHECK_HIERARCHY)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
 }

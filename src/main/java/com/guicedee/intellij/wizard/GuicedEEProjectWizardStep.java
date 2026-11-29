@@ -162,7 +162,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myMultiModuleCheckBox = new JCheckBox("Multi-Module Project");
         myJlinkPackagingCheckBox = new JCheckBox("jlink runtime image");
         myNativeImageCheckBox = new JCheckBox("Native image starter (SPI)");
-        myNativeImageCheckBox.setToolTipText("Generate SPI discovery, reflection registration and GraalVM build instructions. Integration metadata may need customization.");
+        myNativeImageCheckBox.setToolTipText(
+                "Generate SPI discovery, reflection registration and GraalVM build instructions. Integration metadata may need customization.");
         myNativeImageCheckBox.addActionListener(e -> {
             if (myNativeImageCheckBox.isSelected()) {
                 myJlinkPackagingCheckBox.setSelected(false);
@@ -179,7 +180,7 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myBuildToolPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         myBuildToolPanel.add(myMavenRadioButton);
         myBuildToolPanel.add(myGradleRadioButton);
-        myLanguageChoice = new JComboBox<>(new String[]{"Java", "Kotlin"});
+        myLanguageChoice = new JComboBox<>(new String[] {"Java", "Kotlin"});
         myLanguageChoice.setSelectedIndex(myWizardData.isKotlin() ? 1 : 0);
         myBuildToolPanel.add(new JBLabel("Language:"));
         myBuildToolPanel.add(myLanguageChoice);
@@ -234,7 +235,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
                     if (selectedModule != null) {
                         String artifactId = myModuleArtifactIdField.getText().trim();
                         if (!artifactId.isEmpty()) {
-                            String newModuleName = generateModuleNameFromGroupIdAndArtifactId(myGroupIdField.getText(), artifactId);
+                            String newModuleName =
+                                    generateModuleNameFromGroupIdAndArtifactId(myGroupIdField.getText(), artifactId);
                             myModuleNameField.setText(newModuleName);
                             updateSelectedModule();
                         }
@@ -305,13 +307,15 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
                     // If single-module is enabled, ensure only one module is shown
                     if (myWizardData.getModules().size() > 1) {
                         // Keep only the first module
-                        GuicedEEProjectWizardData.ModuleData firstModule = myWizardData.getModules().get(0);
+                        GuicedEEProjectWizardData.ModuleData firstModule =
+                                myWizardData.getModules().get(0);
                         myWizardData.getModules().clear();
                         myWizardData.getModules().add(firstModule);
                     } else if (myWizardData.getModules().isEmpty()) {
                         // If no modules, add a default one
                         String artifactId = "guicedee-app";
-                        String moduleName = generateModuleNameFromGroupIdAndArtifactId(myGroupIdField.getText(), artifactId);
+                        String moduleName =
+                                generateModuleNameFromGroupIdAndArtifactId(myGroupIdField.getText(), artifactId);
                         myWizardData.addModule(moduleName, artifactId);
                     }
                 }
@@ -381,7 +385,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             }
         } else {
             // For single-module projects, use the module artifact ID field
-            if (myModuleArtifactIdField != null && !myModuleArtifactIdField.getText().isEmpty()) {
+            if (myModuleArtifactIdField != null
+                    && !myModuleArtifactIdField.getText().isEmpty()) {
                 myWizardData.setArtifactId(myModuleArtifactIdField.getText());
             }
         }
@@ -416,7 +421,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             boolean superValidate = super.validate();
             System.out.println("[DEBUG_LOG] super.validate() returned: " + superValidate);
             ValidationInfo validationInfo = validateFields();
-            System.out.println("[DEBUG_LOG] validateFields() returned: " + (validationInfo == null ? "null" : validationInfo.message));
+            System.out.println("[DEBUG_LOG] validateFields() returned: "
+                    + (validationInfo == null ? "null" : validationInfo.message));
             return superValidate && validationInfo == null;
         } catch (ConfigurationException e) {
             System.out.println("[DEBUG_LOG] ConfigurationException in validate(): " + e.getTitle());
@@ -441,7 +447,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
                 return new ValidationInfo("Artifact ID cannot be empty", myModuleArtifactIdField);
             }
         } else {
-            if (myModuleArtifactIdField != null && myModuleArtifactIdField.getText().trim().isEmpty()) {
+            if (myModuleArtifactIdField != null
+                    && myModuleArtifactIdField.getText().trim().isEmpty()) {
                 return new ValidationInfo("Artifact ID cannot be empty", myModuleArtifactIdField);
             }
         }
@@ -456,8 +463,10 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
             // Validate Java module name syntax
             if (!moduleName.matches("[a-zA-Z][a-zA-Z0-9]*(\\.[a-zA-Z][a-zA-Z0-9]*)*")) {
                 // Add a more descriptive error message
-                return new ValidationInfo("Module name must follow Java module name syntax (e.g., 'com.example.module'). " +
-                        "It will be automatically defaulted to package name + artifact name.", myModuleNameField);
+                return new ValidationInfo(
+                        "Module name must follow Java module name syntax (e.g., 'com.example.module'). "
+                                + "It will be automatically defaulted to package name + artifact name.",
+                        myModuleNameField);
             }
         }
 
@@ -513,7 +522,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myModulesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         myModulesList.setCellRenderer(new DefaultListCellRenderer() {
             @Override
-            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+            public Component getListCellRendererComponent(
+                    JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
                 if (value instanceof GuicedEEProjectWizardData.ModuleData) {
                     GuicedEEProjectWizardData.ModuleData module = (GuicedEEProjectWizardData.ModuleData) value;
@@ -681,8 +691,10 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myModuleCachingOptionsPanel = new JPanel(new GridLayout(0, 2, 5, 5));
         myModuleCachingHazelcastCheckBox = new JCheckBox("Hazelcast");
         myModuleVertxClusteringCheckBox = new JCheckBox("Vert.x clustering (Hazelcast)");
-        myModuleVertxClusteringCheckBox.setToolTipText("Generate explicit TCP membership and event-bus configuration with local node examples.");
-        myModuleCachingHazelcastCheckBox.setToolTipText("Generate an owned cache member; event-bus clustering is a separate option.");
+        myModuleVertxClusteringCheckBox.setToolTipText(
+                "Generate explicit TCP membership and event-bus configuration with local node examples.");
+        myModuleCachingHazelcastCheckBox.setToolTipText(
+                "Generate an owned cache member; event-bus clustering is a separate option.");
         myModuleCachingEhCacheCheckBox = new JCheckBox("EhCache");
         myModuleCachingOptionsPanel.add(myModuleCachingHazelcastCheckBox);
         myModuleCachingOptionsPanel.add(myModuleVertxClusteringCheckBox);
@@ -719,7 +731,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myModuleCloudGraphQLCheckBox = new JCheckBox("GraphQL");
         myModuleCloudMCPCheckBox = new JCheckBox("MCP Server");
         myModuleCloudMCPCheckBox.setEnabled(false);
-        myModuleCloudMCPCheckBox.setToolTipText("The MCP server has no buildable Maven artifact in this Guiced release.");
+        myModuleCloudMCPCheckBox.setToolTipText(
+                "The MCP server has no buildable Maven artifact in this Guiced release.");
         myFirebaseAdminCheckBox = new JCheckBox("Firebase Admin (Auth, Messaging, Firestore)");
         myCommercetoolsCheckBox = new JCheckBox("Commercetools SDK (API + GraphQL client)");
         myModuleCloudOptionsPanel.add(myModuleCloudServiceDiscoveryCheckBox);
@@ -758,7 +771,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
                     // If module name is empty or invalid, default it to package name + artifact name
                     String artifactId = myModuleArtifactIdField.getText().trim();
                     if (!artifactId.isEmpty()) {
-                        String newModuleName = generateModuleNameFromGroupIdAndArtifactId(myGroupIdField.getText(), artifactId);
+                        String newModuleName =
+                                generateModuleNameFromGroupIdAndArtifactId(myGroupIdField.getText(), artifactId);
                         myModuleNameField.setText(newModuleName);
                         updateSelectedModule();
                     }
@@ -789,7 +803,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
                     // If module name is empty or invalid, default it to package name + artifact name
                     String artifactId = myModuleArtifactIdField.getText().trim();
                     if (!artifactId.isEmpty()) {
-                        String newModuleName = generateModuleNameFromGroupIdAndArtifactId(myGroupIdField.getText(), artifactId);
+                        String newModuleName =
+                                generateModuleNameFromGroupIdAndArtifactId(myGroupIdField.getText(), artifactId);
                         myModuleNameField.setText(newModuleName);
                         updateSelectedModule();
                     }
@@ -1310,7 +1325,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
      * Adds a new module to the project.
      */
     private void addModule() {
-        String moduleArtifactId = myWizardData.getArtifactId() + "-module" + (myWizardData.getModules().size() + 1);
+        String moduleArtifactId = myWizardData.getArtifactId() + "-module"
+                + (myWizardData.getModules().size() + 1);
         // Default module name to package name + artifact name (in Java module name format)
         String moduleName = generateModuleNameFromGroupIdAndArtifactId(myWizardData.getGroupId(), moduleArtifactId);
 
@@ -1378,9 +1394,10 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         myWizardData.setDatabaseApplication(databaseApplication);
         myWizardData.setRabbitMQSupport(rabbitMQSupport);
 
-        System.out.println("[DEBUG_LOG] Updated project-level flags: webApplication=" + webApplication + 
-                           ", databaseApplication=" + databaseApplication + 
-                           ", rabbitMQSupport=" + rabbitMQSupport);
+        System.out.println(
+                "[DEBUG_LOG] Updated project-level flags: webApplication=" + webApplication + ", databaseApplication="
+                        + databaseApplication + ", rabbitMQSupport="
+                        + rabbitMQSupport);
     }
 
     /**
@@ -1416,4 +1433,3 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
         }
     }
 }
-

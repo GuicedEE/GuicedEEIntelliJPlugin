@@ -10,32 +10,32 @@ import org.jetbrains.annotations.NonNls;
 import java.io.IOException;
 import java.util.Properties;
 
-public class GuiceProviderBuilder{
+public class GuiceProviderBuilder {
     private String className = null;
     private String providedClassName = null;
 
-    public void setClassName(String className){
+    public void setClassName(String className) {
         this.className = className;
     }
 
-    public void setProvidedClassName(String providedClassName){
+    public void setProvidedClassName(String providedClassName) {
         this.providedClassName = providedClassName;
     }
 
-    public String buildProviderClass(Project project) throws IOException{
+    public String buildProviderClass(Project project) throws IOException {
         final @NonNls StringBuilder out = new StringBuilder(1024);
         final FileTemplateManager templateManager = FileTemplateManager.getInstance(project);
         FileTemplate headerTemplate;
-        try{
+        try {
             headerTemplate = templateManager.getDefaultTemplate(FileTemplateManager.FILE_HEADER_TEMPLATE_NAME);
-        } catch(Exception e){
+        } catch (Exception e) {
             headerTemplate = null;
         }
         final Properties defaultProperties = templateManager.getDefaultProperties();
         final @NonNls Properties properties = new Properties(defaultProperties);
         properties.setProperty("PACKAGE_NAME", "");
         properties.setProperty("NAME", className);
-        if(headerTemplate != null){
+        if (headerTemplate != null) {
             final @NonNls String headerText = headerTemplate.getText(properties);
 
             final String cleanedText = headerText.replace("public file header " + className + " { }", "");

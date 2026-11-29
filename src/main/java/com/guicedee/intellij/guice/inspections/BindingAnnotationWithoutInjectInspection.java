@@ -14,64 +14,69 @@ import java.util.List;
 import static com.intellij.codeInsight.AnnotationUtil.CHECK_HIERARCHY;
 
 public final class BindingAnnotationWithoutInjectInspection extends BaseInspection {
-  private static final Collection<String> INJECT_OR_PROVIDES =
-    List.of(GuiceAnnotations.INJECT, GuiceAnnotations.JAVAX_INJECT, GuiceAnnotations.JAKARTA_INJECT, GuiceAnnotations.PROVIDES);
+    private static final Collection<String> INJECT_OR_PROVIDES = List.of(
+            GuiceAnnotations.INJECT,
+            GuiceAnnotations.JAVAX_INJECT,
+            GuiceAnnotations.JAKARTA_INJECT,
+            GuiceAnnotations.PROVIDES);
 
-  @Override
-  protected @NotNull String buildErrorString(Object... infos) {
-    return GuiceBundle.message("binding.annotation.without.inject.problem.descriptor");
-  }
-
-  @Override
-  public BaseInspectionVisitor buildVisitor() {
-    return new Visitor();
-  }
-
-  private static class Visitor extends BaseInspectionVisitor {
     @Override
-    public void visitAnnotation(@NotNull PsiAnnotation annotation) {
-      super.visitAnnotation(annotation);
-      if (!isBindingAnnotation(annotation)) {
-        return;
-      }
-      final PsiVariable boundVariable = PsiTreeUtil.getParentOfType(annotation, PsiVariable.class);
-      if (boundVariable == null) {
-        return;
-      }
-      if (boundVariable instanceof PsiField) {
-        if (!AnnotationUtil.isAnnotated(boundVariable, GuiceAnnotations.INJECTS, CHECK_HIERARCHY)) {
-          registerError(annotation);
-        }
-      }
-      else if (boundVariable instanceof PsiParameter) {
-        final PsiMethod containingMethod = PsiTreeUtil.getParentOfType(boundVariable, PsiMethod.class);
-        if (containingMethod == null) {
-          return;
-        }
-        if (!AnnotationUtil.isAnnotated(containingMethod, INJECT_OR_PROVIDES, 0) && !isAssisted(annotation, containingMethod)) {
-          registerError(annotation);
-        }
-      }
+    protected @NotNull String buildErrorString(Object... infos) {
+        return GuiceBundle.message("binding.annotation.without.inject.problem.descriptor");
     }
 
-    private static boolean isAssisted(@NotNull PsiAnnotation annotation, @NotNull PsiMethod method) {
-      if (!GuiceAnnotations.ASSISTED.equals(annotation.getQualifiedName())) return  false;
-      if (method.isConstructor() && AnnotationUtil.isAnnotated(method, GuiceAnnotations.ASSISTED_INJECT, CHECK_HIERARCHY)) return true;
-      PsiClass containingClass = method.getContainingClass();
+    @Override
+    public BaseInspectionVisitor buildVisitor() {
+        return new Visitor();
+    }
 
-      return containingClass !=null && containingClass.isInterface();
-    }
-  }
+    private static class Visitor extends BaseInspectionVisitor {
+        @Override
+        public void visitAnnotation(@NotNull PsiAnnotation annotation) {
+            super.visitAnnotation(annotation);
+            if (!isBindingAnnotation(annotation)) {
+                return;
+            }
+            final PsiVariable boundVariable = PsiTreeUtil.getParentOfType(annotation, PsiVariable.class);
+            if (boundVariable == null) {
+                return;
+            }
+            if (boundVariable instanceof PsiField) {
+                if (!AnnotationUtil.isAnnotated(boundVariable, GuiceAnnotations.INJECTS, CHECK_HIERARCHY)) {
+                    registerError(annotation);
+                }
+            } else if (boundVariable instanceof PsiParameter) {
+                final PsiMethod containingMethod = PsiTreeUtil.getParentOfType(boundVariable, PsiMethod.class);
+                if (containingMethod == null) {
+                    return;
+                }
+                if (!AnnotationUtil.isAnnotated(containingMethod, INJECT_OR_PROVIDES, 0)
+                        && !isAssisted(annotation, containingMethod)) {
+                    registerError(annotation);
+                }
+            }
+        }
 
-  public static boolean isBindingAnnotation(PsiAnnotation annotation) {
-    final PsiJavaCodeReferenceElement referenceElement = annotation.getNameReferenceElement();
-    if (referenceElement == null) {
-      return false;
+        private static boolean isAssisted(@NotNull PsiAnnotation annotation, @NotNull PsiMethod method) {
+            if (!GuiceAnnotations.ASSISTED.equals(annotation.getQualifiedName())) return false;
+            if (method.isConstructor()
+                    && AnnotationUtil.isAnnotated(method, GuiceAnnotations.ASSISTED_INJECT, CHECK_HIERARCHY))
+                return true;
+            PsiClass containingClass = method.getContainingClass();
+
+            return containingClass != null && containingClass.isInterface();
+        }
     }
-    final PsiElement element = referenceElement.resolve();
-    if (!(element instanceof PsiClass annotationClass)) {
-      return false;
+
+    public static boolean isBindingAnnotation(PsiAnnotation annotation) {
+        final PsiJavaCodeReferenceElement referenceElement = annotation.getNameReferenceElement();
+        if (referenceElement == null) {
+            return false;
+        }
+        final PsiElement element = referenceElement.resolve();
+        if (!(element instanceof PsiClass annotationClass)) {
+            return false;
+        }
+        return AnnotationUtil.isAnnotated(annotationClass, GuiceAnnotations.BINDING_ANNOTATION, CHECK_HIERARCHY);
     }
-    return AnnotationUtil.isAnnotated(annotationClass, GuiceAnnotations.BINDING_ANNOTATION, CHECK_HIERARCHY);
-  }
 }

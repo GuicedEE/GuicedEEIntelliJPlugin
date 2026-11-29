@@ -18,4 +18,3 @@ public class AddIBMMQConnectionOptionsIntention extends BasePackageInfoAnnotatio
         return DISPLAY_NAME;
     }
 }
-

@@ -7,10 +7,10 @@ import java.nio.file.Path;
 
 /** Generates intentional configuration using the built-in Guiced cluster manager. */
 final class HazelcastProjectSupport {
-    private HazelcastProjectSupport() { }
+    private HazelcastProjectSupport() {}
 
-    static void write(Path sourceDirectory, String packageName,
-                      GuicedEEProjectWizardData.ModuleData module) throws IOException {
+    static void write(Path sourceDirectory, String packageName, GuicedEEProjectWizardData.ModuleData module)
+            throws IOException {
         if (!module.isCaching() || !module.isCachingHazelcast()) return;
         boolean clustered = module.isVertxClustering();
         Path directory = sourceDirectory.resolve(packageName.replace('.', '/')).resolve("cluster");
@@ -30,12 +30,20 @@ final class HazelcastProjectSupport {
                     clusterName = "%s-cache", clustered = false, startLocal = true,
                     joinType = com.guicedee.guicedhazelcast.HazelcastServerOptions.JoinType.NONE)
                 """.formatted(module.getArtifactId());
-        Files.writeString(directory.resolve("package-info.java"), options
-                + "package " + packageName + ".cluster;\n", StandardCharsets.UTF_8);
+        Files.writeString(
+                directory.resolve("package-info.java"),
+                options + "package " + packageName + ".cluster;\n",
+                StandardCharsets.UTF_8);
         if (!clustered) return;
         Path moduleDirectory = sourceDirectory.getParent().getParent().getParent();
-        Files.writeString(moduleDirectory.resolve("cluster-a.env.example"), nodeEnvironment(5701, 7801, 8081), StandardCharsets.UTF_8);
-        Files.writeString(moduleDirectory.resolve("cluster-b.env.example"), nodeEnvironment(5702, 7802, 8082), StandardCharsets.UTF_8);
+        Files.writeString(
+                moduleDirectory.resolve("cluster-a.env.example"),
+                nodeEnvironment(5701, 7801, 8081),
+                StandardCharsets.UTF_8);
+        Files.writeString(
+                moduleDirectory.resolve("cluster-b.env.example"),
+                nodeEnvironment(5702, 7802, 8082),
+                StandardCharsets.UTF_8);
         Files.writeString(moduleDirectory.resolve("single-instance.env.example"), """
                 VERTX_CLUSTER_ENABLED=false
                 HAZELCAST_CLIENT_ENABLED=false

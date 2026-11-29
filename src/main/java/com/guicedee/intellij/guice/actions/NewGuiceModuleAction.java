@@ -10,18 +10,20 @@ import org.jetbrains.annotations.NotNull;
 
 public class NewGuiceModuleAction extends AbstractNewGuiceClassAction {
 
-
-    public NewGuiceModuleAction(){
+    public NewGuiceModuleAction() {
         super(GuiceBundle.messagePointer("new.guice.module.action.name"));
     }
 
     @Override
-    protected void buildDialog(@NotNull Project project, @NotNull PsiDirectory directory,
-                               @NotNull CreateFileFromTemplateDialog.Builder builder) {
-       builder
-          .setTitle(GuiceBundle.message("new.guice.module.action.name"))
-          .addKind(GuiceBundle.message("new.guice.module.action.name"),
-                   AllIcons.Nodes.Class, "GuiceNewModule.java");
+    protected void buildDialog(
+            @NotNull Project project,
+            @NotNull PsiDirectory directory,
+            @NotNull CreateFileFromTemplateDialog.Builder builder) {
+        builder.setTitle(GuiceBundle.message("new.guice.module.action.name"))
+                .addKind(
+                        GuiceBundle.message("new.guice.module.action.name"),
+                        AllIcons.Nodes.Class,
+                        "GuiceNewModule.java");
     }
 
     @Override
@@ -30,7 +32,7 @@ public class NewGuiceModuleAction extends AbstractNewGuiceClassAction {
     }
 
     @Override
-    protected @NotNull String getErrorTitle(){
+    protected @NotNull String getErrorTitle() {
         return GuiceBundle.message("new.guice.module.error");
     }
 }

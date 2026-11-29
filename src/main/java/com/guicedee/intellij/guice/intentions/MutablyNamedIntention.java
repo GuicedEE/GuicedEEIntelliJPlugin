@@ -9,21 +9,21 @@ import com.intellij.psi.PsiFile;
 import org.jetbrains.annotations.NotNull;
 
 public abstract class MutablyNamedIntention extends Intention {
-  private @IntentionName String text = null;
+    private @IntentionName String text = null;
 
-  protected abstract @IntentionName String getTextForElement(PsiElement element);
+    protected abstract @IntentionName String getTextForElement(PsiElement element);
 
-  @Override
-  public @NotNull String getText() {
-    return text;
-  }
-
-  @Override
-  public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile psiFile) {
-    PsiElement element = findMatchingElement(psiFile, editor);
-    if (element != null) {
-      text = getTextForElement(element);
+    @Override
+    public @NotNull String getText() {
+        return text;
     }
-    return element != null;
-  }
+
+    @Override
+    public boolean isAvailable(@NotNull Project project, Editor editor, PsiFile psiFile) {
+        PsiElement element = findMatchingElement(psiFile, editor);
+        if (element != null) {
+            text = getTextForElement(element);
+        }
+        return element != null;
+    }
 }

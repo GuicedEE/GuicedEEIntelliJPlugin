@@ -16,15 +16,16 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 
-public class NewGuiceProviderAction extends GeneratePluginClassAction{
+public class NewGuiceProviderAction extends GeneratePluginClassAction {
 
     private static final Logger LOGGER = Logger.getInstance("NewGuiceProviderAction");
     private String providedClassName = null;
 
-    public NewGuiceProviderAction(){
-        super(GuiceBundle.messagePointer("new.guice.provider.action.name"),
-              GuiceBundle.messagePointer("new.guice.provider.action.name"),
-              null);
+    public NewGuiceProviderAction() {
+        super(
+                GuiceBundle.messagePointer("new.guice.provider.action.name"),
+                GuiceBundle.messagePointer("new.guice.provider.action.name"),
+                null);
     }
 
     @Override
@@ -41,7 +42,7 @@ public class NewGuiceProviderAction extends GeneratePluginClassAction{
     }
 
     @Override
-    protected PsiElement @NotNull [] create(@NotNull String newName, @NotNull PsiDirectory directory){
+    protected PsiElement @NotNull [] create(@NotNull String newName, @NotNull PsiDirectory directory) {
         final Project project = directory.getProject();
         final PsiFileFactory elementFactory = PsiFileFactory.getInstance(project);
         final GuiceProviderBuilder builder = new GuiceProviderBuilder();
@@ -49,32 +50,34 @@ public class NewGuiceProviderAction extends GeneratePluginClassAction{
         builder.setProvidedClassName(providedClassName);
 
         final String beanClassString;
-        try{
+        try {
             beanClassString = builder.buildProviderClass(project);
-        } catch(IOException e){
+        } catch (IOException e) {
             LOGGER.error(e);
             return PsiElement.EMPTY_ARRAY;
         }
-        try{
-            final PsiFile newFile = elementFactory.createFileFromText(newName + ".java", JavaFileType.INSTANCE, beanClassString);
+        try {
+            final PsiFile newFile =
+                    elementFactory.createFileFromText(newName + ".java", JavaFileType.INSTANCE, beanClassString);
             final JavaCodeStyleManager codeStyleManager = JavaCodeStyleManager.getInstance(project);
             final PsiElement shortenedFile = codeStyleManager.shortenClassReferences(newFile);
-            final PsiElement reformattedFile = CodeStyleManager.getInstance(project).reformat(shortenedFile);
+            final PsiElement reformattedFile =
+                    CodeStyleManager.getInstance(project).reformat(shortenedFile);
             directory.add(reformattedFile);
-            return new PsiElement[]{reformattedFile};
-        } catch(IncorrectOperationException e){
+            return new PsiElement[] {reformattedFile};
+        } catch (IncorrectOperationException e) {
             LOGGER.error(e);
             return PsiElement.EMPTY_ARRAY;
         }
     }
 
     @Override
-    protected String getErrorTitle(){
+    protected String getErrorTitle() {
         return GuiceBundle.message("new.guice.provider.error");
     }
 
     @Override
-    protected @NotNull String getActionName(@NotNull PsiDirectory directory, @NotNull String newName){
+    protected @NotNull String getActionName(@NotNull PsiDirectory directory, @NotNull String newName) {
         return GuiceBundle.message("new.guice.provider.name", directory, newName);
     }
 }

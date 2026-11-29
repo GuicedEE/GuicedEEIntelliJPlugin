@@ -8,17 +8,18 @@ import com.intellij.testFramework.fixtures.LightJavaCodeInsightFixtureTestCase;
 
 public class KotlinFileTemplateTest extends LightJavaCodeInsightFixtureTestCase {
     public void testRegisteredKotlinTemplateCreatesKotlinFile() throws Exception {
-        var dir = PsiManager.getInstance(getProject()).findDirectory(
-                myFixture.getTempDirFixture().findOrCreateDir("src/main/kotlin/example/generated"));
+        var dir = PsiManager.getInstance(getProject())
+                .findDirectory(myFixture.getTempDirFixture().findOrCreateDir("src/main/kotlin/example/generated"));
         var template = FileTemplateManager.getInstance(getProject()).getJ2eeTemplate("GuicedEEModule.kt");
         var props = new java.util.Properties();
         props.setProperty("PACKAGE_NAME", "example.generated");
         props.setProperty("NAME", "ApplicationModule");
-        WriteCommandAction.writeCommandAction(getProject()).run(() ->
-                FileTemplateUtil.createFromTemplate(template, "ApplicationModule", props, dir));
+        WriteCommandAction.writeCommandAction(getProject())
+                .run(() -> FileTemplateUtil.createFromTemplate(template, "ApplicationModule", props, dir));
         var file = dir.findFile("ApplicationModule.kt");
         assertNotNull(file);
-        assertTrue(file.getText().contains("open class ApplicationModule : AbstractModule(), IGuiceModule<ApplicationModule>"));
+        assertTrue(file.getText()
+                .contains("open class ApplicationModule : AbstractModule(), IGuiceModule<ApplicationModule>"));
         assertFalse(file.getText().contains("${"));
     }
 

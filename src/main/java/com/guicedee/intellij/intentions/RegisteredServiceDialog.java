@@ -179,4 +179,3 @@ public class RegisteredServiceDialog extends DialogWrapper {
         return sb.toString();
     }
 }
-

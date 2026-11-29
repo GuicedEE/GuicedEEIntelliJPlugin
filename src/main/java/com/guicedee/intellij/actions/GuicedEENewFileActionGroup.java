@@ -44,8 +44,8 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         add(new CreateProjectStructureAction());
 
         // Add core items
-        add(new CreateGuicedEEFileAction("Module", "Create a new Module", 
-                GuicedEEFileTemplateProvider.GUICE_MODULE_TEMPLATE));
+        add(new CreateGuicedEEFileAction(
+                "Module", "Create a new Module", GuicedEEFileTemplateProvider.GUICE_MODULE_TEMPLATE));
 
         // Add Provider (custom dialog: provided type, generics, persistence, target module)
         add(new CreateProviderAction());
@@ -55,15 +55,23 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         messagingGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         add(messagingGroup);
 
-        messagingGroup.add(new CreateGuicedEEFileAction("RabbitMQ Connection", "Create a RabbitMQ connection and exchange package-info",
+        messagingGroup.add(new CreateGuicedEEFileAction(
+                "RabbitMQ Connection",
+                "Create a RabbitMQ connection and exchange package-info",
                 GuicedEEFileTemplateProvider.RABBITMQ_CONNECTION_TEMPLATE));
-        messagingGroup.add(new CreateGuicedEEFileAction("RabbitMQ Consumer", "Create a new RabbitMQ Consumer",
+        messagingGroup.add(new CreateGuicedEEFileAction(
+                "RabbitMQ Consumer",
+                "Create a new RabbitMQ Consumer",
                 GuicedEEFileTemplateProvider.RABBITMQ_CONSUMER_TEMPLATE));
-        messagingGroup.add(new CreateGuicedEEFileAction("RabbitMQ Publisher", "Create a new RabbitMQ Publisher service",
+        messagingGroup.add(new CreateGuicedEEFileAction(
+                "RabbitMQ Publisher",
+                "Create a new RabbitMQ Publisher service",
                 GuicedEEFileTemplateProvider.RABBITMQ_PUBLISHER_TEMPLATE));
-        messagingGroup.add(new CreateGuicedEEFileAction("Kafka Consumer", "Create a new Kafka Consumer",
-                GuicedEEFileTemplateProvider.KAFKA_CONSUMER_TEMPLATE));
-        messagingGroup.add(new CreateGuicedEEFileAction("IBM MQ Consumer", "Create a new IBM MQ Consumer",
+        messagingGroup.add(new CreateGuicedEEFileAction(
+                "Kafka Consumer", "Create a new Kafka Consumer", GuicedEEFileTemplateProvider.KAFKA_CONSUMER_TEMPLATE));
+        messagingGroup.add(new CreateGuicedEEFileAction(
+                "IBM MQ Consumer",
+                "Create a new IBM MQ Consumer",
                 GuicedEEFileTemplateProvider.IBMMQ_CONSUMER_TEMPLATE));
 
         // Add Web group
@@ -76,12 +84,16 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         restGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         webGroup.add(restGroup);
 
-        restGroup.add(new CreateGuicedEEFileAction("REST Service", "Create a new REST Service",
-                GuicedEEFileTemplateProvider.REST_SERVICE_TEMPLATE));
-        restGroup.add(new CreateGuicedEEFileAction("REST Client", "Create a new REST Client with @Endpoint",
+        restGroup.add(new CreateGuicedEEFileAction(
+                "REST Service", "Create a new REST Service", GuicedEEFileTemplateProvider.REST_SERVICE_TEMPLATE));
+        restGroup.add(new CreateGuicedEEFileAction(
+                "REST Client",
+                "Create a new REST Client with @Endpoint",
                 GuicedEEFileTemplateProvider.REST_CLIENT_TEMPLATE));
 
-        webGroup.add(new CreateGuicedEEFileAction("SOAP Service", "Create a new SOAP web service (interface + implementation)",
+        webGroup.add(new CreateGuicedEEFileAction(
+                "SOAP Service",
+                "Create a new SOAP web service (interface + implementation)",
                 GuicedEEFileTemplateProvider.SOAP_SERVICE_INTERFACE_TEMPLATE));
 
         // WebSockets subgroup under Web
@@ -89,20 +101,34 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         webSocketsGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         webGroup.add(webSocketsGroup);
 
-        webSocketsGroup.add(new CreateGuicedEEFileAction("WebSocket Channel", "Create a new WebSocket Channel",
+        webSocketsGroup.add(new CreateGuicedEEFileAction(
+                "WebSocket Channel",
+                "Create a new WebSocket Channel",
                 GuicedEEFileTemplateProvider.WEBSOCKET_CHANNEL_TEMPLATE));
-        webSocketsGroup.add(new CreateGuicedEEFileAction("Message Receiver", "Create a new WebSocket Message Receiver",
+        webSocketsGroup.add(new CreateGuicedEEFileAction(
+                "Message Receiver",
+                "Create a new WebSocket Message Receiver",
                 GuicedEEFileTemplateProvider.WEBSOCKET_MESSAGE_RECEIVER_TEMPLATE));
-        webSocketsGroup.add(new CreateGuicedEEFileAction("Pre-Configuration", "Create a new WebSocket Pre-Configuration",
+        webSocketsGroup.add(new CreateGuicedEEFileAction(
+                "Pre-Configuration",
+                "Create a new WebSocket Pre-Configuration",
                 GuicedEEFileTemplateProvider.WEBSOCKET_PRE_CONFIGURATION_TEMPLATE));
-        webSocketsGroup.add(new CreateGuicedEEFileAction("On Publish", "Create a new WebSocket On Publish",
+        webSocketsGroup.add(new CreateGuicedEEFileAction(
+                "On Publish",
+                "Create a new WebSocket On Publish",
                 GuicedEEFileTemplateProvider.WEBSOCKET_ON_PUBLISH_TEMPLATE));
 
-        webGroup.add(new CreateGuicedEEFileAction("Router Configuration", "Create a new Router Configuration",
+        webGroup.add(new CreateGuicedEEFileAction(
+                "Router Configuration",
+                "Create a new Router Configuration",
                 GuicedEEFileTemplateProvider.ROUTER_CONFIGURATION_TEMPLATE));
-        webGroup.add(new CreateGuicedEEFileAction("HTTP Proxy Module", "Create a new HTTP Proxy Module",
+        webGroup.add(new CreateGuicedEEFileAction(
+                "HTTP Proxy Module",
+                "Create a new HTTP Proxy Module",
                 GuicedEEFileTemplateProvider.HTTP_PROXY_MODULE_TEMPLATE));
-        webGroup.add(new CreateGuicedEEFileAction("gRPC Module", "Create a new gRPC Server/Client Module",
+        webGroup.add(new CreateGuicedEEFileAction(
+                "gRPC Module",
+                "Create a new gRPC Server/Client Module",
                 GuicedEEFileTemplateProvider.GRPC_MODULE_TEMPLATE));
 
         // GraphQL subgroup under Web
@@ -110,9 +136,13 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         graphqlGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         webGroup.add(graphqlGroup);
 
-        graphqlGroup.add(new CreateGuicedEEFileAction("Schema Provider", "Create a new GraphQL Schema Provider",
+        graphqlGroup.add(new CreateGuicedEEFileAction(
+                "Schema Provider",
+                "Create a new GraphQL Schema Provider",
                 GuicedEEFileTemplateProvider.GRAPHQL_SCHEMA_PROVIDER_TEMPLATE));
-        graphqlGroup.add(new CreateGuicedEEFileAction("DataLoader Provider", "Create a new GraphQL DataLoader Provider",
+        graphqlGroup.add(new CreateGuicedEEFileAction(
+                "DataLoader Provider",
+                "Create a new GraphQL DataLoader Provider",
                 GuicedEEFileTemplateProvider.GRAPHQL_DATALOADER_PROVIDER_TEMPLATE));
 
         // Auth subgroup under Web
@@ -120,41 +150,67 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         authGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         webGroup.add(authGroup);
 
-        authGroup.add(new CreateGuicedEEFileAction("Authentication Provider", "Create a new Authentication Provider",
+        authGroup.add(new CreateGuicedEEFileAction(
+                "Authentication Provider",
+                "Create a new Authentication Provider",
                 GuicedEEFileTemplateProvider.AUTHENTICATION_PROVIDER_TEMPLATE));
-        authGroup.add(new CreateGuicedEEFileAction("Authorization Provider", "Create a new Authorization Provider",
+        authGroup.add(new CreateGuicedEEFileAction(
+                "Authorization Provider",
+                "Create a new Authorization Provider",
                 GuicedEEFileTemplateProvider.AUTHORIZATION_PROVIDER_TEMPLATE));
-        authGroup.add(new CreateGuicedEEFileAction("OAuth2/OIDC Config", "Create an OAuth2/OIDC authentication package-info",
+        authGroup.add(new CreateGuicedEEFileAction(
+                "OAuth2/OIDC Config",
+                "Create an OAuth2/OIDC authentication package-info",
                 GuicedEEFileTemplateProvider.AUTH_OAUTH2_TEMPLATE));
-        authGroup.add(new CreateGuicedEEFileAction("JWT Config", "Create a JWT authentication package-info",
+        authGroup.add(new CreateGuicedEEFileAction(
+                "JWT Config",
+                "Create a JWT authentication package-info",
                 GuicedEEFileTemplateProvider.AUTH_JWT_TEMPLATE));
-        authGroup.add(new CreateGuicedEEFileAction("ABAC Config", "Create an ABAC (Attribute-Based Access Control) package-info",
+        authGroup.add(new CreateGuicedEEFileAction(
+                "ABAC Config",
+                "Create an ABAC (Attribute-Based Access Control) package-info",
                 GuicedEEFileTemplateProvider.AUTH_ABAC_TEMPLATE));
-        authGroup.add(new CreateGuicedEEFileAction("OTP/TOTP Config", "Create a TOTP/HOTP authentication package-info",
+        authGroup.add(new CreateGuicedEEFileAction(
+                "OTP/TOTP Config",
+                "Create a TOTP/HOTP authentication package-info",
                 GuicedEEFileTemplateProvider.AUTH_OTP_TEMPLATE));
-        authGroup.add(new CreateGuicedEEFileAction("Property File Config", "Create a property file authentication package-info",
+        authGroup.add(new CreateGuicedEEFileAction(
+                "Property File Config",
+                "Create a property file authentication package-info",
                 GuicedEEFileTemplateProvider.AUTH_PROPERTY_FILE_TEMPLATE));
-        authGroup.add(new CreateGuicedEEFileAction("LDAP Config", "Create an LDAP authentication package-info",
+        authGroup.add(new CreateGuicedEEFileAction(
+                "LDAP Config",
+                "Create an LDAP authentication package-info",
                 GuicedEEFileTemplateProvider.AUTH_LDAP_TEMPLATE));
-        authGroup.add(new CreateGuicedEEFileAction("htpasswd Config", "Create an htpasswd authentication package-info",
+        authGroup.add(new CreateGuicedEEFileAction(
+                "htpasswd Config",
+                "Create an htpasswd authentication package-info",
                 GuicedEEFileTemplateProvider.AUTH_HTPASSWD_TEMPLATE));
-        authGroup.add(new CreateGuicedEEFileAction("htdigest Config", "Create an htdigest authentication package-info",
+        authGroup.add(new CreateGuicedEEFileAction(
+                "htdigest Config",
+                "Create an htdigest authentication package-info",
                 GuicedEEFileTemplateProvider.AUTH_HTDIGEST_TEMPLATE));
 
         // Flattened groups (Mail, MicroProfile)
-        add(new CreateGuicedEEFileAction("Mail Client", "Create a new Mail Client",
-                GuicedEEFileTemplateProvider.MAIL_CLIENT_TEMPLATE));
+        add(new CreateGuicedEEFileAction(
+                "Mail Client", "Create a new Mail Client", GuicedEEFileTemplateProvider.MAIL_CLIENT_TEMPLATE));
 
         // Add Health subgroup
         DefaultActionGroup healthGroup = new DefaultActionGroup("Health", true);
         healthGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         add(healthGroup);
 
-        healthGroup.add(new CreateGuicedEEFileAction("Liveness Check", "Create a new Liveness Health Check",
+        healthGroup.add(new CreateGuicedEEFileAction(
+                "Liveness Check",
+                "Create a new Liveness Health Check",
                 GuicedEEFileTemplateProvider.HEALTH_CHECK_TEMPLATE));
-        healthGroup.add(new CreateGuicedEEFileAction("Readiness Check", "Create a new Readiness Health Check",
+        healthGroup.add(new CreateGuicedEEFileAction(
+                "Readiness Check",
+                "Create a new Readiness Health Check",
                 GuicedEEFileTemplateProvider.READINESS_CHECK_TEMPLATE));
-        healthGroup.add(new CreateGuicedEEFileAction("Startup Check", "Create a new Startup Health Check",
+        healthGroup.add(new CreateGuicedEEFileAction(
+                "Startup Check",
+                "Create a new Startup Health Check",
                 GuicedEEFileTemplateProvider.STARTUP_CHECK_TEMPLATE));
 
         // Add Hazelcast subgroup
@@ -162,9 +218,13 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         hazelcastGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         add(hazelcastGroup);
 
-        hazelcastGroup.add(new CreateGuicedEEFileAction("Server Config", "Create a new Hazelcast Server Configuration",
+        hazelcastGroup.add(new CreateGuicedEEFileAction(
+                "Server Config",
+                "Create a new Hazelcast Server Configuration",
                 GuicedEEFileTemplateProvider.HAZELCAST_SERVER_CONFIG_TEMPLATE));
-        hazelcastGroup.add(new CreateGuicedEEFileAction("Client Config", "Create a new Hazelcast Client Configuration",
+        hazelcastGroup.add(new CreateGuicedEEFileAction(
+                "Client Config",
+                "Create a new Hazelcast Client Configuration",
                 GuicedEEFileTemplateProvider.HAZELCAST_CLIENT_CONFIG_TEMPLATE));
 
         // Add Cloud subgroup
@@ -172,11 +232,17 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         cloudGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         add(cloudGroup);
 
-        cloudGroup.add(new CreateGuicedEEFileAction("Runtime Environment Provider", "Create a new Runtime Environment Provider",
+        cloudGroup.add(new CreateGuicedEEFileAction(
+                "Runtime Environment Provider",
+                "Create a new Runtime Environment Provider",
                 GuicedEEFileTemplateProvider.RUNTIME_ENVIRONMENT_PROVIDER_TEMPLATE));
-        cloudGroup.add(new CreateGuicedEEFileAction("Service Registry Provider", "Create a new Service Registry Provider",
+        cloudGroup.add(new CreateGuicedEEFileAction(
+                "Service Registry Provider",
+                "Create a new Service Registry Provider",
                 GuicedEEFileTemplateProvider.SERVICE_REGISTRY_PROVIDER_TEMPLATE));
-        cloudGroup.add(new CreateGuicedEEFileAction("Service Status Change Listener", "Create a new Service Status Change Listener",
+        cloudGroup.add(new CreateGuicedEEFileAction(
+                "Service Status Change Listener",
+                "Create a new Service Status Change Listener",
                 GuicedEEFileTemplateProvider.SERVICE_STATUS_CHANGE_LISTENER_TEMPLATE));
 
         // Add Database subgroup
@@ -184,36 +250,50 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         databaseGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         add(databaseGroup);
 
-        databaseGroup.add(new CreateGuicedEEFileAction("Persistence Module (PostgreSQL)", "Create a Persistence Module for PostgreSQL",
+        databaseGroup.add(new CreateGuicedEEFileAction(
+                "Persistence Module (PostgreSQL)",
+                "Create a Persistence Module for PostgreSQL",
                 GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE));
-        databaseGroup.add(new CreateGuicedEEFileAction("Persistence Module (MySQL)", "Create a Persistence Module for MySQL",
+        databaseGroup.add(new CreateGuicedEEFileAction(
+                "Persistence Module (MySQL)",
+                "Create a Persistence Module for MySQL",
                 GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE));
-        databaseGroup.add(new CreateGuicedEEFileAction("Persistence Module (Oracle)", "Create a Persistence Module for Oracle",
+        databaseGroup.add(new CreateGuicedEEFileAction(
+                "Persistence Module (Oracle)",
+                "Create a Persistence Module for Oracle",
                 GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE));
-        databaseGroup.add(new CreateGuicedEEFileAction("Persistence Module (SQL Server)", "Create a Persistence Module for SQL Server",
+        databaseGroup.add(new CreateGuicedEEFileAction(
+                "Persistence Module (SQL Server)",
+                "Create a Persistence Module for SQL Server",
                 GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE));
-        databaseGroup.add(new CreateGuicedEEFileAction("Persistence Module (DB2)", "Create a Persistence Module for DB2",
+        databaseGroup.add(new CreateGuicedEEFileAction(
+                "Persistence Module (DB2)",
+                "Create a Persistence Module for DB2",
                 GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE));
         databaseGroup.add(Separator.create());
-        databaseGroup.add(new CreateGuicedEEFileAction("MongoDB Module", "Create a new MongoDB Module",
-                GuicedEEFileTemplateProvider.MONGODB_MODULE_TEMPLATE));
-        databaseGroup.add(new CreateGuicedEEFileAction("Cassandra Module", "Create a new Cassandra Module",
+        databaseGroup.add(new CreateGuicedEEFileAction(
+                "MongoDB Module", "Create a new MongoDB Module", GuicedEEFileTemplateProvider.MONGODB_MODULE_TEMPLATE));
+        databaseGroup.add(new CreateGuicedEEFileAction(
+                "Cassandra Module",
+                "Create a new Cassandra Module",
                 GuicedEEFileTemplateProvider.CASSANDRA_MODULE_TEMPLATE));
-        databaseGroup.add(new CreateGuicedEEFileAction("Redis Module", "Create a new Redis Module",
-                GuicedEEFileTemplateProvider.REDIS_MODULE_TEMPLATE));
+        databaseGroup.add(new CreateGuicedEEFileAction(
+                "Redis Module", "Create a new Redis Module", GuicedEEFileTemplateProvider.REDIS_MODULE_TEMPLATE));
 
         // Add global Hooks group
         DefaultActionGroup globalHooksGroup = new DefaultActionGroup("Hooks", true);
         globalHooksGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         add(globalHooksGroup);
 
-        globalHooksGroup.add(new CreateGuicedEEFileAction("Pre-Startup", "Create a new Pre-Startup Hook",
-                GuicedEEFileTemplateProvider.PRE_STARTUP_TEMPLATE));
-        globalHooksGroup.add(new CreateGuicedEEFileAction("Post-Startup", "Create a new Post-Startup Hook",
-                GuicedEEFileTemplateProvider.POST_STARTUP_TEMPLATE));
-        globalHooksGroup.add(new CreateGuicedEEFileAction("Pre-Destroy", "Create a new Pre-Destroy Hook",
-                GuicedEEFileTemplateProvider.PRE_DESTROY_TEMPLATE));
-        globalHooksGroup.add(new CreateGuicedEEFileAction("Log4J Configurator", "Create a new Log4J Configurator",
+        globalHooksGroup.add(new CreateGuicedEEFileAction(
+                "Pre-Startup", "Create a new Pre-Startup Hook", GuicedEEFileTemplateProvider.PRE_STARTUP_TEMPLATE));
+        globalHooksGroup.add(new CreateGuicedEEFileAction(
+                "Post-Startup", "Create a new Post-Startup Hook", GuicedEEFileTemplateProvider.POST_STARTUP_TEMPLATE));
+        globalHooksGroup.add(new CreateGuicedEEFileAction(
+                "Pre-Destroy", "Create a new Pre-Destroy Hook", GuicedEEFileTemplateProvider.PRE_DESTROY_TEMPLATE));
+        globalHooksGroup.add(new CreateGuicedEEFileAction(
+                "Log4J Configurator",
+                "Create a new Log4J Configurator",
                 GuicedEEFileTemplateProvider.LOG4J_CONFIGURATOR_TEMPLATE));
 
         // Add global Lifecycles group
@@ -221,7 +301,9 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         globalLifecyclesGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         add(globalLifecyclesGroup);
 
-        globalLifecyclesGroup.add(new CreateGuicedEEFileAction("Scan Module Inclusions", "Create a new Scan Module Inclusions",
+        globalLifecyclesGroup.add(new CreateGuicedEEFileAction(
+                "Scan Module Inclusions",
+                "Create a new Scan Module Inclusions",
                 GuicedEEFileTemplateProvider.SCAN_MODULE_INCLUSIONS_TEMPLATE));
 
         // Add Scanner subgroup under Lifecycles
@@ -229,15 +311,23 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         scannerGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         globalLifecyclesGroup.add(scannerGroup);
 
-        scannerGroup.add(new CreateGuicedEEFileAction("Configurator", "Create a new Configurator",
-                GuicedEEFileTemplateProvider.CONFIGURATOR_TEMPLATE));
-        scannerGroup.add(new CreateGuicedEEFileAction("File Contents Scanner", "Create a new File Contents Scanner",
+        scannerGroup.add(new CreateGuicedEEFileAction(
+                "Configurator", "Create a new Configurator", GuicedEEFileTemplateProvider.CONFIGURATOR_TEMPLATE));
+        scannerGroup.add(new CreateGuicedEEFileAction(
+                "File Contents Scanner",
+                "Create a new File Contents Scanner",
                 GuicedEEFileTemplateProvider.FILE_CONTENTS_SCANNER_TEMPLATE));
-        scannerGroup.add(new CreateGuicedEEFileAction("File Contents Pattern Scanner", "Create a new File Contents Pattern Scanner",
+        scannerGroup.add(new CreateGuicedEEFileAction(
+                "File Contents Pattern Scanner",
+                "Create a new File Contents Pattern Scanner",
                 GuicedEEFileTemplateProvider.FILE_CONTENTS_PATTERN_SCANNER_TEMPLATE));
-        scannerGroup.add(new CreateGuicedEEFileAction("Package Contents Scanner", "Create a new Package Contents Scanner",
+        scannerGroup.add(new CreateGuicedEEFileAction(
+                "Package Contents Scanner",
+                "Create a new Package Contents Scanner",
                 GuicedEEFileTemplateProvider.PACKAGE_CONTENTS_SCANNER_TEMPLATE));
-        scannerGroup.add(new CreateGuicedEEFileAction("Path Contents Scanner", "Create a new Path Contents Scanner",
+        scannerGroup.add(new CreateGuicedEEFileAction(
+                "Path Contents Scanner",
+                "Create a new Path Contents Scanner",
                 GuicedEEFileTemplateProvider.PATH_CONTENTS_SCANNER_TEMPLATE));
 
         // Add Scopes subgroup under Lifecycles
@@ -245,11 +335,14 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         scopesGroup.getTemplatePresentation().setIcon(GUICEDEE_ICON);
         globalLifecyclesGroup.add(scopesGroup);
 
-        scopesGroup.add(new CreateGuicedEEFileAction("On Call Scope Enter", "Create a new On Call Scope Enter",
+        scopesGroup.add(new CreateGuicedEEFileAction(
+                "On Call Scope Enter",
+                "Create a new On Call Scope Enter",
                 GuicedEEFileTemplateProvider.ON_CALL_SCOPE_ENTER_TEMPLATE));
-        scopesGroup.add(new CreateGuicedEEFileAction("On Call Scope Exit", "Create a new On Call Scope Exit",
+        scopesGroup.add(new CreateGuicedEEFileAction(
+                "On Call Scope Exit",
+                "Create a new On Call Scope Exit",
                 GuicedEEFileTemplateProvider.ON_CALL_SCOPE_EXIT_TEMPLATE));
-
     }
 
     @Override
@@ -281,8 +374,8 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
     private static boolean isGuicedEEApplication(Project project) {
         // Look for module-info.java files
         PsiManager psiManager = PsiManager.getInstance(project);
-        Collection<VirtualFile> moduleInfoVFiles = FilenameIndex.getVirtualFilesByName(
-                "module-info.java", GlobalSearchScope.projectScope(project));
+        Collection<VirtualFile> moduleInfoVFiles =
+                FilenameIndex.getVirtualFilesByName("module-info.java", GlobalSearchScope.projectScope(project));
 
         for (VirtualFile vf : moduleInfoVFiles) {
             PsiFile file = psiManager.findFile(vf);
@@ -290,10 +383,10 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             if (file instanceof PsiJavaFile) {
                 String text = file.getText();
                 // Check if the module-info.java file contains references to Guiced dependencies
-                if (text.contains("requires") && 
-                    (text.contains("com.guicedee.client") ||
-                     text.contains("com.guicedee.vertx") ||
-                     text.contains("com.guicedee.inject"))) {
+                if (text.contains("requires")
+                        && (text.contains("com.guicedee.client")
+                                || text.contains("com.guicedee.vertx")
+                                || text.contains("com.guicedee.inject"))) {
                     return true;
                 }
             }
@@ -304,14 +397,12 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         GlobalSearchScope scope = GlobalSearchScope.projectScope(project);
 
         // Check for GuiceContext or IGuiceContext
-        boolean hasGuiceContext = 
-            javaPsiFacade.findClass("com.guicedee.guicedinjection.GuiceContext", scope) != null ||
-            javaPsiFacade.findClass("com.guicedee.client.IGuiceContext", scope) != null;
+        boolean hasGuiceContext = javaPsiFacade.findClass("com.guicedee.guicedinjection.GuiceContext", scope) != null
+                || javaPsiFacade.findClass("com.guicedee.client.IGuiceContext", scope) != null;
 
         // Check for Inject
-        boolean hasInject = 
-            javaPsiFacade.findClass("jakarta.inject.Inject", scope) != null ||
-            javaPsiFacade.findClass("javax.inject.Inject", scope) != null;
+        boolean hasInject = javaPsiFacade.findClass("jakarta.inject.Inject", scope) != null
+                || javaPsiFacade.findClass("javax.inject.Inject", scope) != null;
 
         return hasGuiceContext && hasInject;
     }
@@ -344,13 +435,14 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             }
 
             // Show information dialog with instructions
-            Messages.showInfoMessage(project, 
-                "To create or update module-info.java and project structure:\n\n" +
-                "1. Use the Guiced Project Wizard to create a new project with the desired features\n" +
-                "2. Copy the generated module-info.java and other files to your project\n" +
-                "3. Modify the files as needed for your project\n\n" +
-                "This approach ensures that all dependencies and configurations are properly set up.",
-                "Create Project Structure");
+            Messages.showInfoMessage(
+                    project,
+                    "To create or update module-info.java and project structure:\n\n"
+                            + "1. Use the Guiced Project Wizard to create a new project with the desired features\n"
+                            + "2. Copy the generated module-info.java and other files to your project\n"
+                            + "3. Modify the files as needed for your project\n\n"
+                            + "This approach ensures that all dependencies and configurations are properly set up.",
+                    "Create Project Structure");
         }
 
         @Override
@@ -535,10 +627,14 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         }
 
         @Override
-        protected void buildDialog(Project project, PsiDirectory directory, CreateFileFromTemplateDialog.Builder builder) {
+        protected void buildDialog(
+                Project project, PsiDirectory directory, CreateFileFromTemplateDialog.Builder builder) {
             builder.setTitle("Create New " + getActionName())
-                   .addKind(getActionName() + " (Java)", GUICEDEE_ICON, templateName);
-            if (getClass().getClassLoader().getResource("fileTemplates/j2ee/" + templateName.replace(".java", ".kt") + ".ft") != null) {
+                    .addKind(getActionName() + " (Java)", GUICEDEE_ICON, templateName);
+            if (getClass()
+                            .getClassLoader()
+                            .getResource("fileTemplates/j2ee/" + templateName.replace(".java", ".kt") + ".ft")
+                    != null) {
                 builder.addKind(getActionName() + " (Kotlin)", GUICEDEE_ICON, templateName.replace(".java", ".kt"));
             }
 
@@ -644,12 +740,14 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 // REST Client defaults
                 if (templateName.equals(GuicedEEFileTemplateProvider.REST_CLIENT_TEMPLATE)) {
                     if (!defaultProperties.containsKey("ENDPOINT_URL")) {
-                        defaultProperties.setProperty("ENDPOINT_URL", "/api/" + name.toLowerCase().replace("client", ""));
+                        defaultProperties.setProperty(
+                                "ENDPOINT_URL", "/api/" + name.toLowerCase().replace("client", ""));
                     }
                     if (!defaultProperties.containsKey("ENDPOINT_NAME")) {
                         // Convert class name to kebab-case endpoint name e.g. UserClient -> user
                         String endpointName = name.replaceAll("Client$", "")
-                                .replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase();
+                                .replaceAll("([a-z])([A-Z])", "$1-$2")
+                                .toLowerCase();
                         defaultProperties.setProperty("ENDPOINT_NAME", endpointName);
                     }
                 }
@@ -689,7 +787,12 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 // Persistence Module database type defaults
                 if (templateName.equals(GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE)) {
                     if (!defaultProperties.containsKey("PERSISTENCE_UNIT")) {
-                        defaultProperties.setProperty("PERSISTENCE_UNIT", name.toLowerCase().replace("module", "").replace("persistence", "").trim());
+                        defaultProperties.setProperty(
+                                "PERSISTENCE_UNIT",
+                                name.toLowerCase()
+                                        .replace("module", "")
+                                        .replace("persistence", "")
+                                        .trim());
                         if (defaultProperties.getProperty("PERSISTENCE_UNIT").isEmpty()) {
                             defaultProperties.setProperty("PERSISTENCE_UNIT", "default-pu");
                         }
@@ -712,33 +815,33 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 // RabbitMQ Connection and Auth configs are package-info.java — handle specially
                 // since CreateFileFromTemplateAction expects a class/interface
                 if (templateName.equals(GuicedEEFileTemplateProvider.RABBITMQ_CONNECTION_TEMPLATE)
-                    || templateName.equals(GuicedEEFileTemplateProvider.AUTH_OAUTH2_TEMPLATE)
-                    || templateName.equals(GuicedEEFileTemplateProvider.AUTH_JWT_TEMPLATE)
-                    || templateName.equals(GuicedEEFileTemplateProvider.AUTH_ABAC_TEMPLATE)
-                    || templateName.equals(GuicedEEFileTemplateProvider.AUTH_OTP_TEMPLATE)
-                    || templateName.equals(GuicedEEFileTemplateProvider.AUTH_PROPERTY_FILE_TEMPLATE)
-                    || templateName.equals(GuicedEEFileTemplateProvider.AUTH_LDAP_TEMPLATE)
-                    || templateName.equals(GuicedEEFileTemplateProvider.AUTH_HTPASSWD_TEMPLATE)
-                    || templateName.equals(GuicedEEFileTemplateProvider.AUTH_HTDIGEST_TEMPLATE)) {
+                        || templateName.equals(GuicedEEFileTemplateProvider.AUTH_OAUTH2_TEMPLATE)
+                        || templateName.equals(GuicedEEFileTemplateProvider.AUTH_JWT_TEMPLATE)
+                        || templateName.equals(GuicedEEFileTemplateProvider.AUTH_ABAC_TEMPLATE)
+                        || templateName.equals(GuicedEEFileTemplateProvider.AUTH_OTP_TEMPLATE)
+                        || templateName.equals(GuicedEEFileTemplateProvider.AUTH_PROPERTY_FILE_TEMPLATE)
+                        || templateName.equals(GuicedEEFileTemplateProvider.AUTH_LDAP_TEMPLATE)
+                        || templateName.equals(GuicedEEFileTemplateProvider.AUTH_HTPASSWD_TEMPLATE)
+                        || templateName.equals(GuicedEEFileTemplateProvider.AUTH_HTDIGEST_TEMPLATE)) {
                     try {
                         FileTemplate template = fileTemplateManager.getJ2eeTemplate(templateName);
                         if (template == null) {
-                            Messages.showErrorDialog(dir.getProject(),
-                                "Template not found: " + templateName,
-                                "Error Creating File");
+                            Messages.showErrorDialog(
+                                    dir.getProject(), "Template not found: " + templateName, "Error Creating File");
                             return null;
                         }
-                        PsiElement created = FileTemplateUtil.createFromTemplate(
-                                template, "package-info", defaultProperties, dir);
+                        PsiElement created =
+                                FileTemplateUtil.createFromTemplate(template, "package-info", defaultProperties, dir);
                         if (created instanceof PsiFile) {
                             ensureRequiredDependency(dir.getProject(), templateName, dir);
                             return (PsiFile) created;
                         }
                         return null;
                     } catch (Exception e) {
-                        Messages.showErrorDialog(dir.getProject(),
-                            "Error creating package-info.java: " + e.getMessage(),
-                            "Error Creating File");
+                        Messages.showErrorDialog(
+                                dir.getProject(),
+                                "Error creating package-info.java: " + e.getMessage(),
+                                "Error Creating File");
                         return null;
                     }
                 }
@@ -746,17 +849,22 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 // Create the file with the default properties
                 PsiFile file;
                 try {
-                    file = super.createFile(name, kotlin ? actualRestTemplateName.replace(".java", ".kt") : actualRestTemplateName, dir);
+                    file = super.createFile(
+                            name,
+                            kotlin ? actualRestTemplateName.replace(".java", ".kt") : actualRestTemplateName,
+                            dir);
                     if (file == null) {
-                        Messages.showErrorDialog(dir.getProject(),
-                            "Failed to create file from template: " + actualRestTemplateName,
-                            "Error Creating File");
+                        Messages.showErrorDialog(
+                                dir.getProject(),
+                                "Failed to create file from template: " + actualRestTemplateName,
+                                "Error Creating File");
                         return null;
                     }
                 } catch (Exception e) {
-                    Messages.showErrorDialog(dir.getProject(),
-                        "Error creating file from template: " + e.getMessage(),
-                        "Error Creating File");
+                    Messages.showErrorDialog(
+                            dir.getProject(),
+                            "Error creating file from template: " + e.getMessage(),
+                            "Error Creating File");
                     return null;
                 }
 
@@ -775,7 +883,8 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                         String serviceTemplateName;
                         if (restSessionPerTransaction) {
                             // Session managed by REST resource, passed to service
-                            serviceTemplateName = GuicedEEFileTemplateProvider.REST_SERVICE_IMPL_WITH_SESSION_PARAM_TEMPLATE;
+                            serviceTemplateName =
+                                    GuicedEEFileTemplateProvider.REST_SERVICE_IMPL_WITH_SESSION_PARAM_TEMPLATE;
                         } else if (restIncludeDbSession) {
                             // Service manages its own session
                             serviceTemplateName = GuicedEEFileTemplateProvider.REST_SERVICE_IMPL_WITH_SESSION_TEMPLATE;
@@ -785,11 +894,13 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                         }
 
                         // Create the service implementation file
-                        FileTemplate template = fileTemplateManager.getJ2eeTemplate(kotlin ? serviceTemplateName.replace(".java", ".kt") : serviceTemplateName);
+                        FileTemplate template = fileTemplateManager.getJ2eeTemplate(
+                                kotlin ? serviceTemplateName.replace(".java", ".kt") : serviceTemplateName);
                         if (template == null) {
-                            Messages.showErrorDialog(dir.getProject(),
-                                "REST service implementation template not found: " + serviceTemplateName,
-                                "Template Not Found");
+                            Messages.showErrorDialog(
+                                    dir.getProject(),
+                                    "REST service implementation template not found: " + serviceTemplateName,
+                                    "Template Not Found");
                             return file;
                         }
 
@@ -798,21 +909,25 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                         properties.setProperty("SERVICE_NAME", serviceImplName);
                         properties.setProperty("REST_SERVICE_NAME", name);
 
-                        PsiElement createdFile = FileTemplateUtil.createFromTemplate(template, serviceImplName, properties, servicesDir);
+                        PsiElement createdFile =
+                                FileTemplateUtil.createFromTemplate(template, serviceImplName, properties, servicesDir);
                         if (createdFile == null) {
-                            Messages.showErrorDialog(dir.getProject(),
-                                "Failed to create REST service implementation file",
-                                "Error Creating REST Service Implementation");
+                            Messages.showErrorDialog(
+                                    dir.getProject(),
+                                    "Failed to create REST service implementation file",
+                                    "Error Creating REST Service Implementation");
                         }
                     } catch (Exception e) {
-                        Messages.showErrorDialog(dir.getProject(),
-                            "Failed to create REST service implementation: " + e.getMessage(), 
-                            "Error Creating REST Service Implementation");
+                        Messages.showErrorDialog(
+                                dir.getProject(),
+                                "Failed to create REST service implementation: " + e.getMessage(),
+                                "Error Creating REST Service Implementation");
                     }
 
                     // If DB session was selected, ensure persistence dependency is present
                     if (restIncludeDbSession) {
-                        ensureRequiredDependency(dir.getProject(), GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE, dir);
+                        ensureRequiredDependency(
+                                dir.getProject(), GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE, dir);
                     }
                 }
 
@@ -823,16 +938,21 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 if (templateName.equals(GuicedEEFileTemplateProvider.SOAP_SERVICE_INTERFACE_TEMPLATE)) {
                     try {
                         String implName = name + "Impl";
-                        FileTemplate implTemplate = fileTemplateManager.getJ2eeTemplate(kotlin ? GuicedEEFileTemplateProvider.SOAP_SERVICE_IMPL_TEMPLATE.replace(".java", ".kt") : GuicedEEFileTemplateProvider.SOAP_SERVICE_IMPL_TEMPLATE);
+                        FileTemplate implTemplate = fileTemplateManager.getJ2eeTemplate(
+                                kotlin
+                                        ? GuicedEEFileTemplateProvider.SOAP_SERVICE_IMPL_TEMPLATE.replace(
+                                                ".java", ".kt")
+                                        : GuicedEEFileTemplateProvider.SOAP_SERVICE_IMPL_TEMPLATE);
                         if (implTemplate != null) {
                             Properties implProps = new Properties(defaultProperties);
                             implProps.setProperty("INTERFACE_NAME", name);
                             FileTemplateUtil.createFromTemplate(implTemplate, implName, implProps, dir);
                         }
                     } catch (Exception e) {
-                        Messages.showErrorDialog(dir.getProject(),
-                            "Failed to create SOAP service implementation: " + e.getMessage(),
-                            "Error Creating SOAP Service Implementation");
+                        Messages.showErrorDialog(
+                                dir.getProject(),
+                                "Failed to create SOAP service implementation: " + e.getMessage(),
+                                "Error Creating SOAP Service Implementation");
                     }
                 }
 
@@ -866,9 +986,8 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
 
                 return file;
             } catch (Exception e) {
-                Messages.showErrorDialog(dir.getProject(),
-                    "Unexpected error: " + e.getMessage(),
-                    "Error Creating File");
+                Messages.showErrorDialog(
+                        dir.getProject(), "Unexpected error: " + e.getMessage(), "Error Creating File");
                 return null;
             }
         }
@@ -876,41 +995,102 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         /**
          * Creates META-INF/services file and updates module-info.java for service interfaces
          */
-        private void createServiceRegistration(Project project, String templateName, String packageName, String className, PsiDirectory dir) {
+        private void createServiceRegistration(
+                Project project, String templateName, String packageName, String className, PsiDirectory dir) {
             // Map of template names to their corresponding interface names
             java.util.Map<String, String> templateToInterface = new java.util.HashMap<>();
-            templateToInterface.put(GuicedEEFileTemplateProvider.PRE_STARTUP_TEMPLATE, "com.guicedee.client.services.lifecycle.IGuicePreStartup");
-            templateToInterface.put(GuicedEEFileTemplateProvider.POST_STARTUP_TEMPLATE, "com.guicedee.client.services.lifecycle.IGuicePostStartup");
-            templateToInterface.put(GuicedEEFileTemplateProvider.PRE_DESTROY_TEMPLATE, "com.guicedee.client.services.lifecycle.IGuicePreDestroy");
-            templateToInterface.put(GuicedEEFileTemplateProvider.SCAN_MODULE_INCLUSIONS_TEMPLATE, "com.guicedee.client.services.config.IGuiceScanModuleInclusions");
-            templateToInterface.put(GuicedEEFileTemplateProvider.CONFIGURATOR_TEMPLATE, "com.guicedee.client.services.lifecycle.IGuiceConfigurator");
-            templateToInterface.put(GuicedEEFileTemplateProvider.FILE_CONTENTS_SCANNER_TEMPLATE, "com.guicedee.client.services.config.IFileContentsScanner");
-            templateToInterface.put(GuicedEEFileTemplateProvider.FILE_CONTENTS_PATTERN_SCANNER_TEMPLATE, "com.guicedee.client.services.config.IFileContentsPatternScanner");
-            templateToInterface.put(GuicedEEFileTemplateProvider.PACKAGE_CONTENTS_SCANNER_TEMPLATE, "com.guicedee.client.services.config.IPackageContentsScanner");
-            templateToInterface.put(GuicedEEFileTemplateProvider.PATH_CONTENTS_SCANNER_TEMPLATE, "com.guicedee.client.services.config.IPathContentsScanner");
-            templateToInterface.put(GuicedEEFileTemplateProvider.ON_CALL_SCOPE_ENTER_TEMPLATE, "com.guicedee.client.services.lifecycle.IOnCallScopeEnter");
-            templateToInterface.put(GuicedEEFileTemplateProvider.ON_CALL_SCOPE_EXIT_TEMPLATE, "com.guicedee.client.services.lifecycle.IOnCallScopeExit");
-            templateToInterface.put(GuicedEEFileTemplateProvider.GUICE_MODULE_TEMPLATE, "com.guicedee.client.services.lifecycle.IGuiceModule");
-            templateToInterface.put(GuicedEEFileTemplateProvider.WEBSOCKET_CHANNEL_TEMPLATE, "com.guicedee.client.services.websocket.IGuicedWebSocket");
-            templateToInterface.put(GuicedEEFileTemplateProvider.WEBSOCKET_MESSAGE_RECEIVER_TEMPLATE, "com.guicedee.client.services.websocket.IWebSocketMessageReceiver");
-            templateToInterface.put(GuicedEEFileTemplateProvider.WEBSOCKET_PRE_CONFIGURATION_TEMPLATE, "com.guicedee.client.services.websocket.IWebSocketPreConfiguration");
-            templateToInterface.put(GuicedEEFileTemplateProvider.WEBSOCKET_ON_PUBLISH_TEMPLATE, "com.guicedee.client.services.websocket.GuicedWebSocketOnPublish");
-            templateToInterface.put(GuicedEEFileTemplateProvider.ROUTER_CONFIGURATION_TEMPLATE, "com.guicedee.vertx.web.spi.VertxRouterConfigurator");
-            templateToInterface.put(GuicedEEFileTemplateProvider.LOG4J_CONFIGURATOR_TEMPLATE, "com.guicedee.client.services.Log4JConfigurator");
-            templateToInterface.put(GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE, "com.guicedee.client.services.lifecycle.IGuiceModule");
-            templateToInterface.put(GuicedEEFileTemplateProvider.RABBITMQ_CONSUMER_TEMPLATE, "com.guicedee.rabbit.QueueConsumer");
-            templateToInterface.put(GuicedEEFileTemplateProvider.KAFKA_CONSUMER_TEMPLATE, "com.guicedee.kafka.KafkaTopicConsumer");
-            templateToInterface.put(GuicedEEFileTemplateProvider.IBMMQ_CONSUMER_TEMPLATE, "com.guicedee.ibmmq.IBMMQConsumer");
-            templateToInterface.put(GuicedEEFileTemplateProvider.VERTX_STARTUP_TEMPLATE, "com.guicedee.vertx.spi.VerticleStartup");
-            templateToInterface.put(GuicedEEFileTemplateProvider.VERTX_CONFIGURATOR_TEMPLATE, "com.guicedee.vertx.spi.VertxConfigurator");
-            templateToInterface.put(GuicedEEFileTemplateProvider.HTTP_PROXY_MODULE_TEMPLATE, "com.guicedee.client.services.lifecycle.IGuiceModule");
-            templateToInterface.put(GuicedEEFileTemplateProvider.GRPC_MODULE_TEMPLATE, "com.guicedee.client.services.lifecycle.IGuiceModule");
-            templateToInterface.put(GuicedEEFileTemplateProvider.AUTHENTICATION_PROVIDER_TEMPLATE, "com.guicedee.vertx.auth.IGuicedAuthenticationProvider");
-            templateToInterface.put(GuicedEEFileTemplateProvider.AUTHORIZATION_PROVIDER_TEMPLATE, "com.guicedee.vertx.auth.IGuicedAuthorizationProvider");
-            templateToInterface.put(GuicedEEFileTemplateProvider.HAZELCAST_SERVER_CONFIG_TEMPLATE, "com.guicedee.guicedhazelcast.services.IGuicedHazelcastServerConfig");
-            templateToInterface.put(GuicedEEFileTemplateProvider.HAZELCAST_CLIENT_CONFIG_TEMPLATE, "com.guicedee.guicedhazelcast.services.IGuicedHazelcastClientConfig");
-            templateToInterface.put(GuicedEEFileTemplateProvider.GRAPHQL_SCHEMA_PROVIDER_TEMPLATE, "com.guicedee.vertx.graphql.services.IGraphQLSchemaProvider");
-            templateToInterface.put(GuicedEEFileTemplateProvider.GRAPHQL_DATALOADER_PROVIDER_TEMPLATE, "com.guicedee.vertx.graphql.services.IGraphQLDataLoaderProvider");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.PRE_STARTUP_TEMPLATE,
+                    "com.guicedee.client.services.lifecycle.IGuicePreStartup");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.POST_STARTUP_TEMPLATE,
+                    "com.guicedee.client.services.lifecycle.IGuicePostStartup");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.PRE_DESTROY_TEMPLATE,
+                    "com.guicedee.client.services.lifecycle.IGuicePreDestroy");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.SCAN_MODULE_INCLUSIONS_TEMPLATE,
+                    "com.guicedee.client.services.config.IGuiceScanModuleInclusions");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.CONFIGURATOR_TEMPLATE,
+                    "com.guicedee.client.services.lifecycle.IGuiceConfigurator");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.FILE_CONTENTS_SCANNER_TEMPLATE,
+                    "com.guicedee.client.services.config.IFileContentsScanner");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.FILE_CONTENTS_PATTERN_SCANNER_TEMPLATE,
+                    "com.guicedee.client.services.config.IFileContentsPatternScanner");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.PACKAGE_CONTENTS_SCANNER_TEMPLATE,
+                    "com.guicedee.client.services.config.IPackageContentsScanner");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.PATH_CONTENTS_SCANNER_TEMPLATE,
+                    "com.guicedee.client.services.config.IPathContentsScanner");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.ON_CALL_SCOPE_ENTER_TEMPLATE,
+                    "com.guicedee.client.services.lifecycle.IOnCallScopeEnter");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.ON_CALL_SCOPE_EXIT_TEMPLATE,
+                    "com.guicedee.client.services.lifecycle.IOnCallScopeExit");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.GUICE_MODULE_TEMPLATE,
+                    "com.guicedee.client.services.lifecycle.IGuiceModule");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.WEBSOCKET_CHANNEL_TEMPLATE,
+                    "com.guicedee.client.services.websocket.IGuicedWebSocket");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.WEBSOCKET_MESSAGE_RECEIVER_TEMPLATE,
+                    "com.guicedee.client.services.websocket.IWebSocketMessageReceiver");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.WEBSOCKET_PRE_CONFIGURATION_TEMPLATE,
+                    "com.guicedee.client.services.websocket.IWebSocketPreConfiguration");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.WEBSOCKET_ON_PUBLISH_TEMPLATE,
+                    "com.guicedee.client.services.websocket.GuicedWebSocketOnPublish");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.ROUTER_CONFIGURATION_TEMPLATE,
+                    "com.guicedee.vertx.web.spi.VertxRouterConfigurator");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.LOG4J_CONFIGURATOR_TEMPLATE,
+                    "com.guicedee.client.services.Log4JConfigurator");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE,
+                    "com.guicedee.client.services.lifecycle.IGuiceModule");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.RABBITMQ_CONSUMER_TEMPLATE, "com.guicedee.rabbit.QueueConsumer");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.KAFKA_CONSUMER_TEMPLATE, "com.guicedee.kafka.KafkaTopicConsumer");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.IBMMQ_CONSUMER_TEMPLATE, "com.guicedee.ibmmq.IBMMQConsumer");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.VERTX_STARTUP_TEMPLATE, "com.guicedee.vertx.spi.VerticleStartup");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.VERTX_CONFIGURATOR_TEMPLATE,
+                    "com.guicedee.vertx.spi.VertxConfigurator");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.HTTP_PROXY_MODULE_TEMPLATE,
+                    "com.guicedee.client.services.lifecycle.IGuiceModule");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.GRPC_MODULE_TEMPLATE,
+                    "com.guicedee.client.services.lifecycle.IGuiceModule");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.AUTHENTICATION_PROVIDER_TEMPLATE,
+                    "com.guicedee.vertx.auth.IGuicedAuthenticationProvider");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.AUTHORIZATION_PROVIDER_TEMPLATE,
+                    "com.guicedee.vertx.auth.IGuicedAuthorizationProvider");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.HAZELCAST_SERVER_CONFIG_TEMPLATE,
+                    "com.guicedee.guicedhazelcast.services.IGuicedHazelcastServerConfig");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.HAZELCAST_CLIENT_CONFIG_TEMPLATE,
+                    "com.guicedee.guicedhazelcast.services.IGuicedHazelcastClientConfig");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.GRAPHQL_SCHEMA_PROVIDER_TEMPLATE,
+                    "com.guicedee.vertx.graphql.services.IGraphQLSchemaProvider");
+            templateToInterface.put(
+                    GuicedEEFileTemplateProvider.GRAPHQL_DATALOADER_PROVIDER_TEMPLATE,
+                    "com.guicedee.vertx.graphql.services.IGraphQLDataLoaderProvider");
 
             // Check if this template corresponds to a service interface
             String interfaceName = templateToInterface.get(templateName);
@@ -928,9 +1108,10 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 // Update module-info.java with provides entry
                 updateModuleInfoFile(project, interfaceName, fullClassName, dir);
             } catch (Exception e) {
-                Messages.showErrorDialog(project,
-                    "Error creating service registration: " + e.getMessage(),
-                    "Error Creating Service Registration");
+                Messages.showErrorDialog(
+                        project,
+                        "Error creating service registration: " + e.getMessage(),
+                        "Error Creating Service Registration");
             }
         }
 
@@ -938,7 +1119,8 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
          * Creates META-INF/services file for the given interface.
          * Finds the resources directory relative to the source root where the file is being created.
          */
-        private void createMetaInfServicesFile(Project project, String interfaceName, String fullClassName, PsiDirectory dir) {
+        private void createMetaInfServicesFile(
+                Project project, String interfaceName, String fullClassName, PsiDirectory dir) {
             WriteCommandAction.runWriteCommandAction(project, () -> {
                 try {
                     // Find the resources directory by traversing up from the selected directory
@@ -977,14 +1159,16 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                         }
 
                         if (!found) {
-                            String newContent = content.trim().isEmpty() ? fullClassName : content.trim() + "\n" + fullClassName;
+                            String newContent =
+                                    content.trim().isEmpty() ? fullClassName : content.trim() + "\n" + fullClassName;
                             serviceFile.setBinaryContent(newContent.getBytes());
                         }
                     }
                 } catch (IOException e) {
-                    Messages.showErrorDialog(project,
-                        "Error creating META-INF/services file: " + e.getMessage(),
-                        "Error Creating Service Registration");
+                    Messages.showErrorDialog(
+                            project,
+                            "Error creating META-INF/services file: " + e.getMessage(),
+                            "Error Creating Service Registration");
                 }
             });
         }
@@ -1037,12 +1221,13 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
          * Updates module-info.java with provides entry.
          * Finds the correct module-info.java in the same source root as where the file was created.
          */
-        private void updateModuleInfoFile(Project project, String interfaceName, String fullClassName, PsiDirectory dir) {
+        private void updateModuleInfoFile(
+                Project project, String interfaceName, String fullClassName, PsiDirectory dir) {
             try {
                 // Find module-info.java files
                 PsiManager psiManager = PsiManager.getInstance(project);
                 Collection<VirtualFile> moduleInfoVFiles = FilenameIndex.getVirtualFilesByName(
-                    "module-info.java", GlobalSearchScope.projectScope(project));
+                        "module-info.java", GlobalSearchScope.projectScope(project));
 
                 if (moduleInfoVFiles.isEmpty()) {
                     return; // No module-info.java found
@@ -1095,14 +1280,17 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                         int semicolonIndex = fileText.indexOf(";", providesIndex);
                         if (semicolonIndex != -1) {
                             // Extract the existing implementations
-                            String existingImplementations = fileText.substring(providesIndex + providesPrefix.length(), semicolonIndex);
+                            String existingImplementations =
+                                    fileText.substring(providesIndex + providesPrefix.length(), semicolonIndex);
 
                             // Append the new implementation
                             String newImplementations = existingImplementations.trim() + ",\n\t\t\t" + fullClassName;
 
                             // Replace the existing provides statement with the updated one
-                            String newFileText = fileText.substring(0, providesIndex) +
-                                providesPrefix + newImplementations + fileText.substring(semicolonIndex);
+                            String newFileText = fileText.substring(0, providesIndex)
+                                    + providesPrefix
+                                    + newImplementations
+                                    + fileText.substring(semicolonIndex);
 
                             // Update the file
                             WriteCommandAction.runWriteCommandAction(project, () -> {
@@ -1121,9 +1309,8 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                     }
 
                     // Insert the provides statement before the closing brace
-                    String newFileText = fileText.substring(0, closingBraceIndex) +
-                        "\tprovides " + interfaceName + " with " + fullClassName + ";\n" +
-                        fileText.substring(closingBraceIndex);
+                    String newFileText = fileText.substring(0, closingBraceIndex) + "\tprovides " + interfaceName
+                            + " with " + fullClassName + ";\n" + fileText.substring(closingBraceIndex);
 
                     // Update the file
                     WriteCommandAction.runWriteCommandAction(project, () -> {
@@ -1133,9 +1320,10 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                     return; // Only update the first matching module-info.java
                 }
             } catch (Exception e) {
-                Messages.showErrorDialog(project,
-                    "Error updating module-info.java: " + e.getMessage(),
-                    "Error Creating Service Registration");
+                Messages.showErrorDialog(
+                        project,
+                        "Error updating module-info.java: " + e.getMessage(),
+                        "Error Creating Service Registration");
             }
         }
 
@@ -1251,12 +1439,17 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
 
             // Cloud: Service Registry
             String[][] serviceRegistryDeps = {{"guiced.net", "service-registry", "com.guicedee.service.registry"}};
-            templateToDependencies.put(GuicedEEFileTemplateProvider.SERVICE_REGISTRY_PROVIDER_TEMPLATE, serviceRegistryDeps);
-            templateToDependencies.put(GuicedEEFileTemplateProvider.SERVICE_STATUS_CHANGE_LISTENER_TEMPLATE, serviceRegistryDeps);
+            templateToDependencies.put(
+                    GuicedEEFileTemplateProvider.SERVICE_REGISTRY_PROVIDER_TEMPLATE, serviceRegistryDeps);
+            templateToDependencies.put(
+                    GuicedEEFileTemplateProvider.SERVICE_STATUS_CHANGE_LISTENER_TEMPLATE, serviceRegistryDeps);
 
             // Cloud: Runtime Autoconfigure
-            String[][] runtimeAutoconfDeps = {{"guiced.net", "runtime-autoconfigure", "com.guicedee.runtime.autoconfigure"}};
-            templateToDependencies.put(GuicedEEFileTemplateProvider.RUNTIME_ENVIRONMENT_PROVIDER_TEMPLATE, runtimeAutoconfDeps);
+            String[][] runtimeAutoconfDeps = {
+                {"guiced.net", "runtime-autoconfigure", "com.guicedee.runtime.autoconfigure"}
+            };
+            templateToDependencies.put(
+                    GuicedEEFileTemplateProvider.RUNTIME_ENVIRONMENT_PROVIDER_TEMPLATE, runtimeAutoconfDeps);
 
             // Auth: OAuth2
             String[][] authOAuth2Deps = {{"io.vertx", "vertx-auth-oauth2", "io.vertx.auth.oauth2"}};
@@ -1365,7 +1558,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             try {
                 PsiManager psiManager = PsiManager.getInstance(project);
                 Collection<VirtualFile> moduleInfoVFiles = FilenameIndex.getVirtualFilesByName(
-                    "module-info.java", GlobalSearchScope.projectScope(project));
+                        "module-info.java", GlobalSearchScope.projectScope(project));
 
                 if (moduleInfoVFiles.isEmpty()) {
                     return;
@@ -1413,7 +1606,9 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                             // Skip past the newline if present
                             if (insertIndex < fileText.length() && fileText.charAt(insertIndex) == '\n') {
                                 insertIndex++;
-                            } else if (insertIndex + 1 < fileText.length() && fileText.charAt(insertIndex) == '\r' && fileText.charAt(insertIndex + 1) == '\n') {
+                            } else if (insertIndex + 1 < fileText.length()
+                                    && fileText.charAt(insertIndex) == '\r'
+                                    && fileText.charAt(insertIndex + 1) == '\n') {
                                 insertIndex += 2;
                             }
                         } else {
@@ -1428,8 +1623,8 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                     if (insertIndex == -1) return;
 
                     String newFileText = fileText.substring(0, insertIndex)
-                        + "\trequires transitive " + moduleName + ";\n"
-                        + fileText.substring(insertIndex);
+                            + "\trequires transitive " + moduleName + ";\n"
+                            + fileText.substring(insertIndex);
 
                     WriteCommandAction.runWriteCommandAction(project, () -> {
                         javaFile.getViewProvider().getDocument().setText(newFileText);
@@ -1455,17 +1650,16 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                     return; // Already present
                 }
 
-                String depXml = "\n        <dependency>\n" +
-                        "            <groupId>" + groupId + "</groupId>\n" +
-                        "            <artifactId>" + artifactId + "</artifactId>\n" +
-                        "        </dependency>";
+                String depXml = "\n        <dependency>\n" + "            <groupId>"
+                        + groupId + "</groupId>\n" + "            <artifactId>"
+                        + artifactId + "</artifactId>\n" + "        </dependency>";
 
                 String insertionMarker = "</dependencies>";
                 int insertionIndex = pomContent.lastIndexOf(insertionMarker);
                 if (insertionIndex == -1) return;
 
-                String newPomContent = pomContent.substring(0, insertionIndex)
-                        + depXml + "\n    " + pomContent.substring(insertionIndex);
+                String newPomContent = pomContent.substring(0, insertionIndex) + depXml + "\n    "
+                        + pomContent.substring(insertionIndex);
 
                 final String finalContent = newPomContent;
                 WriteCommandAction.runWriteCommandAction(project, () -> {
@@ -1511,7 +1705,8 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
 
             VirtualFile sourceRoot = findSourceRoot(directory.getVirtualFile());
             if (sourceRoot != null) {
-                String relative = com.intellij.openapi.vfs.VfsUtilCore.getRelativePath(directory.getVirtualFile(), sourceRoot, '.');
+                String relative = com.intellij.openapi.vfs.VfsUtilCore.getRelativePath(
+                        directory.getVirtualFile(), sourceRoot, '.');
                 if (relative != null && !relative.isEmpty()) return relative;
             }
 
@@ -1573,8 +1768,8 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         private boolean isRabbitMQEnabled(Project project) {
             // Look for module-info.java files
             PsiManager psiManager = PsiManager.getInstance(project);
-            Collection<VirtualFile> moduleInfoVFiles = FilenameIndex.getVirtualFilesByName(
-                    "module-info.java", GlobalSearchScope.projectScope(project));
+            Collection<VirtualFile> moduleInfoVFiles =
+                    FilenameIndex.getVirtualFilesByName("module-info.java", GlobalSearchScope.projectScope(project));
 
             for (VirtualFile vf : moduleInfoVFiles) {
                 PsiFile file = psiManager.findFile(vf);

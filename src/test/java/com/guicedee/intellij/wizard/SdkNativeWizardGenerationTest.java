@@ -30,8 +30,8 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
     }
 
     public void testAppBuilderOptionsPersistAndGenerateForMavenAndGradle() throws Exception {
-        for (boolean gradle : new boolean[]{false, true}) {
-            for (boolean multi : new boolean[]{false, true}) {
+        for (boolean gradle : new boolean[] {false, true}) {
+            for (boolean multi : new boolean[] {false, true}) {
                 var builder = new GuicedEEProjectTemplateBuilder();
                 var data = data(builder);
                 var step = new GuicedEEProjectWizardStep(null, data);
@@ -52,19 +52,33 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 String rootBuild = Files.readString(root.resolve(buildFile));
                 String build = Files.readString(app.resolve(buildFile));
                 String descriptor = Files.readString(app.resolve("src/main/java/module-info.java"));
-                for (String dependency : new String[]{"vertx-http-proxy", "vertx-grpc-server", "vertx-grpc-client", "vertx-codegen-api", "cerial", "metrics"}) {
+                for (String dependency : new String[] {
+                    "vertx-http-proxy",
+                    "vertx-grpc-server",
+                    "vertx-grpc-client",
+                    "vertx-codegen-api",
+                    "cerial",
+                    "metrics"
+                }) {
                     assertTrue(build.contains(dependency));
                 }
-                for (String jpmsModule : new String[]{"io.vertx.httpproxy", "io.vertx.grpc.server", "io.vertx.grpc.client",
-                        "com.guicedee.cerial", "com.guicedee.metrics"}) {
+                for (String jpmsModule : new String[] {
+                    "io.vertx.httpproxy",
+                    "io.vertx.grpc.server",
+                    "io.vertx.grpc.client",
+                    "com.guicedee.cerial",
+                    "com.guicedee.metrics"
+                }) {
                     assertTrue(descriptor.contains(jpmsModule + ";"));
                 }
-                Path packageDir = app.resolve("src/main/java").resolve(data.getGroupId().replace('.', '/'));
+                Path packageDir =
+                        app.resolve("src/main/java").resolve(data.getGroupId().replace('.', '/'));
                 assertTrue(Files.exists(packageDir.resolve("WebApplication.java")));
                 assertTrue(rootBuild.contains("2.7.0-SNAPSHOT"));
-                assertTrue(rootBuild.contains(gradle
-                        ? "platform(\"guiced.net:bom:2.7.0-SNAPSHOT\")"
-                        : "<groupId>guiced.net</groupId>\n                <artifactId>bom</artifactId>"));
+                assertTrue(rootBuild.contains(
+                        gradle
+                                ? "platform(\"guiced.net:bom:2.7.0-SNAPSHOT\")"
+                                : "<groupId>guiced.net</groupId>\n                <artifactId>bom</artifactId>"));
                 if (!gradle) {
                     assertTrue(rootBuild.contains("<guiced.version>2.7.0-SNAPSHOT</guiced.version>"));
                     assertTrue(rootBuild.contains("<version>${guiced.version}</version>"));
@@ -80,7 +94,9 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                     assertTrue(rootBuild.contains("environmentVariable(\"GITHUB_TOKEN\")"));
                     assertTrue(rootBuild.contains("includeGroupByRegex(\"guiced[.]net([.].*)?\")"));
                 } else {
-                    DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(root.resolve(buildFile).toFile());
+                    DocumentBuilderFactory.newInstance()
+                            .newDocumentBuilder()
+                            .parse(root.resolve(buildFile).toFile());
                     assertTrue(rootBuild.contains("<id>github</id>"));
                     assertTrue(rootBuild.contains("<snapshots><enabled>true</enabled></snapshots>"));
                 }
@@ -98,7 +114,7 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
     }
 
     public void testAuthProvidersUseVertxArtifactsInMavenAndGradle() throws Exception {
-        for (boolean gradle : new boolean[]{false, true}) {
+        for (boolean gradle : new boolean[] {false, true}) {
             var builder = new GuicedEEProjectTemplateBuilder();
             var data = data(builder);
             data.setUseGradle(gradle);
@@ -114,18 +130,22 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
             Path root = generate(builder, "createSingleModuleProject");
             String build = Files.readString(root.resolve(gradle ? "build.gradle.kts" : "pom.xml"));
             String descriptor = Files.readString(root.resolve("src/main/java/module-info.java"));
-            for (String provider : new String[]{"oauth2", "abac", "otp", "properties", "ldap", "htpasswd", "htdigest"}) {
+            for (String provider :
+                    new String[] {"oauth2", "abac", "otp", "properties", "ldap", "htpasswd", "htdigest"}) {
                 String artifact = "vertx-auth-" + provider;
-                assertTrue(build.contains(gradle ? "io.vertx:" + artifact
-                        : "<groupId>io.vertx</groupId>\n            <artifactId>" + artifact + "</artifactId>"));
+                assertTrue(build.contains(
+                        gradle
+                                ? "io.vertx:" + artifact
+                                : "<groupId>io.vertx</groupId>\n            <artifactId>" + artifact
+                                        + "</artifactId>"));
                 assertTrue(descriptor.contains("requires transitive io.vertx.auth." + provider + ";"));
             }
         }
     }
 
     public void testSdkSelectionsAreIndependentInMavenAndGradle() throws Exception {
-        for (boolean gradle : new boolean[]{false, true}) {
-            for (boolean firebase : new boolean[]{false, true}) {
+        for (boolean gradle : new boolean[] {false, true}) {
+            for (boolean firebase : new boolean[] {false, true}) {
                 var builder = new GuicedEEProjectTemplateBuilder();
                 var data = data(builder);
                 data.setUseGradle(gradle);
@@ -143,14 +163,17 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 assertEquals(!firebase, descriptor.contains("requires commercetools.sdk.java.api;"));
                 assertFalse(build.contains("guiced.net:native-image"));
                 assertFalse(Files.exists(root.resolve("NativeBuild.java")));
-                if (!gradle) DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(root.resolve("pom.xml").toFile());
+                if (!gradle)
+                    DocumentBuilderFactory.newInstance()
+                            .newDocumentBuilder()
+                            .parse(root.resolve("pom.xml").toFile());
             }
         }
     }
 
     public void testNativeStarterForSingleAndMultiModuleMavenAndGradle() throws Exception {
-        for (boolean gradle : new boolean[]{false, true}) {
-            for (boolean multi : new boolean[]{false, true}) {
+        for (boolean gradle : new boolean[] {false, true}) {
+            for (boolean multi : new boolean[] {false, true}) {
                 var builder = new GuicedEEProjectTemplateBuilder();
                 var data = data(builder);
                 data.setUseGradle(gradle);
@@ -170,23 +193,37 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 String application = Files.readString(source.resolve("Application.java"));
                 assertTrue(application.contains("System.setProperty(\"GUICEDEE_DISCOVERY_MODE\", \"spi\")"));
                 assertFalse(application.contains("setServiceLoadWithClassPath(true)"));
-                assertTrue(Files.readString(source.resolve("ApplicationDiscovery.java")).contains("example.orders.Application.class"));
-                assertTrue(Files.readString(source.resolve("NativeConfiguration.java")).contains("registration.reflect("));
-                assertTrue(Files.readString(source.resolve("NativeConfiguration.java")).contains("Integer.class"));
-                assertTrue(Files.readString(source.resolve("NativeConfiguration.java")).contains("com.guicedee.client.scopes.CallScopeProperties"));
-                assertTrue(Files.readString(root.resolve("src/main/resources/META-INF/native-image/example.orders/orders/reachability-metadata.json"))
+                assertTrue(Files.readString(source.resolve("ApplicationDiscovery.java"))
+                        .contains("example.orders.Application.class"));
+                assertTrue(Files.readString(source.resolve("NativeConfiguration.java"))
+                        .contains("registration.reflect("));
+                assertTrue(Files.readString(source.resolve("NativeConfiguration.java"))
+                        .contains("Integer.class"));
+                assertTrue(Files.readString(source.resolve("NativeConfiguration.java"))
+                        .contains("com.guicedee.client.scopes.CallScopeProperties"));
+                assertTrue(Files.readString(
+                                root.resolve(
+                                        "src/main/resources/META-INF/native-image/example.orders/orders/reachability-metadata.json"))
                         .contains("com.guicedee.guicedinjection.injections.ContextBinderGuice"));
-                for (String spi : new String[]{"com.guicedee.client.services.IGuiceDiscovery", "com.guicedee.nativeimage.GuiceNativeConfiguration"}) {
+                for (String spi : new String[] {
+                    "com.guicedee.client.services.IGuiceDiscovery", "com.guicedee.nativeimage.GuiceNativeConfiguration"
+                }) {
                     assertTrue(Files.exists(root.resolve("src/main/resources/META-INF/services/" + spi)));
                 }
                 assertFalse(Files.readString(root.resolve("NATIVE.md")).contains("@ARTIFACT@"));
                 assertTrue(Files.readString(root.resolve("NATIVE.md")).contains("orders/example.orders.Application"));
                 String build = Files.readString(root.resolve(gradle ? "build.gradle.kts" : "pom.xml"));
-                assertTrue(build.contains(gradle ? "guiced.net:native-image" : "<groupId>guiced.net</groupId><artifactId>native-image</artifactId>"));
+                assertTrue(build.contains(
+                        gradle
+                                ? "guiced.net:native-image"
+                                : "<groupId>guiced.net</groupId><artifactId>native-image</artifactId>"));
                 assertTrue(build.contains("firebase-admin"));
                 assertTrue(build.contains("commercetools"));
                 if (gradle) assertTrue(build.contains("copyNativeDependencies"));
-                else DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(root.resolve("pom.xml").toFile());
+                else
+                    DocumentBuilderFactory.newInstance()
+                            .newDocumentBuilder()
+                            .parse(root.resolve("pom.xml").toFile());
             }
         }
     }
@@ -201,7 +238,8 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
     }
 
     private Path generate(GuicedEEProjectTemplateBuilder builder, String name) throws Exception {
-        Path root = com.intellij.openapi.util.io.FileUtil.createTempDirectory("sdk-native-wizard", "test", true).toPath();
+        Path root = com.intellij.openapi.util.io.FileUtil.createTempDirectory("sdk-native-wizard", "test", true)
+                .toPath();
         var method = GuicedEEProjectTemplateBuilder.class.getDeclaredMethod(name, java.io.File.class);
         method.setAccessible(true);
         method.invoke(builder, root.toFile());

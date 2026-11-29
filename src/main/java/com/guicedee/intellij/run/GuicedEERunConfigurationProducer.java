@@ -19,9 +19,10 @@ public class GuicedEERunConfigurationProducer extends LazyRunConfigurationProduc
     }
 
     @Override
-    protected boolean setupConfigurationFromContext(@NotNull GuicedEEApplicationConfiguration configuration,
-                                                   @NotNull ConfigurationContext context,
-                                                   @NotNull Ref<PsiElement> sourceElement) {
+    protected boolean setupConfigurationFromContext(
+            @NotNull GuicedEEApplicationConfiguration configuration,
+            @NotNull ConfigurationContext context,
+            @NotNull Ref<PsiElement> sourceElement) {
         PsiElement element = context.getPsiLocation();
         if (element == null) {
             return false;
@@ -51,8 +52,8 @@ public class GuicedEERunConfigurationProducer extends LazyRunConfigurationProduc
     }
 
     @Override
-    public boolean isConfigurationFromContext(@NotNull GuicedEEApplicationConfiguration configuration,
-                                             @NotNull ConfigurationContext context) {
+    public boolean isConfigurationFromContext(
+            @NotNull GuicedEEApplicationConfiguration configuration, @NotNull ConfigurationContext context) {
         PsiElement element = context.getPsiLocation();
         if (element == null) {
             return false;
@@ -69,13 +70,12 @@ public class GuicedEERunConfigurationProducer extends LazyRunConfigurationProduc
         }
 
         // Check if the configuration matches the context
-        return containsGuiceContextInject(method) && 
-               configuration.getName().equals(containingClass.getName());
+        return containsGuiceContextInject(method) && configuration.getName().equals(containingClass.getName());
     }
 
     private PsiMethod findMainMethod(PsiElement element) {
         PsiMethod method = null;
-        
+
         if (element instanceof PsiMethod) {
             method = (PsiMethod) element;
         } else if (element instanceof PsiClass) {
@@ -87,7 +87,7 @@ public class GuicedEERunConfigurationProducer extends LazyRunConfigurationProduc
                 method = findMainMethodInClass(containingClass);
             }
         }
-        
+
         return method != null && isMainMethod(method) ? method : null;
     }
 
@@ -101,12 +101,12 @@ public class GuicedEERunConfigurationProducer extends LazyRunConfigurationProduc
     }
 
     private boolean isMainMethod(PsiMethod method) {
-        return method.getName().equals("main") &&
-               method.hasModifierProperty(PsiModifier.PUBLIC) &&
-               method.hasModifierProperty(PsiModifier.STATIC) &&
-               method.getParameterList().getParametersCount() == 1 &&
-               method.getReturnType() != null &&
-               method.getReturnType().equalsToText("void");
+        return method.getName().equals("main")
+                && method.hasModifierProperty(PsiModifier.PUBLIC)
+                && method.hasModifierProperty(PsiModifier.STATIC)
+                && method.getParameterList().getParametersCount() == 1
+                && method.getReturnType() != null
+                && method.getReturnType().equalsToText("void");
     }
 
     private PsiClass getContainingClass(PsiElement element) {
@@ -121,19 +121,19 @@ public class GuicedEERunConfigurationProducer extends LazyRunConfigurationProduc
 
     private boolean containsGuiceContextInject(PsiMethod method) {
         final boolean[] containsInject = {false};
-        
+
         method.accept(new JavaRecursiveElementVisitor() {
             @Override
             public void visitMethodCallExpression(PsiMethodCallExpression expression) {
                 super.visitMethodCallExpression(expression);
-                
+
                 String methodCall = expression.getMethodExpression().getText();
                 if (methodCall.contains("GuiceContext") && methodCall.contains("inject")) {
                     containsInject[0] = true;
                 }
             }
         });
-        
+
         return containsInject[0];
     }
 }

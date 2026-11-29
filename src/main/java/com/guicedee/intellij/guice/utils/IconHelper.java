@@ -6,12 +6,12 @@ import org.jetbrains.annotations.NonNls;
 import javax.swing.*;
 import java.net.URL;
 
-public final class IconHelper{
-    private IconHelper(){
+public final class IconHelper {
+    private IconHelper() {
         super();
     }
 
-    public static ImageIcon getIcon(@NonNls String location){
+    public static ImageIcon getIcon(@NonNls String location) {
         final Class<IconHelper> thisClass = IconHelper.class;
         final URL resource = thisClass.getResource(location);
         return new ImageIcon(resource);

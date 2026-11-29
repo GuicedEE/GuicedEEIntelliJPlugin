@@ -18,4 +18,3 @@ public class AddAuthOptionsIntention extends BasePackageInfoAnnotationIntention 
         return DISPLAY_NAME;
     }
 }
-

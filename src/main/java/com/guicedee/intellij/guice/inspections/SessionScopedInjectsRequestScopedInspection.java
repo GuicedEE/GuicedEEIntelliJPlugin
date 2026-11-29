@@ -14,84 +14,84 @@ import java.util.List;
 import static com.intellij.codeInsight.AnnotationUtil.CHECK_HIERARCHY;
 
 public final class SessionScopedInjectsRequestScopedInspection extends BaseInspection {
-  @Override
-  protected @NotNull String buildErrorString(Object... infos) {
-    return GuiceBundle.message("session.scoped.injects.request.scoped.problem.descriptor");
-  }
-
-  @Override
-  public BaseInspectionVisitor buildVisitor() {
-    return new Visitor();
-  }
-
-  private static class Visitor extends BaseInspectionVisitor {
     @Override
-    public void visitAnnotation(@NotNull PsiAnnotation annotation) {
-      super.visitAnnotation(annotation);
-      final String qualifiedName = annotation.getQualifiedName();
-      if (qualifiedName == null || !GuiceAnnotations.INJECTS.contains(qualifiedName)) {
-        return;
-      }
-      final PsiClass containingClass = PsiTreeUtil.getParentOfType(annotation, PsiClass.class);
-      if (containingClass == null) {
-        return;
-      }
-      if (!AnnotationUtil.isAnnotated(containingClass, GuiceAnnotations.SESSION_SCOPED, CHECK_HIERARCHY)) {
-        return;
-      }
-      final PsiElement owner = annotation.getParent().getParent();
-      if (owner instanceof PsiField field) {
-        checkForScopedInjection(field, field.getTypeElement());
-      }
-      else if (owner instanceof PsiMethod method) {
-        final PsiParameter[] parameters = method.getParameterList().getParameters();
-        for (PsiParameter parameter : parameters) {
-          checkForScopedInjection(parameter, parameter.getTypeElement());
-        }
-      }
+    protected @NotNull String buildErrorString(Object... infos) {
+        return GuiceBundle.message("session.scoped.injects.request.scoped.problem.descriptor");
     }
 
-    private void checkForScopedInjection(PsiModifierListOwner owner, PsiTypeElement typeElement) {
-      if (typeElement == null) return;
-      if (AnnotationUtils.hasLocalScope(owner, List.of(GuiceAnnotations.REQUEST_SCOPED))) {
-        registerError(typeElement);
-        return;
-      }
-      final PsiType type = typeElement.getType();
-      if (!(type instanceof PsiClassType classType)) {
-        return;
-      }
-      final PsiClass referencedClass = classType.resolve();
-      if (referencedClass == null) {
-        return;
-      }
-      if (AnnotationUtil.isAnnotated(referencedClass, GuiceAnnotations.REQUEST_SCOPED, CHECK_HIERARCHY)) {
-        registerError(typeElement);
-        return;
-      }
-      final PsiAnnotation implementedByAnnotation = referencedClass.getModifierList().findAnnotation(GuiceAnnotations.IMPLEMENTED_BY);
-      if (implementedByAnnotation == null) {
-        return;
-      }
-      final PsiElement defaultValue = AnnotationUtils.findDefaultValue(implementedByAnnotation);
-      if (defaultValue == null) {
-        return;
-      }
-      if (!(defaultValue instanceof PsiClassObjectAccessExpression)) {
-        return;
-      }
-      final PsiTypeElement classTypeElement = ((PsiClassObjectAccessExpression)defaultValue).getOperand();
-      final PsiType implementedByClassType = classTypeElement.getType();
-      if (!(implementedByClassType instanceof PsiClassType)) {
-        return;
-      }
-      final PsiClass implementedByClass = ((PsiClassType)implementedByClassType).resolve();
-      if (implementedByClass == null) {
-        return;
-      }
-      if (AnnotationUtil.isAnnotated(implementedByClass, GuiceAnnotations.REQUEST_SCOPED, CHECK_HIERARCHY)) {
-        registerError(typeElement);
-      }
+    @Override
+    public BaseInspectionVisitor buildVisitor() {
+        return new Visitor();
     }
-  }
+
+    private static class Visitor extends BaseInspectionVisitor {
+        @Override
+        public void visitAnnotation(@NotNull PsiAnnotation annotation) {
+            super.visitAnnotation(annotation);
+            final String qualifiedName = annotation.getQualifiedName();
+            if (qualifiedName == null || !GuiceAnnotations.INJECTS.contains(qualifiedName)) {
+                return;
+            }
+            final PsiClass containingClass = PsiTreeUtil.getParentOfType(annotation, PsiClass.class);
+            if (containingClass == null) {
+                return;
+            }
+            if (!AnnotationUtil.isAnnotated(containingClass, GuiceAnnotations.SESSION_SCOPED, CHECK_HIERARCHY)) {
+                return;
+            }
+            final PsiElement owner = annotation.getParent().getParent();
+            if (owner instanceof PsiField field) {
+                checkForScopedInjection(field, field.getTypeElement());
+            } else if (owner instanceof PsiMethod method) {
+                final PsiParameter[] parameters = method.getParameterList().getParameters();
+                for (PsiParameter parameter : parameters) {
+                    checkForScopedInjection(parameter, parameter.getTypeElement());
+                }
+            }
+        }
+
+        private void checkForScopedInjection(PsiModifierListOwner owner, PsiTypeElement typeElement) {
+            if (typeElement == null) return;
+            if (AnnotationUtils.hasLocalScope(owner, List.of(GuiceAnnotations.REQUEST_SCOPED))) {
+                registerError(typeElement);
+                return;
+            }
+            final PsiType type = typeElement.getType();
+            if (!(type instanceof PsiClassType classType)) {
+                return;
+            }
+            final PsiClass referencedClass = classType.resolve();
+            if (referencedClass == null) {
+                return;
+            }
+            if (AnnotationUtil.isAnnotated(referencedClass, GuiceAnnotations.REQUEST_SCOPED, CHECK_HIERARCHY)) {
+                registerError(typeElement);
+                return;
+            }
+            final PsiAnnotation implementedByAnnotation =
+                    referencedClass.getModifierList().findAnnotation(GuiceAnnotations.IMPLEMENTED_BY);
+            if (implementedByAnnotation == null) {
+                return;
+            }
+            final PsiElement defaultValue = AnnotationUtils.findDefaultValue(implementedByAnnotation);
+            if (defaultValue == null) {
+                return;
+            }
+            if (!(defaultValue instanceof PsiClassObjectAccessExpression)) {
+                return;
+            }
+            final PsiTypeElement classTypeElement = ((PsiClassObjectAccessExpression) defaultValue).getOperand();
+            final PsiType implementedByClassType = classTypeElement.getType();
+            if (!(implementedByClassType instanceof PsiClassType)) {
+                return;
+            }
+            final PsiClass implementedByClass = ((PsiClassType) implementedByClassType).resolve();
+            if (implementedByClass == null) {
+                return;
+            }
+            if (AnnotationUtil.isAnnotated(implementedByClass, GuiceAnnotations.REQUEST_SCOPED, CHECK_HIERARCHY)) {
+                registerError(typeElement);
+            }
+        }
+    }
 }

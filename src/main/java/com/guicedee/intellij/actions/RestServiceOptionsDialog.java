@@ -59,13 +59,12 @@ public class RestServiceOptionsDialog extends DialogWrapper {
 
         // Info icon with tooltip
         sessionPerTransactionInfo = new JBLabel(AllIcons.General.Information);
-        sessionPerTransactionInfo.setToolTipText(
-                "<html><b>Session per Transaction</b><br><br>" +
-                "When enabled, the DB session is created at the REST resource level<br>" +
-                "using <code>sessionFactory.withTransaction(session -> { ... })</code>.<br><br>" +
-                "This allows multiple service calls to participate in the <b>same transaction</b>,<br>" +
-                "as the session is passed into each service method.<br><br>" +
-                "When disabled, each service manages its own session and transaction independently.</html>");
+        sessionPerTransactionInfo.setToolTipText("<html><b>Session per Transaction</b><br><br>"
+                + "When enabled, the DB session is created at the REST resource level<br>"
+                + "using <code>sessionFactory.withTransaction(session -> { ... })</code>.<br><br>"
+                + "This allows multiple service calls to participate in the <b>same transaction</b>,<br>"
+                + "as the session is passed into each service method.<br><br>"
+                + "When disabled, each service manages its own session and transaction independently.</html>");
         sessionPerTransactionInfo.setBorder(JBUI.Borders.emptyLeft(6));
         sessionPerTransactionInfo.setEnabled(false);
         sessionPerTxPanel.add(sessionPerTransactionInfo);
@@ -112,6 +111,3 @@ public class RestServiceOptionsDialog extends DialogWrapper {
         return sessionPerTransactionCheckBox.isSelected();
     }
 }
-
-
-

@@ -18,4 +18,3 @@ public class AddHazelcastClientOptionsIntention extends BasePackageInfoAnnotatio
         return DISPLAY_NAME;
     }
 }
-

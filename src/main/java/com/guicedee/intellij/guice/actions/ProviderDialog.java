@@ -21,13 +21,13 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class ProviderDialog extends DialogWrapper implements DocumentListener{
+public class ProviderDialog extends DialogWrapper implements DocumentListener {
     private JTextField providerNameField = null;
     private JTextField providedClassField = null;
     private FixedSizeButton classChooserButton = null;
     private final Project project;
 
-    protected ProviderDialog(Project project){
+    protected ProviderDialog(Project project) {
         super(project, true);
         this.project = project;
         setModal(true);
@@ -37,12 +37,12 @@ public class ProviderDialog extends DialogWrapper implements DocumentListener{
     }
 
     @Override
-    protected @NonNls String getDimensionServiceKey(){
+    protected @NonNls String getDimensionServiceKey() {
         return "GuiceyIDEA.NewGuiceProvider";
     }
 
     @Override
-    protected @Nullable JComponent createCenterPanel(){
+    protected @Nullable JComponent createCenterPanel() {
         final JPanel panel = new JPanel(new GridBagLayout());
 
         final GridBagConstraints gbConstraints = new GridBagConstraints();
@@ -52,7 +52,7 @@ public class ProviderDialog extends DialogWrapper implements DocumentListener{
         gbConstraints.gridwidth = 1;
         gbConstraints.gridx = 0;
         gbConstraints.gridy = 0;
-      gbConstraints.insets = JBUI.emptyInsets();
+        gbConstraints.insets = JBUI.emptyInsets();
         final JPanel classNamePanel = new JPanel(new BorderLayout());
 
         final JLabel label1 = new JLabel(GuiceBundle.message("provider.class.name"));
@@ -67,21 +67,21 @@ public class ProviderDialog extends DialogWrapper implements DocumentListener{
         providedClassField = new JTextField();
         providedClassField.getDocument().addDocumentListener(this);
         classChooserButton = new FixedSizeButton(providedClassField);
-        classChooserButton.addActionListener(new ActionListener(){
+        classChooserButton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(ActionEvent e){
+            public void actionPerformed(ActionEvent e) {
                 final GlobalSearchScope scope = GlobalSearchScope.allScope(project);
                 final TreeJavaClassChooserDialog chooser = new TreeJavaClassChooserDialog(
                         GuiceBundle.message("select.provided.class"), project, scope, null, null);
                 final String classText = classChooserButton.getText();
                 final PsiClass currentClass =
                         JavaPsiFacade.getInstance(project).findClass(classText, GlobalSearchScope.allScope(project));
-                if(currentClass != null){
+                if (currentClass != null) {
                     chooser.select(currentClass);
                 }
                 chooser.show();
                 final PsiClass selectedClass = chooser.getSelected();
-                if(selectedClass != null){
+                if (selectedClass != null) {
                     final String className = selectedClass.getQualifiedName();
                     providedClassField.setText(className);
                     validateButtons();
@@ -103,12 +103,12 @@ public class ProviderDialog extends DialogWrapper implements DocumentListener{
         return panel;
     }
 
-    public String getProviderName(){
+    public String getProviderName() {
         return providerNameField.getText();
     }
 
-    private void validateButtons(){
-      final PsiNameHelper nameHelper = PsiNameHelper.getInstance(project);
+    private void validateButtons() {
+        final PsiNameHelper nameHelper = PsiNameHelper.getInstance(project);
 
         final String providerName = getProviderName();
         final String providedClass = getProvidedClass();
@@ -116,22 +116,22 @@ public class ProviderDialog extends DialogWrapper implements DocumentListener{
         getOKAction().setEnabled(valid);
     }
 
-    public String getProvidedClass(){
+    public String getProvidedClass() {
         return providedClassField.getText();
     }
 
     @Override
-    public void insertUpdate(DocumentEvent event){
+    public void insertUpdate(DocumentEvent event) {
         validateButtons();
     }
 
     @Override
-    public void removeUpdate(DocumentEvent event){
+    public void removeUpdate(DocumentEvent event) {
         validateButtons();
     }
 
     @Override
-    public void changedUpdate(DocumentEvent event){
+    public void changedUpdate(DocumentEvent event) {
         validateButtons();
     }
 }

@@ -15,54 +15,55 @@ import org.jetbrains.annotations.NotNull;
 import static com.intellij.codeInsight.AnnotationUtil.CHECK_HIERARCHY;
 
 public final class ConflictingAnnotationsInspection extends BaseInspection {
-  @Override
-  protected @NotNull String buildErrorString(Object... infos) {
-    return GuiceBundle.message("conflicting.annotations.problem.descriptor");
-  }
-
-  @Override
-  public BaseInspectionVisitor buildVisitor() {
-    return new Visitor();
-  }
-
-  private static class Visitor extends BaseInspectionVisitor {
     @Override
-    public void visitAnnotation(@NotNull PsiAnnotation annotation) {
-      super.visitAnnotation(annotation);
-      final PsiElement grandParent = annotation.getParent().getParent();
-      if (!(grandParent instanceof PsiModifierListOwner owner)) {
-        return;
-      }
-      final String qualifiedName = annotation.getQualifiedName();
-      if (GuiceAnnotations.IMPLEMENTED_BY.equals(qualifiedName)) {
-        if (AnnotationUtil.isAnnotated(owner, GuiceAnnotations.PROVIDED_BY, CHECK_HIERARCHY)) {
-          registerError(annotation);
-        }
-        return;
-      }
-      if (GuiceAnnotations.PROVIDED_BY.equals(qualifiedName)) {
-        if (AnnotationUtil.isAnnotated(owner, GuiceAnnotations.IMPLEMENTED_BY, CHECK_HIERARCHY)) {
-          registerError(annotation);
-        }
-        return;
-      }
-      boolean includeCustomScopes = owner instanceof PsiClass ||
-        (owner instanceof PsiMethod && AnnotationUtil.isAnnotated(owner, GuiceAnnotations.PROVIDES, 0)) ||
-        AnnotationUtils.isLocalScopeInjectionPoint(owner);
-      if (isScope(annotation, includeCustomScopes) && owner.getModifierList() != null) {
-        for (PsiAnnotation other : owner.getModifierList().getAnnotations()) {
-          if (!other.equals(annotation) && isScope(other, includeCustomScopes)) {
-            registerError(annotation);
-            return;
-          }
-        }
-      }
+    protected @NotNull String buildErrorString(Object... infos) {
+        return GuiceBundle.message("conflicting.annotations.problem.descriptor");
     }
 
-    private boolean isScope(PsiAnnotation annotation, boolean includeCustomScopes) {
-      String name = annotation.getQualifiedName();
-      return includeCustomScopes ? AnnotationUtils.isScopeAnnotation(annotation) :
-        name != null && GuiceAnnotations.STANDARD_SCOPES.contains(name);
+    @Override
+    public BaseInspectionVisitor buildVisitor() {
+        return new Visitor();
     }
-  }
+
+    private static class Visitor extends BaseInspectionVisitor {
+        @Override
+        public void visitAnnotation(@NotNull PsiAnnotation annotation) {
+            super.visitAnnotation(annotation);
+            final PsiElement grandParent = annotation.getParent().getParent();
+            if (!(grandParent instanceof PsiModifierListOwner owner)) {
+                return;
+            }
+            final String qualifiedName = annotation.getQualifiedName();
+            if (GuiceAnnotations.IMPLEMENTED_BY.equals(qualifiedName)) {
+                if (AnnotationUtil.isAnnotated(owner, GuiceAnnotations.PROVIDED_BY, CHECK_HIERARCHY)) {
+                    registerError(annotation);
+                }
+                return;
+            }
+            if (GuiceAnnotations.PROVIDED_BY.equals(qualifiedName)) {
+                if (AnnotationUtil.isAnnotated(owner, GuiceAnnotations.IMPLEMENTED_BY, CHECK_HIERARCHY)) {
+                    registerError(annotation);
+                }
+                return;
+            }
+            boolean includeCustomScopes = owner instanceof PsiClass
+                    || (owner instanceof PsiMethod && AnnotationUtil.isAnnotated(owner, GuiceAnnotations.PROVIDES, 0))
+                    || AnnotationUtils.isLocalScopeInjectionPoint(owner);
+            if (isScope(annotation, includeCustomScopes) && owner.getModifierList() != null) {
+                for (PsiAnnotation other : owner.getModifierList().getAnnotations()) {
+                    if (!other.equals(annotation) && isScope(other, includeCustomScopes)) {
+                        registerError(annotation);
+                        return;
+                    }
+                }
+            }
+        }
+
+        private boolean isScope(PsiAnnotation annotation, boolean includeCustomScopes) {
+            String name = annotation.getQualifiedName();
+            return includeCustomScopes
+                    ? AnnotationUtils.isScopeAnnotation(annotation)
+                    : name != null && GuiceAnnotations.STANDARD_SCOPES.contains(name);
+        }
+    }
 }

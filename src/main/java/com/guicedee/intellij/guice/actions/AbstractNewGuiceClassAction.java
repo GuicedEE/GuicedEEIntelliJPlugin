@@ -19,34 +19,35 @@ import org.jetbrains.jps.model.java.JavaModuleSourceRootTypes;
 import java.util.function.Supplier;
 
 public abstract class AbstractNewGuiceClassAction extends JavaCreateTemplateInPackageAction<PsiClass> {
-  protected AbstractNewGuiceClassAction(@NotNull Supplier<String> dynamicText) {
-    super(dynamicText, dynamicText, null, JavaModuleSourceRootTypes.SOURCES);
-  }
+    protected AbstractNewGuiceClassAction(@NotNull Supplier<String> dynamicText) {
+        super(dynamicText, dynamicText, null, JavaModuleSourceRootTypes.SOURCES);
+    }
 
-  @Override
-  protected @Nullable PsiElement getNavigationElement(@NotNull PsiClass createdElement) {
-    return createdElement.getNameIdentifier();
-  }
+    @Override
+    protected @Nullable PsiElement getNavigationElement(@NotNull PsiClass createdElement) {
+        return createdElement.getNameIdentifier();
+    }
 
-  @Override
-  public boolean startInWriteAction() {
-    return false;
-  }
+    @Override
+    public boolean startInWriteAction() {
+        return false;
+    }
 
-  @Override
-  protected @Nullable PsiClass doCreate(PsiDirectory dir, String className, String templateName) throws IncorrectOperationException {
-    return JavaDirectoryService.getInstance().createClass(dir, className, templateName, true);
-  }
+    @Override
+    protected @Nullable PsiClass doCreate(PsiDirectory dir, String className, String templateName)
+            throws IncorrectOperationException {
+        return JavaDirectoryService.getInstance().createClass(dir, className, templateName, true);
+    }
 
-  @Override
-  protected boolean isAvailable(@NotNull DataContext dataContext) {
-    if (!super.isAvailable(dataContext)) return false;
-    Module module = PlatformCoreDataKeys.MODULE.getData(dataContext);
-    return hasGuice(module);
-  }
+    @Override
+    protected boolean isAvailable(@NotNull DataContext dataContext) {
+        if (!super.isAvailable(dataContext)) return false;
+        Module module = PlatformCoreDataKeys.MODULE.getData(dataContext);
+        return hasGuice(module);
+    }
 
-  public static boolean hasGuice(@Nullable Module module) {
-    return JavaLibraryUtil.hasLibraryClass(module, GuiceClasses.ABSTRACT_MODULE) ||
-           JavaLibraryUtil.hasLibraryClass(module, GuiceClasses.GUICEDEE_ABSTRACT_MODULE);
-  }
+    public static boolean hasGuice(@Nullable Module module) {
+        return JavaLibraryUtil.hasLibraryClass(module, GuiceClasses.ABSTRACT_MODULE)
+                || JavaLibraryUtil.hasLibraryClass(module, GuiceClasses.GUICEDEE_ABSTRACT_MODULE);
+    }
 }

@@ -130,7 +130,8 @@ public class ProviderOptionsDialog extends DialogWrapper implements DocumentList
         }
         moduleComboBox.setRenderer(new DefaultListCellRenderer() {
             @Override
-            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+            public Component getListCellRendererComponent(
+                    JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 String text = "(none)";
                 if (value instanceof PsiClass) {
                     String qn = ((PsiClass) value).getQualifiedName();
@@ -251,7 +252,3 @@ public class ProviderOptionsDialog extends DialogWrapper implements DocumentList
         validate0();
     }
 }
-
-
-
-

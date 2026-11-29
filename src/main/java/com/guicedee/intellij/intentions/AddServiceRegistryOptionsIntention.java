@@ -18,4 +18,3 @@ public class AddServiceRegistryOptionsIntention extends BasePackageInfoAnnotatio
         return DISPLAY_NAME;
     }
 }
-

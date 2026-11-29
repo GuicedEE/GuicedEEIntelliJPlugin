@@ -14,73 +14,75 @@ import org.jetbrains.annotations.Nullable;
 import static com.intellij.codeInsight.AnnotationUtil.CHECK_HIERARCHY;
 
 public final class RedundantToProviderBindingInspection extends BaseInspection {
-  @Override
-  protected @NotNull String buildErrorString(Object... infos) {
-    return GuiceBundle.message("redundant.to.provider.binding.problem.descriptor");
-  }
-
-  @Override
-  public BaseInspectionVisitor buildVisitor() {
-    return new Visitor();
-  }
-
-  @Override
-  public @Nullable LocalQuickFix buildFix(PsiElement location, Object[] infos) {
-    return new DeleteBindingFix();
-  }
-
-  private static class Visitor extends BaseInspectionVisitor {
     @Override
-    public void visitMethodCallExpression(@NotNull PsiMethodCallExpression expression) {
-      super.visitMethodCallExpression(expression);
-      final PsiReferenceExpression methodExpression = expression.getMethodExpression();
-      final String methodName = methodExpression.getReferenceName();
-      if (!"toProvider".equals(methodName)) {
-        return;
-      }
-      final PsiExpression[] args = expression.getArgumentList().getExpressions();
-      if (args.length != 1) {
-        return;
-      }
-      final PsiExpression arg = args[0];
-      if (!(arg instanceof PsiClassObjectAccessExpression)) {
-        return;
-      }
-      final PsiTypeElement classTypeElement = ((PsiClassObjectAccessExpression)arg).getOperand();
-      final PsiType classType = classTypeElement.getType();
-      if (!(classType instanceof PsiClassType)) {
-        return;
-      }
-      final PsiClass referentClass = ((PsiClassType)classType).resolve();
-      if (referentClass == null) {
-        return;
-      }
-      final PsiClass boundClass = GuiceUtils.findImplementedClassForBinding(expression);
-      if (boundClass == null) {
-        return;
-      }
-      if (!AnnotationUtil.isAnnotated(boundClass, GuiceAnnotations.PROVIDED_BY, CHECK_HIERARCHY)) {
-        return;
-      }
-      final PsiAnnotation providedByAnnotation = boundClass.getModifierList().findAnnotation(GuiceAnnotations.PROVIDED_BY);
-      if (providedByAnnotation != null) {
-        final PsiElement defaultValue = AnnotationUtils.findDefaultValue(providedByAnnotation);
-        if (defaultValue == null) {
-          return;
-        }
-        if (!(defaultValue instanceof PsiClassObjectAccessExpression)) {
-          return;
-        }
-        final PsiTypeElement providedByClassElement = ((PsiClassObjectAccessExpression)defaultValue).getOperand();
-        final PsiType providedByClassType = providedByClassElement.getType();
-        if (!(providedByClassType instanceof PsiClassType)) {
-          return;
-        }
-        final PsiClass providedByClass = ((PsiClassType)providedByClassType).resolve();
-        if (referentClass.equals(providedByClass)) {
-          registerError(classTypeElement);
-        }
-      }
+    protected @NotNull String buildErrorString(Object... infos) {
+        return GuiceBundle.message("redundant.to.provider.binding.problem.descriptor");
     }
-  }
+
+    @Override
+    public BaseInspectionVisitor buildVisitor() {
+        return new Visitor();
+    }
+
+    @Override
+    public @Nullable LocalQuickFix buildFix(PsiElement location, Object[] infos) {
+        return new DeleteBindingFix();
+    }
+
+    private static class Visitor extends BaseInspectionVisitor {
+        @Override
+        public void visitMethodCallExpression(@NotNull PsiMethodCallExpression expression) {
+            super.visitMethodCallExpression(expression);
+            final PsiReferenceExpression methodExpression = expression.getMethodExpression();
+            final String methodName = methodExpression.getReferenceName();
+            if (!"toProvider".equals(methodName)) {
+                return;
+            }
+            final PsiExpression[] args = expression.getArgumentList().getExpressions();
+            if (args.length != 1) {
+                return;
+            }
+            final PsiExpression arg = args[0];
+            if (!(arg instanceof PsiClassObjectAccessExpression)) {
+                return;
+            }
+            final PsiTypeElement classTypeElement = ((PsiClassObjectAccessExpression) arg).getOperand();
+            final PsiType classType = classTypeElement.getType();
+            if (!(classType instanceof PsiClassType)) {
+                return;
+            }
+            final PsiClass referentClass = ((PsiClassType) classType).resolve();
+            if (referentClass == null) {
+                return;
+            }
+            final PsiClass boundClass = GuiceUtils.findImplementedClassForBinding(expression);
+            if (boundClass == null) {
+                return;
+            }
+            if (!AnnotationUtil.isAnnotated(boundClass, GuiceAnnotations.PROVIDED_BY, CHECK_HIERARCHY)) {
+                return;
+            }
+            final PsiAnnotation providedByAnnotation =
+                    boundClass.getModifierList().findAnnotation(GuiceAnnotations.PROVIDED_BY);
+            if (providedByAnnotation != null) {
+                final PsiElement defaultValue = AnnotationUtils.findDefaultValue(providedByAnnotation);
+                if (defaultValue == null) {
+                    return;
+                }
+                if (!(defaultValue instanceof PsiClassObjectAccessExpression)) {
+                    return;
+                }
+                final PsiTypeElement providedByClassElement =
+                        ((PsiClassObjectAccessExpression) defaultValue).getOperand();
+                final PsiType providedByClassType = providedByClassElement.getType();
+                if (!(providedByClassType instanceof PsiClassType)) {
+                    return;
+                }
+                final PsiClass providedByClass = ((PsiClassType) providedByClassType).resolve();
+                if (referentClass.equals(providedByClass)) {
+                    registerError(classTypeElement);
+                }
+            }
+        }
+    }
 }

@@ -10,27 +10,27 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class BindToProviderDescriptor extends BindDescriptor {
-  private final NullableLazyValue<PsiClass> myProviderClass = new NullableLazyValue<>() {
+    private final NullableLazyValue<PsiClass> myProviderClass = new NullableLazyValue<>() {
+        @Override
+        protected @Nullable PsiClass compute() {
+            return GuiceInjectionUtil.getCallExpressionType(getBindExpression(), "toProvider");
+        }
+    };
+
+    public BindToProviderDescriptor(@NotNull PsiMethodCallExpression callExpression) {
+        super(callExpression);
+    }
+
     @Override
-    protected @Nullable PsiClass compute() {
-      return GuiceInjectionUtil.getCallExpressionType(getBindExpression(), "toProvider");
+    public @Nullable PsiClass calculateBindingClass() {
+        final PsiClass providerClass = getProviderClass();
+        if (providerClass != null) {
+            return GuiceUtils.getProvidedType(providerClass);
+        }
+        return null;
     }
-  };
 
-  public BindToProviderDescriptor(@NotNull PsiMethodCallExpression callExpression) {
-    super(callExpression);
-  }
-
-  @Override
-  public @Nullable PsiClass calculateBindingClass() {
-    final PsiClass providerClass = getProviderClass();
-    if (providerClass != null) {
-      return GuiceUtils.getProvidedType(providerClass);
+    public @Nullable PsiClass getProviderClass() {
+        return myProviderClass.getValue();
     }
-    return null;
-  }
-
-  public @Nullable PsiClass getProviderClass() {
-    return myProviderClass.getValue();
-  }
 }

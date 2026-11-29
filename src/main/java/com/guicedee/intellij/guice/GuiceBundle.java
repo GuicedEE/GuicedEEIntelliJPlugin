@@ -10,18 +10,20 @@ import org.jetbrains.annotations.PropertyKey;
 import java.util.function.Supplier;
 
 public final class GuiceBundle {
-  private static final String BUNDLE = "messages.GuiceBundle";
-  private static final DynamicBundle INSTANCE = new DynamicBundle(GuiceBundle.class, BUNDLE);
+    private static final String BUNDLE = "messages.GuiceBundle";
+    private static final DynamicBundle INSTANCE = new DynamicBundle(GuiceBundle.class, BUNDLE);
 
-  public static final @NlsSafe String GUICE = "Guice";
+    public static final @NlsSafe String GUICE = "Guice";
 
-  private GuiceBundle() {}
+    private GuiceBundle() {}
 
-  public static @NotNull @Nls String message(@NotNull @PropertyKey(resourceBundle = BUNDLE) String key, Object @NotNull ... params) {
-    return INSTANCE.getMessage(key, params);
-  }
+    public static @NotNull @Nls String message(
+            @NotNull @PropertyKey(resourceBundle = BUNDLE) String key, Object @NotNull ... params) {
+        return INSTANCE.getMessage(key, params);
+    }
 
-  public static @NotNull Supplier<@Nls String> messagePointer(@NotNull @PropertyKey(resourceBundle = BUNDLE) String key, Object @NotNull ... params) {
-    return INSTANCE.getLazyMessage(key, params);
-  }
+    public static @NotNull Supplier<@Nls String> messagePointer(
+            @NotNull @PropertyKey(resourceBundle = BUNDLE) String key, Object @NotNull ... params) {
+        return INSTANCE.getLazyMessage(key, params);
+    }
 }

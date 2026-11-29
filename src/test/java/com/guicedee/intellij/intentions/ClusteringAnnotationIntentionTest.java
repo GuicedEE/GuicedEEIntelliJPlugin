@@ -16,8 +16,8 @@ public class ClusteringAnnotationIntentionTest extends LightJavaCodeInsightFixtu
                 """);
         var file = myFixture.configureByText("package-info.java", "package example.orders;");
         var intention = new AddHazelcastServerOptionsIntention();
-        com.intellij.openapi.command.WriteCommandAction.runWriteCommandAction(getProject(),
-                () -> intention.invoke(getProject(), myFixture.getEditor(), file));
+        com.intellij.openapi.command.WriteCommandAction.runWriteCommandAction(
+                getProject(), () -> intention.invoke(getProject(), myFixture.getEditor(), file));
         assertTrue(file.getText().contains("clustered = false"));
         assertTrue(file.getText().contains("startLocal = true"));
         assertTrue(file.getText().contains("JoinType.NONE"));
@@ -32,8 +32,8 @@ public class ClusteringAnnotationIntentionTest extends LightJavaCodeInsightFixtu
                 """);
         var file = myFixture.configureByText("package-info.java", "package example.orders;");
         var intention = new AddEventBusOptionsIntention();
-        com.intellij.openapi.command.WriteCommandAction.runWriteCommandAction(getProject(),
-                () -> intention.invoke(getProject(), myFixture.getEditor(), file));
+        com.intellij.openapi.command.WriteCommandAction.runWriteCommandAction(
+                getProject(), () -> intention.invoke(getProject(), myFixture.getEditor(), file));
         assertTrue(file.getText().contains("@com.guicedee.vertx.spi.EventBusOptions"));
         assertFalse(file.getText().contains("Hazelcast"));
     }

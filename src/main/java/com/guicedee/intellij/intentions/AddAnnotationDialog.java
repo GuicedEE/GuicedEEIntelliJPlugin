@@ -24,8 +24,7 @@ public class AddAnnotationDialog extends DialogWrapper {
             "com.guicedee.guicedhazelcast.HazelcastClientOptions",
             "com.guicedee.service.registry.ServiceRegistryOptions",
             "com.guicedee.service.registry.RegisteredService",
-            "com.guicedee.runtime.autoconfigure.AzureContainerApps"
-    );
+            "com.guicedee.runtime.autoconfigure.AzureContainerApps");
 
     private JBList<String> annotationList;
 
@@ -39,17 +38,17 @@ public class AddAnnotationDialog extends DialogWrapper {
     @Override
     protected JComponent createCenterPanel() {
         JPanel panel = new JPanel(new BorderLayout());
-        
+
         annotationList = new JBList<>(availableAnnotations);
         annotationList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         annotationList.setSelectedIndex(0);
-        
+
         JScrollPane scrollPane = new JScrollPane(annotationList);
         scrollPane.setPreferredSize(new Dimension(400, 200));
-        
+
         panel.add(new JLabel("Select an annotation to add:"), BorderLayout.NORTH);
         panel.add(scrollPane, BorderLayout.CENTER);
-        
+
         return panel;
     }
 

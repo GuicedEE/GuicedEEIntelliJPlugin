@@ -12,50 +12,50 @@ import org.jetbrains.annotations.Nullable;
 import static com.intellij.codeInsight.AnnotationUtil.CHECK_HIERARCHY;
 
 public final class RedundantScopeBindingInspection extends BaseInspection {
-  @Override
-  protected @NotNull String buildErrorString(Object... infos) {
-    return GuiceBundle.message("redundant.scope.binding.problem.descriptor");
-  }
-
-  @Override
-  public BaseInspectionVisitor buildVisitor() {
-    return new Visitor();
-  }
-
-  @Override
-  public @Nullable LocalQuickFix buildFix(PsiElement location, Object[] infos) {
-    return new DeleteBindingFix();
-  }
-
-  private static class Visitor extends BaseInspectionVisitor {
     @Override
-    public void visitMethodCallExpression(@NotNull PsiMethodCallExpression expression) {
-      super.visitMethodCallExpression(expression);
-      final PsiReferenceExpression methodExpression = expression.getMethodExpression();
-      final String methodName = methodExpression.getReferenceName();
-      if (!"in".equals(methodName)) {
-        return;
-      }
-      final PsiExpression[] args = expression.getArgumentList().getExpressions();
-      if (args.length != 1) {
-        return;
-      }
-      final PsiExpression arg = args[0];
-      if (!(arg instanceof PsiReferenceExpression)) {
-        return;
-      }
-      final String annotation = GuiceUtils.getScopeAnnotationForScopeExpression(arg);
-      if (annotation == null) {
-        return;
-      }
-      final PsiClass boundClass = GuiceUtils.findImplementedClassForBinding(expression);
-      if (boundClass == null) {
-        return;
-      }
-      if (!AnnotationUtil.isAnnotated(boundClass, annotation, CHECK_HIERARCHY)) {
-        return;
-      }
-      registerError(arg);
+    protected @NotNull String buildErrorString(Object... infos) {
+        return GuiceBundle.message("redundant.scope.binding.problem.descriptor");
     }
-  }
+
+    @Override
+    public BaseInspectionVisitor buildVisitor() {
+        return new Visitor();
+    }
+
+    @Override
+    public @Nullable LocalQuickFix buildFix(PsiElement location, Object[] infos) {
+        return new DeleteBindingFix();
+    }
+
+    private static class Visitor extends BaseInspectionVisitor {
+        @Override
+        public void visitMethodCallExpression(@NotNull PsiMethodCallExpression expression) {
+            super.visitMethodCallExpression(expression);
+            final PsiReferenceExpression methodExpression = expression.getMethodExpression();
+            final String methodName = methodExpression.getReferenceName();
+            if (!"in".equals(methodName)) {
+                return;
+            }
+            final PsiExpression[] args = expression.getArgumentList().getExpressions();
+            if (args.length != 1) {
+                return;
+            }
+            final PsiExpression arg = args[0];
+            if (!(arg instanceof PsiReferenceExpression)) {
+                return;
+            }
+            final String annotation = GuiceUtils.getScopeAnnotationForScopeExpression(arg);
+            if (annotation == null) {
+                return;
+            }
+            final PsiClass boundClass = GuiceUtils.findImplementedClassForBinding(expression);
+            if (boundClass == null) {
+                return;
+            }
+            if (!AnnotationUtil.isAnnotated(boundClass, annotation, CHECK_HIERARCHY)) {
+                return;
+            }
+            registerError(arg);
+        }
+    }
 }

@@ -3,6 +3,6 @@ package com.guicedee.intellij.guice.intentions;
 
 import com.intellij.psi.PsiElement;
 
-public interface PsiElementPredicate{
+public interface PsiElementPredicate {
     boolean satisfiedBy(PsiElement element);
 }
