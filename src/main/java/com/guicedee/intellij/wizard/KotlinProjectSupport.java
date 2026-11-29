@@ -123,7 +123,7 @@ final class KotlinProjectSupport {
             int dependencies = text.indexOf("<dependencies>", text.indexOf("</dependencyManagement>") + 1);
             if (dependencies < 0) dependencies = text.indexOf("<dependencies>");
             text = text.substring(0, dependencies) + text.substring(dependencies).replaceFirst("<dependencies>", "<dependencies>\n" +
-                    "<dependency><groupId>guiced.net</groupId><artifactId>kotlin</artifactId><version>2.6.0</version></dependency>\n" +
+                    "<dependency><groupId>guiced.net</groupId><artifactId>kotlin</artifactId><version>2.7.0-SNAPSHOT</version></dependency>\n" +
                     "<dependency><groupId>org.mockito</groupId><artifactId>mockito-core</artifactId><version>5.24.0</version><scope>test</scope></dependency>\n" +
                     "<dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>6.0.3</version><scope>test</scope></dependency>");
             String plugins = resource("/kotlin-starter/maven-plugins.xml.txt");
@@ -136,7 +136,7 @@ final class KotlinProjectSupport {
             String plugin = "    kotlin(\"jvm\") version \"2.4.21\"\n";
             if (text.contains("plugins {")) text = text.replace("plugins {", "plugins {\n" + plugin);
             else text = "plugins {\n" + plugin + "}\n" + text;
-            text = text.replace("dependencies {", "dependencies {\n    implementation(\"guiced.net:kotlin:2.6.0\")\n" +
+            text = text.replace("dependencies {", "dependencies {\n    implementation(\"guiced.net:kotlin:2.7.0-SNAPSHOT\")\n" +
                     "    testImplementation(\"org.junit.jupiter:junit-jupiter:6.0.3\")\n    testRuntimeOnly(\"org.junit.platform:junit-platform-launcher:6.0.3\")\n");
             Files.writeString(gradle, text + "\n" + resource("/kotlin-starter/gradle-tasks.txt").replace("@MODULE@", moduleName));
         }

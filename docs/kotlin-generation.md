@@ -1,6 +1,6 @@
 # Kotlin generator validation
 
-Validated locally on 2026-11-16 with GuicedEE 2.6.0 artifacts, JDK 25, Maven 4 and Gradle 9.4.1.
+Validated locally on 2026-11-16 with GuicedEE 2.7.0-SNAPSHOT artifacts, JDK 25, Maven 4 and Gradle 9.4.1.
 The IntelliJ plugin itself builds with its JBR 21 toolchain.
 
 | Generated project | Maven verify | Gradle build |
@@ -37,7 +37,7 @@ mvn -f build/generated-kotlin/maven/pom.xml dependency:copy-dependencies -Doutpu
 python scripts/verify-kotlin-runtime.py
 ```
 
-Before release, Gradle needs access to the locally installed 2.6.0 artifacts. Supply an init script containing
+Before release, Gradle needs access to the locally installed 2.7.0-SNAPSHOT artifacts. Supply an init script containing
 `allprojects { repositories { mavenLocal() } }` using `--init-script <absolute-path>` during validation.
 The distributed build files use Maven Central. Generated fixtures live under `build/generated-kotlin`.
 

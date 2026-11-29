@@ -13,7 +13,7 @@
   <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
        Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description -->
   <description><![CDATA[
-    <p><b>Guiced </b> is an IntelliJ IDEA plugin based on the JetBrains Guice plugin, providing full Google Guice and GuicedEE 2.6.0 framework support for IntelliJ IDEA 2025.2+.</p>
+    <p><b>Guiced </b> is an IntelliJ IDEA plugin based on the JetBrains Guice plugin, providing full Google Guice and GuicedEE 2.7.0-SNAPSHOT framework support for IntelliJ IDEA 2025.2+.</p>
 
     <p>☕ <b>Support this plugin:</b> <a href="https://patreon.com/GedMarc">Buy me a coffee on Patreon</a></p>
 
@@ -113,13 +113,13 @@
   ]]></description>
 
   <change-notes><![CDATA[
-    <h3>2.6.0</h3>
+    <h3>2.7.0-SNAPSHOT</h3>
       <ul>
         <li>Align generated Maven and Gradle projects with GuicedEE and test BOMs 2.6.0.</li>
         <li>Generated Maven and Gradle projects use the guiced.net group and include optional GitHub Packages configuration.</li>
         <li>Add HTTP Proxy, gRPC, Cerial and MicroProfile Metrics choices from the App Builder.</li>
         <li>Java/Kotlin project selection, 56 Kotlin file templates, mixed-source JPMS Maven/Gradle builds and generated Kotlin tests.</li>
-        <li>GuicedEE 2.6.0 adds modular Firebase Admin and Commercetools SDKs with shared modular support libraries.</li>
+        <li>GuicedEE 2.7.0-SNAPSHOT adds modular Firebase Admin and Commercetools SDKs with shared modular support libraries.</li>
         <li>Select Firebase Admin and Commercetools independently in the project wizard, with matching Maven/Gradle dependencies and JPMS module names.</li>
         <li>Opt-in native-image starter beside jlink: SPI discovery, reflection registration and a modular GraalVM build guide.</li>
       </ul>

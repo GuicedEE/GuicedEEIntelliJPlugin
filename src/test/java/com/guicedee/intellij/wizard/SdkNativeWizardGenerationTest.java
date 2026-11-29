@@ -61,20 +61,24 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 }
                 Path packageDir = app.resolve("src/main/java").resolve(data.getGroupId().replace('.', '/'));
                 assertTrue(Files.exists(packageDir.resolve("WebApplication.java")));
-                assertTrue(rootBuild.contains("2.6.0"));
+                assertTrue(rootBuild.contains("2.7.0-SNAPSHOT"));
                 assertTrue(rootBuild.contains(gradle
-                        ? "platform(\"guiced.net:bom:2.6.0\")"
+                        ? "platform(\"guiced.net:bom:2.7.0-SNAPSHOT\")"
                         : "<groupId>guiced.net</groupId>\n                <artifactId>bom</artifactId>"));
                 int central = rootBuild.indexOf(gradle ? "mavenCentral()" : "<id>central</id>");
+                int release = rootBuild.indexOf("https://maven.guiced.net/releases/");
+                int snapshot = rootBuild.indexOf("https://maven.guiced.net/snapshots/");
                 int github = rootBuild.indexOf("https://maven.pkg.github.com/guicedee/packages");
-                assertTrue(central >= 0 && central < github);
+                assertTrue(central >= 0 && central < release && release < snapshot && snapshot < github);
                 if (gradle) {
+                    assertTrue(rootBuild.contains("releasesOnly()"));
+                    assertTrue(rootBuild.contains("snapshotsOnly()"));
                     assertTrue(rootBuild.contains("environmentVariable(\"GITHUB_TOKEN\")"));
                     assertTrue(rootBuild.contains("includeGroupByRegex(\"guiced[.]net([.].*)?\")"));
                 } else {
                     DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(root.resolve(buildFile).toFile());
                     assertTrue(rootBuild.contains("<id>github</id>"));
-                    assertTrue(rootBuild.contains("<snapshots><enabled>false</enabled></snapshots>"));
+                    assertTrue(rootBuild.contains("<snapshots><enabled>true</enabled></snapshots>"));
                 }
                 if (multi) {
                     assertFalse(build.contains("https://maven.pkg.github.com/guicedee/packages"));

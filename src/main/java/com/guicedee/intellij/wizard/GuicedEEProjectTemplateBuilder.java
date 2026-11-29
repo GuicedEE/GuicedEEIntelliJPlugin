@@ -864,7 +864,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin()) dependencies.append(sdkDependency("firebase-admin"));
         if (moduleData.isCloud() && moduleData.isCommercetools()) dependencies.append(sdkDependency("commercetools"));
         if (myWizardData.isNativeImagePackaging()) dependencies.append("""
-                    <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>2.6.0</version></dependency>
+                    <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>2.7.0-SNAPSHOT</version></dependency>
                     <dependency><groupId>org.graalvm.sdk</groupId><artifactId>nativeimage</artifactId><version>25.0.4.1</version><scope>provided</scope></dependency>
                 """);
         variables.put("DEPENDENCIES", dependencies.toString());
@@ -2321,7 +2321,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "    <properties>\n" +
                 "        <maven.compiler.release>25</maven.compiler.release>\n" +
                 "        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n" +
-                "        <guicedee.version>2.6.0</guicedee.version>\n" +
+                "        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>\n" +
                 "    </properties>\n" +
                 "\n" +
                 ReleaseRepositories.MAVEN + "\n" +
@@ -3143,7 +3143,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin()) dependencies.append(sdkDependency("firebase-admin"));
         if (moduleData.isCloud() && moduleData.isCommercetools()) dependencies.append(sdkDependency("commercetools"));
         if (myWizardData.isNativeImagePackaging()) dependencies.append("""
-                    <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>2.6.0</version></dependency>
+                    <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>2.7.0-SNAPSHOT</version></dependency>
                     <dependency><groupId>org.graalvm.sdk</groupId><artifactId>nativeimage</artifactId><version>25.0.4.1</version><scope>provided</scope></dependency>
                 """);
         variables.put("DEPENDENCIES", dependencies.toString());
@@ -3323,7 +3323,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "    <properties>\n" +
                 "        <maven.compiler.release>25</maven.compiler.release>\n" +
                 "        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n" +
-                "        <guicedee.version>2.6.0</guicedee.version>\n" +
+                "        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>\n" +
                 "    </properties>\n" +
                 "\n" +
                 modules.toString() +
@@ -3611,7 +3611,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin()) deps.append("    implementation(\"guiced.net.services:firebase-admin\")\n");
         if (moduleData.isCloud() && moduleData.isCommercetools()) deps.append("    implementation(\"guiced.net.services:commercetools\")\n");
         if (myWizardData.isNativeImagePackaging()) {
-            deps.append("    implementation(\"guiced.net:native-image:2.6.0\")\n");
+            deps.append("    implementation(\"guiced.net:native-image:2.7.0-SNAPSHOT\")\n");
             deps.append("    compileOnly(\"org.graalvm.sdk:nativeimage:25.0.4.1\")\n");
         }
         deps.append("    implementation(\"guiced.net:inject\")\n");
@@ -3720,8 +3720,8 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 ReleaseRepositories.GRADLE.indent(4) +
                 "}\n\n" +
                 "dependencies {\n" +
-                "    implementation(platform(\"guiced.net:bom:2.6.0\"))\n" +
-                "    implementation(platform(\"guiced.net:tests-bom:2.6.0\"))\n" +
+                "    implementation(platform(\"guiced.net:bom:2.7.0-SNAPSHOT\"))\n" +
+                "    implementation(platform(\"guiced.net:tests-bom:2.7.0-SNAPSHOT\"))\n" +
                 deps +
                 "}\n\n" +
                 "tasks.withType<JavaCompile> {\n" +
@@ -3758,8 +3758,8 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 ReleaseRepositories.GRADLE.indent(8) +
                 "    }\n\n" +
                 "    dependencies {\n" +
-                "        \"implementation\"(platform(\"guiced.net:bom:2.6.0\"))\n" +
-                "        \"implementation\"(platform(\"guiced.net:tests-bom:2.6.0\"))\n" +
+                "        \"implementation\"(platform(\"guiced.net:bom:2.7.0-SNAPSHOT\"))\n" +
+                "        \"implementation\"(platform(\"guiced.net:tests-bom:2.7.0-SNAPSHOT\"))\n" +
                 "    }\n\n" +
                 "    tasks.withType<JavaCompile> {\n" +
                 "        options.encoding = \"UTF-8\"\n" +

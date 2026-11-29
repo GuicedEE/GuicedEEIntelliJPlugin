@@ -1,12 +1,12 @@
 # Guiced — IntelliJ IDEA Plugin
 
-Full **Google Guice** and **GuicedEE 2.6.0** framework support for IntelliJ IDEA 2025.2+.
+Full **Google Guice** and **GuicedEE 2.7.0-SNAPSHOT** framework support for IntelliJ IDEA 2025.2+.
 
 ## Features
 
 ### GuicedEE Framework Support
 
-- **Project creation** — scaffold Java or Kotlin projects targeting JDK 25 with Maven or Gradle BOMs at 2.6.0 and `module-info.java`.
+- **Project creation** — scaffold Java or Kotlin projects targeting JDK 25 with Maven or Gradle BOMs at 2.7.0-SNAPSHOT and `module-info.java`.
 - **App Builder modules** — select HTTP Proxy, gRPC, Cerial serial-port integration, and MicroProfile Metrics in the wizard.
 - **Cloud SDKs** — independently select Firebase Admin (Auth, Messaging, Firestore) and Commercetools (commerce API and GraphQL client). Maven and Gradle use the BOM-managed `guiced.net.services` wrappers and preserve `firebase.admin` and `commercetools.sdk.java.api` in JPMS descriptors.
 - **Native image starter** — an opt-in choice beside jlink, for single-module and multi-module Maven/Gradle projects. Generates explicit discovery, reflection metadata providers, dual JPMS/service-file registration, a modular argument-file helper and `NATIVE.md`. The entry point uses SPI discovery; add workload-specific resource/proxy/interceptor metadata and validate the selected integrations with GraalVM for JDK 25.
@@ -117,9 +117,9 @@ The plugin detects conflicting standard and custom scopes marked with `@ScopeAnn
 `javax.inject.Scope`, or `jakarta.inject.Scope`. In GuicedEE projects, the existing lifetime
 inspections also check local request/session scopes on injected fields and constructor parameters.
 
-## Resolving GuicedEE 2.6.0
+## Resolving GuicedEE 2.7.0-SNAPSHOT
 
-Generated projects import `guiced.net:bom:2.6.0` and look in Maven Central first. For local development against an unpublished build, use the Maven repository where you installed the GuicedEE artifacts. To read releases from [GuicedEE Packages](https://github.com/GuicedEE/Packages), use your GitHub username and a classic personal access token with `read:packages`.
+Generated projects import `guiced.net:bom:2.7.0-SNAPSHOT` and configure the [public release repository](https://maven.guiced.net/releases/) and [snapshot repository](https://maven.guiced.net/snapshots/). For an unpublished build, use the Maven repository where you installed the GuicedEE artifacts. The [GitHub Packages](https://github.com/GuicedEE/Packages) fallback accepts a GitHub username and a classic personal access token with `read:packages`.
 
 For Maven, merge this server into the `<servers>` section of your user settings (`~/.m2/settings.xml`). Make the two environment variables available to Maven or to the IntelliJ IDEA process that imports the project.
 
@@ -137,7 +137,7 @@ For Gradle, set `GITHUB_ACTOR` and `GITHUB_TOKEN` in the environment, or set `gp
 
 Plugin 2.4.1 replaces the `StdModuleTypes` class removed in IntelliJ IDEA 2026.3,
 uses public PSI APIs, and avoids the scheduled-for-removal `Query.iterator()` API.
-Generated projects use GuicedEE 2.6.0.
+Generated projects use GuicedEE 2.7.0-SNAPSHOT.
 
 Run the tests, build the ZIP and verify against the 2025.2 baseline and
 2026.3 EAP build 263.6800.24 with JDK 21:
@@ -149,7 +149,7 @@ $env:JAVA_HOME = 'C:/Software/jdk/21'
 
 Compatibility problems, deprecated API usage and scheduled-for-removal API usage
 fail verification. Reports are in `build/reports/pluginVerifier`; the upload ZIP
-is `build/distributions/GEEIntelliJPlugin-2.6.0.zip`.
+is `build/distributions/GEEIntelliJPlugin-2.7.0-SNAPSHOT.zip`.
 
 Verified on 14 October 2026 with Plugin Verifier 1.410: both IC-252.28539.33 and
 IU-263.6800.24 report `Compatible`, with no deprecated or scheduled-for-removal
@@ -167,7 +167,7 @@ See [LICENSE](LICENSE).
 ## Kotlin project and file templates
 
 Choose **Kotlin** beside Maven/Gradle in the project wizard. Single-module and multi-module projects include
-Kotlin 2.4.21, `guiced.net:kotlin:2.6.0`, Kotlin source/test roots, compiler configuration, and JUnit tests.
+Kotlin 2.4.21, `guiced.net:kotlin:2.7.0-SNAPSHOT`, Kotlin source/test roots, compiler configuration, and JUnit tests.
 The New GuicedEE File dialog offers Kotlin variants for all 56 class/interface/annotation templates.
 The nine package-annotation templates remain Java `package-info.java` files; JPMS descriptors and native
 registration/build helpers also remain Java. Kotlin and Java compile into the same named application module.
