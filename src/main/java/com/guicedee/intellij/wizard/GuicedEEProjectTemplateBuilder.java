@@ -472,20 +472,10 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
 
         // Database dependencies
         if (moduleData.isDatabase()) {
-            // Check if JDBC is selected
-            if (moduleData.isDatabaseJDBC()) {
-                // For JDBC, use guiced-persistence
-                dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>com.guicedee.persistence</groupId>\n");
-                dependencies.append("            <artifactId>guiced-persistence</artifactId>\n");
-                dependencies.append("        </dependency>\n");
-            } else {
-                // For reactive database types
-                dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
-                dependencies.append("            <artifactId>persistence</artifactId>\n");
-                dependencies.append("        </dependency>\n");
-            }
+            dependencies.append("        <dependency>\n");
+            dependencies.append("            <groupId>guiced.net</groupId>\n");
+            dependencies.append("            <artifactId>persistence</artifactId>\n");
+            dependencies.append("        </dependency>\n");
 
             // Database sub-options
             if (moduleData.isDatabasePostgreSQL()) {
@@ -2603,19 +2593,10 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
 
         // Database dependencies
         if (moduleData.isDatabase()) {
-            if (moduleData.isDatabaseJDBC()) {
-                // For JDBC, use guiced-persistence
-                dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>com.guicedee.persistence</groupId>\n");
-                dependencies.append("            <artifactId>guiced-persistence</artifactId>\n");
-                dependencies.append("        </dependency>\n");
-            } else {
-                // For reactive database types
-                dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
-                dependencies.append("            <artifactId>persistence</artifactId>\n");
-                dependencies.append("        </dependency>\n");
-            }
+            dependencies.append("        <dependency>\n");
+            dependencies.append("            <groupId>guiced.net</groupId>\n");
+            dependencies.append("            <artifactId>persistence</artifactId>\n");
+            dependencies.append("        </dependency>\n");
 
             // Database sub-options
             if (moduleData.isDatabasePostgreSQL()) {
@@ -3400,11 +3381,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         }
 
         if (moduleData.isDatabase()) {
-            if (moduleData.isDatabaseJDBC()) {
-                deps.append("    implementation(\"com.guicedee.persistence:guiced-persistence\")\n");
-            } else {
-                deps.append("    implementation(\"guiced.net:persistence\")\n");
-            }
+            deps.append("    implementation(\"guiced.net:persistence\")\n");
             if (moduleData.isDatabasePostgreSQL())
                 deps.append("    implementation(\"guiced.net.services:postgresql\")\n");
             if (moduleData.isDatabaseMySQL()) deps.append("    implementation(\"mysql:mysql-connector-java\")\n");

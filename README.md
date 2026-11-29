@@ -119,19 +119,7 @@ inspections also check local request/session scopes on injected fields and const
 
 ## Resolving Guiced 2.7.0-SNAPSHOT
 
-Generated projects import `guiced.net:bom:2.7.0-SNAPSHOT` and configure the [public release repository](https://maven.guiced.net/releases/) and [snapshot repository](https://maven.guiced.net/snapshots/). For an unpublished build, use the Maven repository where you installed the Guiced artifacts. The [GitHub Packages](https://github.com/GuicedEE/Packages) fallback accepts a GitHub username and a classic personal access token with `read:packages`.
-
-For Maven, merge this server into the `<servers>` section of your user settings (`~/.m2/settings.xml`). Make the two environment variables available to Maven or to the IntelliJ IDEA process that imports the project.
-
-```xml
-<server>
-    <id>github</id>
-    <username>${env.GITHUB_ACTOR}</username>
-    <password>${env.GITHUB_TOKEN}</password>
-</server>
-```
-
-For Gradle, set `GITHUB_ACTOR` and `GITHUB_TOKEN` in the environment, or set `gpr.user` and `gpr.key` in your user Gradle properties (`~/.gradle/gradle.properties`). Gradle adds the GitHub Packages repository when both values are available. Keep the token in your environment or user settings.
+Generated Maven and Gradle projects import `guiced.net:bom:2.7.0-SNAPSHOT` and configure the [public release repository](https://maven.guiced.net/releases/) and [snapshot repository](https://maven.guiced.net/snapshots/). For an unpublished build, use the Maven repository where you installed the Guiced artifacts.
 
 ## Compatibility verification
 

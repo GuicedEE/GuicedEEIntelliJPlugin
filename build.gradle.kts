@@ -52,7 +52,7 @@ intellijPlatform {
       <h3>2.6.0</h3>
       <ul>
         <li>Generated Maven and Gradle projects import the Guiced and test BOMs under the guiced.net group.</li>
-        <li>Generated projects include optional GitHub Packages configuration.</li>
+        <li>Generated projects resolve Guiced artifacts from its public Maven repositories.</li>
         <li>Add HTTP Proxy, gRPC, Cerial and MicroProfile Metrics choices from the App Builder.</li>
         <li>Java/Kotlin project selection, 56 Kotlin file templates, mixed-source JPMS Maven/Gradle builds and generated Kotlin tests.</li>
         <li>Guiced 2.6.0 adds modular Firebase Admin and Commercetools SDKs with shared modular support libraries.</li>

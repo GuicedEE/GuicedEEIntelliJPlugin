@@ -44,14 +44,19 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 step.updateDataModel();
                 data.setUseGradle(gradle);
                 data.setMultiModuleProject(multi);
+                var module = data.getModules().getFirst();
+                module.setDatabase(true);
+                module.setDatabaseJDBC(true);
 
                 Path root = generate(builder, multi ? "createMultiModuleProject" : "createSingleModuleProject");
-                var module = data.getModules().getFirst();
                 Path app = multi ? root.resolve(module.getArtifactId().replace(data.getArtifactId() + "-", "")) : root;
                 String buildFile = gradle ? "build.gradle.kts" : "pom.xml";
                 String rootBuild = Files.readString(root.resolve(buildFile));
                 String build = Files.readString(app.resolve(buildFile));
                 String descriptor = Files.readString(app.resolve("src/main/java/module-info.java"));
+                assertTrue(build.contains(gradle
+                        ? "implementation(\"guiced.net:persistence\")"
+                        : "<groupId>guiced.net</groupId>\n            <artifactId>persistence</artifactId>"));
                 for (String dependency : new String[] {
                     "vertx-http-proxy",
                     "vertx-grpc-server",
@@ -86,22 +91,21 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 int central = rootBuild.indexOf(gradle ? "mavenCentral()" : "<id>central</id>");
                 int release = rootBuild.indexOf("https://maven.guiced.net/releases/");
                 int snapshot = rootBuild.indexOf("https://maven.guiced.net/snapshots/");
-                int github = rootBuild.indexOf("https://maven.pkg.github.com/guicedee/packages");
-                assertTrue(central >= 0 && central < release && release < snapshot && snapshot < github);
+                assertTrue(central >= 0 && central < release && release < snapshot);
+                assertFalse(rootBuild.contains("https://maven.pkg.github.com/guicedee/packages"));
                 if (gradle) {
                     assertTrue(rootBuild.contains("releasesOnly()"));
                     assertTrue(rootBuild.contains("snapshotsOnly()"));
-                    assertTrue(rootBuild.contains("environmentVariable(\"GITHUB_TOKEN\")"));
+                    assertFalse(rootBuild.contains("environmentVariable(\"GITHUB_TOKEN\")"));
                     assertTrue(rootBuild.contains("includeGroupByRegex(\"guiced[.]net([.].*)?\")"));
                 } else {
                     DocumentBuilderFactory.newInstance()
                             .newDocumentBuilder()
                             .parse(root.resolve(buildFile).toFile());
-                    assertTrue(rootBuild.contains("<id>github</id>"));
                     assertTrue(rootBuild.contains("<snapshots><enabled>true</enabled></snapshots>"));
                 }
                 if (multi) {
-                    assertFalse(build.contains("https://maven.pkg.github.com/guicedee/packages"));
+                    assertFalse(build.contains("https://maven.guiced.net/"));
                 }
             }
         }
