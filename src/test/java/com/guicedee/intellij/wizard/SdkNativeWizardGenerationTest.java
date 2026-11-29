@@ -65,6 +65,10 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 assertTrue(rootBuild.contains(gradle
                         ? "platform(\"guiced.net:bom:2.7.0-SNAPSHOT\")"
                         : "<groupId>guiced.net</groupId>\n                <artifactId>bom</artifactId>"));
+                if (!gradle) {
+                    assertTrue(rootBuild.contains("<guiced.version>2.7.0-SNAPSHOT</guiced.version>"));
+                    assertTrue(rootBuild.contains("<version>${guiced.version}</version>"));
+                }
                 int central = rootBuild.indexOf(gradle ? "mavenCentral()" : "<id>central</id>");
                 int release = rootBuild.indexOf("https://maven.guiced.net/releases/");
                 int snapshot = rootBuild.indexOf("https://maven.guiced.net/snapshots/");

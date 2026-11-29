@@ -2321,7 +2321,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "    <properties>\n" +
                 "        <maven.compiler.release>25</maven.compiler.release>\n" +
                 "        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n" +
-                "        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>\n" +
+                "        <guiced.version>2.7.0-SNAPSHOT</guiced.version>\n" +
                 "    </properties>\n" +
                 "\n" +
                 ReleaseRepositories.MAVEN + "\n" +
@@ -2330,14 +2330,14 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "            <dependency>\n" +
                 "                <groupId>guiced.net</groupId>\n" +
                 "                <artifactId>bom</artifactId>\n" +
-                "                <version>${guicedee.version}</version>\n" +
+                "                <version>${guiced.version}</version>\n" +
                 "                <scope>import</scope>\n" +
                 "                <type>pom</type>\n" +
                 "            </dependency>\n" +
                 "            <dependency>\n" +
                 "                <groupId>guiced.net</groupId>\n" +
                 "                <artifactId>tests-bom</artifactId>\n" +
-                "                <version>${guicedee.version}</version>\n" +
+                "                <version>${guiced.version}</version>\n" +
                 "                <scope>import</scope>\n" +
                 "                <type>pom</type>\n" +
                 "            </dependency>\n" +
@@ -3323,7 +3323,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "    <properties>\n" +
                 "        <maven.compiler.release>25</maven.compiler.release>\n" +
                 "        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n" +
-                "        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>\n" +
+                "        <guiced.version>2.7.0-SNAPSHOT</guiced.version>\n" +
                 "    </properties>\n" +
                 "\n" +
                 modules.toString() +
@@ -3334,14 +3334,14 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder
                 "            <dependency>\n" +
                 "                <groupId>guiced.net</groupId>\n" +
                 "                <artifactId>bom</artifactId>\n" +
-                "                <version>${guicedee.version}</version>\n" +
+                "                <version>${guiced.version}</version>\n" +
                 "                <scope>import</scope>\n" +
                 "                <type>pom</type>\n" +
                 "            </dependency>\n" +
                 "            <dependency>\n" +
                 "                <groupId>guiced.net</groupId>\n" +
                 "                <artifactId>tests-bom</artifactId>\n" +
-                "                <version>${guicedee.version}</version>\n" +
+                "                <version>${guiced.version}</version>\n" +
                 "                <scope>import</scope>\n" +
                 "                <type>pom</type>\n" +
                 "            </dependency>\n" +
