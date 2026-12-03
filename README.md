@@ -117,6 +117,10 @@ The plugin detects conflicting standard and custom scopes marked with `@ScopeAnn
 `javax.inject.Scope`, or `jakarta.inject.Scope`. In Guiced projects, the existing lifetime
 inspections also check local request/session scopes on injected fields and constructor parameters.
 
+## Browser WebAssembly on Guiced 2.7.0-SNAPSHOT
+
+The wizard generates JVM applications with Maven or Gradle and offers jlink and native-image packaging. For the qualified browser workflow, open the pinned experiment as a Maven project using JDK 25 and Node 24.22.1. From its root run `./browser/build.sh`, then run `npm ci`, `npx playwright install chromium firefox` and `npm test` in `browser/`. Chrome for Testing 159.0.8154.6 and Firefox 159.0 load the Wasm GC module on Linux. The JVM owns inbound servers and database operations. [Fixture, supported components and reproduction commands](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md)
+
 ## Resolving Guiced 2.7.0-SNAPSHOT
 
 Generated Maven and Gradle projects import `guiced.net:bom:2.7.0-SNAPSHOT` and configure the [public release repository](https://maven.guiced.net/releases/) and [snapshot repository](https://maven.guiced.net/snapshots/). For an unpublished build, use the Maven repository where you installed the Guiced artifacts.

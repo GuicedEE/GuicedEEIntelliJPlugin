@@ -49,6 +49,8 @@ intellijPlatform {
     }
 
     changeNotes = """
+      <h3>2.7.0-SNAPSHOT</h3>
+      <ul><li>Document the verified Maven browser fixture, supported Linux browsers and JVM service boundary in the plugin guide.</li></ul>
       <h3>2.6.0</h3>
       <ul>
         <li>Generated Maven and Gradle projects import the Guiced and test BOMs under the guiced.net group.</li>
