@@ -180,10 +180,19 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
             for (boolean multi : new boolean[] {false, true}) {
                 var builder = new GuicedEEProjectTemplateBuilder();
                 var data = data(builder);
+                var step = new GuicedEEProjectWizardStep(null, data);
+                checkbox(step, "myJlinkPackagingCheckBox").doClick();
+                checkbox(step, "myNativeImageCheckBox").doClick();
+                step.updateDataModel();
+                assertTrue(data.isNativeImagePackaging());
+                assertFalse(data.isJlinkPackaging());
+                data.setGroupId("example.orders");
+                data.setArtifactId("orders");
                 data.setUseGradle(gradle);
                 data.setMultiModuleProject(multi);
-                data.setNativeImagePackaging(true);
-                var module = data.addModule("Orders", "orders");
+                assertEquals(1, data.getModules().size());
+                var module = data.getModules().getFirst();
+                module.setArtifactId("orders");
                 module.setCloud(true);
                 module.setFirebaseAdmin(true);
                 module.setCommercetools(true);
@@ -209,11 +218,12 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                                 root.resolve(
                                         "src/main/resources/META-INF/native-image/example.orders/orders/reachability-metadata.json"))
                         .contains("com.guicedee.guicedinjection.injections.ContextBinderGuice"));
-                for (String spi : new String[] {
-                    "com.guicedee.client.services.IGuiceDiscovery", "com.guicedee.nativeimage.GuiceNativeConfiguration"
-                }) {
-                    assertTrue(Files.exists(root.resolve("src/main/resources/META-INF/services/" + spi)));
-                }
+                Path services = root.resolve("src/main/resources/META-INF/services");
+                assertEquals("example.orders.ApplicationDiscovery",
+                        Files.readString(services.resolve("com.guicedee.client.services.IGuiceDiscovery")).strip());
+                assertEquals("example.orders.NativeConfiguration",
+                        Files.readString(services.resolve("com.guicedee.nativeimage.GuiceNativeConfiguration")).strip());
+                assertFalse(Files.exists(project.resolve("jlink")));
                 assertFalse(Files.readString(root.resolve("NATIVE.md")).contains("@ARTIFACT@"));
                 assertTrue(Files.readString(root.resolve("NATIVE.md")).contains("orders/example.orders.Application"));
                 String build = Files.readString(root.resolve(gradle ? "build.gradle.kts" : "pom.xml"));
