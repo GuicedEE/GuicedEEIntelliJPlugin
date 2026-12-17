@@ -26,13 +26,13 @@ public class ClusteringWizardGenerationTest extends LightJavaCodeInsightFixtureT
         assertTrue(Files.exists(root.resolve("cluster-a.env.example")));
         invoke(builder, "createPomXml", root, module);
         String pom = Files.readString(root.resolve("pom.xml"));
-        assertTrue(pom.contains("<groupId>guiced.net</groupId>"));
+        assertTrue(pom.contains("<groupId>com.guicedee</groupId>"));
         assertTrue(pom.contains("<artifactId>hazelcast</artifactId>"));
         assertTrue(pom.contains("<artifactId>maven-compiler-plugin</artifactId>"));
         assertTrue(pom.contains("<version>3.15.0</version>"));
         invoke(builder, "createGradleBuildFile", root, module);
         assertTrue(Files.readString(root.resolve("build.gradle.kts"))
-                .contains("implementation(\"guiced.net:hazelcast\")"));
+                .contains("implementation(\"com.guicedee:hazelcast\")"));
         invoke(builder, "createBasicApplication", source, module);
         invoke(builder, "createWebApplication", source, module);
         for (String name : new String[] {"Application.java", "WebApplication.java"}) {

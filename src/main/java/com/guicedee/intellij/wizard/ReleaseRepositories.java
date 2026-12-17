@@ -29,12 +29,12 @@ final class ReleaseRepositories {
             maven {
                 url = uri("%s")
                 mavenContent { releasesOnly() }
-                content { includeGroupByRegex("guiced[.]net([.].*)?") }
+                content { includeGroupByRegex("com[.]guicedee([.].*)?") }
             }
             maven {
                 url = uri("%s")
                 mavenContent { snapshotsOnly() }
-                content { includeGroupByRegex("guiced[.]net([.].*)?") }
+                content { includeGroupByRegex("com[.]guicedee([.].*)?") }
             }
             """.formatted(GUICED_RELEASES_URL, GUICED_SNAPSHOTS_URL);
 

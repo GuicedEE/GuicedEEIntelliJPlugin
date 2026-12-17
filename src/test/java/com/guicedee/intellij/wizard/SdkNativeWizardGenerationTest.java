@@ -55,8 +55,8 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 String build = Files.readString(app.resolve(buildFile));
                 String descriptor = Files.readString(app.resolve("src/main/java/module-info.java"));
                 assertTrue(build.contains(gradle
-                        ? "implementation(\"guiced.net:persistence\")"
-                        : "<groupId>guiced.net</groupId>\n            <artifactId>persistence</artifactId>"));
+                        ? "implementation(\"com.guicedee:persistence\")"
+                        : "<groupId>com.guicedee</groupId>\n            <artifactId>persistence</artifactId>"));
                 for (String dependency : new String[] {
                     "vertx-http-proxy",
                     "vertx-grpc-server",
@@ -79,13 +79,13 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 Path packageDir =
                         app.resolve("src/main/java").resolve(data.getGroupId().replace('.', '/'));
                 assertTrue(Files.exists(packageDir.resolve("WebApplication.java")));
-                assertTrue(rootBuild.contains("2.7.0-SNAPSHOT"));
+                assertTrue(rootBuild.contains("2.7.0"));
                 assertTrue(rootBuild.contains(
                         gradle
-                                ? "platform(\"guiced.net:bom:2.7.0-SNAPSHOT\")"
-                                : "<groupId>guiced.net</groupId>\n                <artifactId>bom</artifactId>"));
+                                ? "platform(\"com.guicedee:bom:2.7.0\")"
+                                : "<groupId>com.guicedee</groupId>\n                <artifactId>bom</artifactId>"));
                 if (!gradle) {
-                    assertTrue(rootBuild.contains("<guiced.version>2.7.0-SNAPSHOT</guiced.version>"));
+                    assertTrue(rootBuild.contains("<guiced.version>2.7.0</guiced.version>"));
                     assertTrue(rootBuild.contains("<version>${guiced.version}</version>"));
                 }
                 int central = rootBuild.indexOf(gradle ? "mavenCentral()" : "<id>central</id>");
@@ -97,7 +97,7 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                     assertTrue(rootBuild.contains("releasesOnly()"));
                     assertTrue(rootBuild.contains("snapshotsOnly()"));
                     assertFalse(rootBuild.contains("environmentVariable(\"GITHUB_TOKEN\")"));
-                    assertTrue(rootBuild.contains("includeGroupByRegex(\"guiced[.]net([.].*)?\")"));
+                    assertTrue(rootBuild.contains("includeGroupByRegex(\"com[.]guicedee([.].*)?\")"));
                 } else {
                     DocumentBuilderFactory.newInstance()
                             .newDocumentBuilder()
@@ -162,10 +162,10 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 String descriptor = Files.readString(root.resolve("src/main/java/module-info.java"));
                 assertEquals(firebase, build.contains("firebase-admin"));
                 assertEquals(!firebase, build.contains("commercetools"));
-                assertTrue(build.contains(gradle ? "guiced.net.services:" : "<groupId>guiced.net.services</groupId>"));
+                assertTrue(build.contains(gradle ? "com.guicedee.services:" : "<groupId>com.guicedee.services</groupId>"));
                 assertEquals(firebase, descriptor.contains("requires firebase.admin;"));
                 assertEquals(!firebase, descriptor.contains("requires commercetools.sdk.java.api;"));
-                assertFalse(build.contains("guiced.net:native-image"));
+                assertFalse(build.contains("com.guicedee:native-image"));
                 assertFalse(Files.exists(root.resolve("NativeBuild.java")));
                 if (!gradle)
                     DocumentBuilderFactory.newInstance()
@@ -229,8 +229,8 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 String build = Files.readString(root.resolve(gradle ? "build.gradle.kts" : "pom.xml"));
                 assertTrue(build.contains(
                         gradle
-                                ? "guiced.net:native-image"
-                                : "<groupId>guiced.net</groupId><artifactId>native-image</artifactId>"));
+                                ? "com.guicedee:native-image"
+                                : "<groupId>com.guicedee</groupId><artifactId>native-image</artifactId>"));
                 assertTrue(build.contains("firebase-admin"));
                 assertTrue(build.contains("commercetools"));
                 if (gradle) assertTrue(build.contains("copyNativeDependencies"));

@@ -392,7 +392,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
     }
 
     private static String sdkDependency(String artifact) {
-        return "        <dependency><groupId>guiced.net.services</groupId><artifactId>" + artifact
+        return "        <dependency><groupId>com.guicedee.services</groupId><artifactId>" + artifact
                 + "</artifactId></dependency>\n";
     }
 
@@ -408,7 +408,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
             dependencies.add("io.vertx:vertx-codegen-api:5.2.3");
         }
         if (moduleData.isCerial()) {
-            dependencies.add("guiced.net:cerial");
+            dependencies.add("com.guicedee:cerial");
         }
         return dependencies;
     }
@@ -436,11 +436,11 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         variables.put("VERSION", myWizardData.getVersion());
 
         StringBuilder dependencies = new StringBuilder();
-        dependencies.append("        <dependency>\n" + "            <groupId>guiced.net</groupId>\n"
+        dependencies.append("        <dependency>\n" + "            <groupId>com.guicedee</groupId>\n"
                 + "            <artifactId>inject</artifactId>\n"
                 + "        </dependency>\n");
         dependencies.append("        <dependency>\n");
-        dependencies.append("            <groupId>guiced.net</groupId>\n");
+        dependencies.append("            <groupId>com.guicedee</groupId>\n");
         dependencies.append("            <artifactId>vertx</artifactId>\n");
         dependencies.append("        </dependency>\n");
         dependencies.append("        <dependency>\n");
@@ -452,19 +452,19 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         // Web Reactive dependencies
         if (moduleData.isWebReactive()) {
             dependencies.append("        <dependency>\n");
-            dependencies.append("            <groupId>guiced.net</groupId>\n");
+            dependencies.append("            <groupId>com.guicedee</groupId>\n");
             dependencies.append("            <artifactId>web</artifactId>\n");
             dependencies.append("        </dependency>\n");
 
             if (moduleData.isWebReactiveRest()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>rest</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isWebReactiveWebServices()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>web-services</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -473,14 +473,14 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         // Database dependencies
         if (moduleData.isDatabase()) {
             dependencies.append("        <dependency>\n");
-            dependencies.append("            <groupId>guiced.net</groupId>\n");
+            dependencies.append("            <groupId>com.guicedee</groupId>\n");
             dependencies.append("            <artifactId>persistence</artifactId>\n");
             dependencies.append("        </dependency>\n");
 
             // Database sub-options
             if (moduleData.isDatabasePostgreSQL()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net.services</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee.services</groupId>\n");
                 dependencies.append("            <artifactId>postgresql</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -539,19 +539,19 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isMessaging()) {
             if (moduleData.isMessagingRabbitMQ()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>rabbitmq</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMessagingKafka()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>kafka</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMessagingIBMMQ()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>ibmmq</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -573,7 +573,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isCaching()) {
             if (moduleData.isCachingHazelcast()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>hazelcast</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -585,7 +585,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         // Mail Client dependency
         if (moduleData.isMailClient()) {
             dependencies.append("        <dependency>\n");
-            dependencies.append("            <groupId>guiced.net</groupId>\n");
+            dependencies.append("            <groupId>com.guicedee</groupId>\n");
             dependencies.append("            <artifactId>mail-client</artifactId>\n");
             dependencies.append("        </dependency>\n");
         }
@@ -594,37 +594,37 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isMicroProfile()) {
             if (moduleData.isMicroProfileHealth()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>health</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMicroProfileConfig()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>config</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMicroProfileMetrics()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>metrics</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMicroProfileTelemetry()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>telemetry</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMicroProfileOpenAPI()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net.services</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee.services</groupId>\n");
                 dependencies.append("            <artifactId>swagger</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMicroProfileJwt()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>jwt</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -634,43 +634,43 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isCloud()) {
             if (moduleData.isCloudServiceDiscovery()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>service-discovery</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudRuntimeAutoconfigure()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>runtime-autoconfigure</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudServiceRegistry()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>service-registry</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudConsul()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>consul</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudConsulServiceResolver()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>consul-service-resolver</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudFaultTolerance()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>fault-tolerance</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudGraphQL()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>graphql</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -686,7 +686,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
             }
             if (moduleData.isAuthJwt()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>jwt</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -738,7 +738,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         // Add Test Containers dependency if selected
         if (moduleData.isTestsTestContainers()) {
             dependencies.append("        <dependency>\n");
-            dependencies.append("            <groupId>guiced.net.services</groupId>\n");
+            dependencies.append("            <groupId>com.guicedee.services</groupId>\n");
             dependencies.append("            <artifactId>testcontainers</artifactId>\n");
             dependencies.append("        </dependency>\n");
         }
@@ -754,7 +754,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
             // Add Vertx Mutiny dependency only for JPA/Hibernate-based databases
             if (!moduleData.isDatabaseMongoDB() && !moduleData.isDatabaseCassandra() && !moduleData.isDatabaseRedis()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net.services</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee.services</groupId>\n");
                 dependencies.append("            <artifactId>vertx-mutiny</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -764,7 +764,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin()) dependencies.append(sdkDependency("firebase-admin"));
         if (moduleData.isCloud() && moduleData.isCommercetools()) dependencies.append(sdkDependency("commercetools"));
         if (myWizardData.isNativeImagePackaging()) dependencies.append("""
-                    <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>2.7.0-SNAPSHOT</version></dependency>
+                    <dependency><groupId>com.guicedee</groupId><artifactId>native-image</artifactId><version>2.7.0</version></dependency>
                     <dependency><groupId>org.graalvm.sdk</groupId><artifactId>nativeimage</artifactId><version>25.0.4.1</version><scope>provided</scope></dependency>
                 """);
         variables.put("DEPENDENCIES", dependencies.toString());
@@ -987,11 +987,11 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
 
     private void appendEhCacheDependencies(StringBuilder dependencies) {
         dependencies.append("        <dependency>\n");
-        dependencies.append("            <groupId>guiced.net.services</groupId>\n");
+        dependencies.append("            <groupId>com.guicedee.services</groupId>\n");
         dependencies.append("            <artifactId>ehcache</artifactId>\n");
         dependencies.append("        </dependency>\n");
         dependencies.append("        <dependency>\n");
-        dependencies.append("            <groupId>guiced.net.services</groupId>\n");
+        dependencies.append("            <groupId>com.guicedee.services</groupId>\n");
         dependencies.append("            <artifactId>hibernate-jcache</artifactId>\n");
         dependencies.append("        </dependency>\n");
     }
@@ -2133,21 +2133,21 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                 + "    <properties>\n"
                 + "        <maven.compiler.release>25</maven.compiler.release>\n"
                 + "        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n"
-                + "        <guiced.version>2.7.0-SNAPSHOT</guiced.version>\n"
+                + "        <guiced.version>2.7.0</guiced.version>\n"
                 + "    </properties>\n"
                 + "\n"
                 + ReleaseRepositories.MAVEN
                 + "\n" + "    <dependencyManagement>\n"
                 + "        <dependencies>\n"
                 + "            <dependency>\n"
-                + "                <groupId>guiced.net</groupId>\n"
+                + "                <groupId>com.guicedee</groupId>\n"
                 + "                <artifactId>bom</artifactId>\n"
                 + "                <version>${guiced.version}</version>\n"
                 + "                <scope>import</scope>\n"
                 + "                <type>pom</type>\n"
                 + "            </dependency>\n"
                 + "            <dependency>\n"
-                + "                <groupId>guiced.net</groupId>\n"
+                + "                <groupId>com.guicedee</groupId>\n"
                 + "                <artifactId>tests-bom</artifactId>\n"
                 + "                <version>${guiced.version}</version>\n"
                 + "                <scope>import</scope>\n"
@@ -2541,11 +2541,11 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         variables.put("PACKAGING", "jar");
 
         StringBuilder dependencies = new StringBuilder();
-        dependencies.append("        <dependency>\n" + "            <groupId>guiced.net</groupId>\n"
+        dependencies.append("        <dependency>\n" + "            <groupId>com.guicedee</groupId>\n"
                 + "            <artifactId>inject</artifactId>\n"
                 + "        </dependency>\n");
         dependencies.append("        <dependency>\n");
-        dependencies.append("            <groupId>guiced.net</groupId>\n");
+        dependencies.append("            <groupId>com.guicedee</groupId>\n");
         dependencies.append("            <artifactId>vertx</artifactId>\n");
         dependencies.append("        </dependency>\n");
         dependencies.append("        <dependency>\n");
@@ -2557,35 +2557,35 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         // Web Reactive dependencies
         if (moduleData.isWebReactive()) {
             dependencies.append("        <dependency>\n");
-            dependencies.append("            <groupId>guiced.net</groupId>\n");
+            dependencies.append("            <groupId>com.guicedee</groupId>\n");
             dependencies.append("            <artifactId>web</artifactId>\n");
             dependencies.append("        </dependency>\n");
 
             // Web Reactive sub-options
             if (moduleData.isWebReactiveRest()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>rest</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
 
             if (moduleData.isWebReactiveRestClient()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>rest-client</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
 
             if (moduleData.isWebReactiveSwagger()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>swagger-ui</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
 
             if (moduleData.isWebReactiveWebServices()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>web-services</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -2594,14 +2594,14 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         // Database dependencies
         if (moduleData.isDatabase()) {
             dependencies.append("        <dependency>\n");
-            dependencies.append("            <groupId>guiced.net</groupId>\n");
+            dependencies.append("            <groupId>com.guicedee</groupId>\n");
             dependencies.append("            <artifactId>persistence</artifactId>\n");
             dependencies.append("        </dependency>\n");
 
             // Database sub-options
             if (moduleData.isDatabasePostgreSQL()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net.services</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee.services</groupId>\n");
                 dependencies.append("            <artifactId>postgresql</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -2660,21 +2660,21 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isMessaging()) {
             if (moduleData.isMessagingRabbitMQ()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>rabbitmq</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
 
             if (moduleData.isMessagingKafka()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>kafka</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
 
             if (moduleData.isMessagingIBMMQ()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>ibmmq</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -2698,7 +2698,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isCaching()) {
             if (moduleData.isCachingHazelcast()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>hazelcast</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -2711,7 +2711,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         // Mail Client dependency
         if (moduleData.isMailClient()) {
             dependencies.append("        <dependency>\n");
-            dependencies.append("            <groupId>guiced.net</groupId>\n");
+            dependencies.append("            <groupId>com.guicedee</groupId>\n");
             dependencies.append("            <artifactId>mail-client</artifactId>\n");
             dependencies.append("        </dependency>\n");
         }
@@ -2720,37 +2720,37 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isMicroProfile()) {
             if (moduleData.isMicroProfileHealth()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>health</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMicroProfileConfig()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>config</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMicroProfileMetrics()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>metrics</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMicroProfileTelemetry()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>telemetry</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMicroProfileOpenAPI()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net.services</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee.services</groupId>\n");
                 dependencies.append("            <artifactId>swagger</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isMicroProfileJwt()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>jwt</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -2760,43 +2760,43 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isCloud()) {
             if (moduleData.isCloudServiceDiscovery()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>service-discovery</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudRuntimeAutoconfigure()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>runtime-autoconfigure</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudServiceRegistry()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>service-registry</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudConsul()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>consul</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudConsulServiceResolver()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>consul-service-resolver</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudFaultTolerance()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>fault-tolerance</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
             if (moduleData.isCloudGraphQL()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>graphql</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -2812,7 +2812,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
             }
             if (moduleData.isAuthJwt()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee</groupId>\n");
                 dependencies.append("            <artifactId>jwt</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -2864,7 +2864,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         // Add Test Containers dependency if selected
         if (moduleData.isTestsTestContainers()) {
             dependencies.append("        <dependency>\n");
-            dependencies.append("            <groupId>guiced.net.services</groupId>\n");
+            dependencies.append("            <groupId>com.guicedee.services</groupId>\n");
             dependencies.append("            <artifactId>testcontainers</artifactId>\n");
             dependencies.append("        </dependency>\n");
         }
@@ -2880,7 +2880,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
             // Add Vertx Mutiny dependency only for JPA/Hibernate-based databases
             if (!moduleData.isDatabaseMongoDB() && !moduleData.isDatabaseCassandra() && !moduleData.isDatabaseRedis()) {
                 dependencies.append("        <dependency>\n");
-                dependencies.append("            <groupId>guiced.net.services</groupId>\n");
+                dependencies.append("            <groupId>com.guicedee.services</groupId>\n");
                 dependencies.append("            <artifactId>vertx-mutiny</artifactId>\n");
                 dependencies.append("        </dependency>\n");
             }
@@ -2890,7 +2890,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin()) dependencies.append(sdkDependency("firebase-admin"));
         if (moduleData.isCloud() && moduleData.isCommercetools()) dependencies.append(sdkDependency("commercetools"));
         if (myWizardData.isNativeImagePackaging()) dependencies.append("""
-                    <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>2.7.0-SNAPSHOT</version></dependency>
+                    <dependency><groupId>com.guicedee</groupId><artifactId>native-image</artifactId><version>2.7.0</version></dependency>
                     <dependency><groupId>org.graalvm.sdk</groupId><artifactId>nativeimage</artifactId><version>25.0.4.1</version><scope>provided</scope></dependency>
                 """);
         variables.put("DEPENDENCIES", dependencies.toString());
@@ -3082,7 +3082,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                 + "    <properties>\n"
                 + "        <maven.compiler.release>25</maven.compiler.release>\n"
                 + "        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n"
-                + "        <guiced.version>2.7.0-SNAPSHOT</guiced.version>\n"
+                + "        <guiced.version>2.7.0</guiced.version>\n"
                 + "    </properties>\n"
                 + "\n"
                 + modules.toString()
@@ -3091,14 +3091,14 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                 + "\n" + "    <dependencyManagement>\n"
                 + "        <dependencies>\n"
                 + "            <dependency>\n"
-                + "                <groupId>guiced.net</groupId>\n"
+                + "                <groupId>com.guicedee</groupId>\n"
                 + "                <artifactId>bom</artifactId>\n"
                 + "                <version>${guiced.version}</version>\n"
                 + "                <scope>import</scope>\n"
                 + "                <type>pom</type>\n"
                 + "            </dependency>\n"
                 + "            <dependency>\n"
-                + "                <groupId>guiced.net</groupId>\n"
+                + "                <groupId>com.guicedee</groupId>\n"
                 + "                <artifactId>tests-bom</artifactId>\n"
                 + "                <version>${guiced.version}</version>\n"
                 + "                <scope>import</scope>\n"
@@ -3356,15 +3356,15 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
             deps.append("    implementation(\"").append(coordinate).append("\")\n");
         }
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin())
-            deps.append("    implementation(\"guiced.net.services:firebase-admin\")\n");
+            deps.append("    implementation(\"com.guicedee.services:firebase-admin\")\n");
         if (moduleData.isCloud() && moduleData.isCommercetools())
-            deps.append("    implementation(\"guiced.net.services:commercetools\")\n");
+            deps.append("    implementation(\"com.guicedee.services:commercetools\")\n");
         if (myWizardData.isNativeImagePackaging()) {
-            deps.append("    implementation(\"guiced.net:native-image:2.7.0-SNAPSHOT\")\n");
+            deps.append("    implementation(\"com.guicedee:native-image:2.7.0\")\n");
             deps.append("    compileOnly(\"org.graalvm.sdk:nativeimage:25.0.4.1\")\n");
         }
-        deps.append("    implementation(\"guiced.net:inject\")\n");
-        deps.append("    implementation(\"guiced.net:vertx\")\n");
+        deps.append("    implementation(\"com.guicedee:inject\")\n");
+        deps.append("    implementation(\"com.guicedee:vertx\")\n");
         deps.append("    compileOnly(\"org.projectlombok:lombok:")
                 .append(LOMBOK_VERSION)
                 .append("\")\n");
@@ -3373,17 +3373,17 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                 .append("\")\n");
 
         if (moduleData.isWebReactive()) {
-            deps.append("    implementation(\"guiced.net:web\")\n");
-            if (moduleData.isWebReactiveRest()) deps.append("    implementation(\"guiced.net:rest\")\n");
-            if (moduleData.isWebReactiveRestClient()) deps.append("    implementation(\"guiced.net:rest-client\")\n");
-            if (moduleData.isWebReactiveSwagger()) deps.append("    implementation(\"guiced.net:swagger-ui\")\n");
-            if (moduleData.isWebReactiveWebServices()) deps.append("    implementation(\"guiced.net:web-services\")\n");
+            deps.append("    implementation(\"com.guicedee:web\")\n");
+            if (moduleData.isWebReactiveRest()) deps.append("    implementation(\"com.guicedee:rest\")\n");
+            if (moduleData.isWebReactiveRestClient()) deps.append("    implementation(\"com.guicedee:rest-client\")\n");
+            if (moduleData.isWebReactiveSwagger()) deps.append("    implementation(\"com.guicedee:swagger-ui\")\n");
+            if (moduleData.isWebReactiveWebServices()) deps.append("    implementation(\"com.guicedee:web-services\")\n");
         }
 
         if (moduleData.isDatabase()) {
-            deps.append("    implementation(\"guiced.net:persistence\")\n");
+            deps.append("    implementation(\"com.guicedee:persistence\")\n");
             if (moduleData.isDatabasePostgreSQL())
-                deps.append("    implementation(\"guiced.net.services:postgresql\")\n");
+                deps.append("    implementation(\"com.guicedee.services:postgresql\")\n");
             if (moduleData.isDatabaseMySQL()) deps.append("    implementation(\"mysql:mysql-connector-java\")\n");
             if (moduleData.isDatabaseOracle()) deps.append("    implementation(\"com.oracle.database.jdbc:ojdbc8\")\n");
             if (moduleData.isDatabaseDB2()) deps.append("    implementation(\"com.ibm.db2:jcc\")\n");
@@ -3397,47 +3397,47 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         }
 
         if (moduleData.isMessaging()) {
-            if (moduleData.isMessagingRabbitMQ()) deps.append("    implementation(\"guiced.net:rabbitmq\")\n");
-            if (moduleData.isMessagingKafka()) deps.append("    implementation(\"guiced.net:kafka\")\n");
-            if (moduleData.isMessagingIBMMQ()) deps.append("    implementation(\"guiced.net:ibmmq\")\n");
+            if (moduleData.isMessagingRabbitMQ()) deps.append("    implementation(\"com.guicedee:rabbitmq\")\n");
+            if (moduleData.isMessagingKafka()) deps.append("    implementation(\"com.guicedee:kafka\")\n");
+            if (moduleData.isMessagingIBMMQ()) deps.append("    implementation(\"com.guicedee:ibmmq\")\n");
         }
 
-        if (moduleData.isMailClient()) deps.append("    implementation(\"guiced.net:mail-client\")\n");
+        if (moduleData.isMailClient()) deps.append("    implementation(\"com.guicedee:mail-client\")\n");
 
         if (moduleData.isCaching()) {
-            if (moduleData.isCachingHazelcast()) deps.append("    implementation(\"guiced.net:hazelcast\")\n");
+            if (moduleData.isCachingHazelcast()) deps.append("    implementation(\"com.guicedee:hazelcast\")\n");
             if (moduleData.isCachingEhCache()) {
-                deps.append("    implementation(\"guiced.net.services:ehcache\")\n");
-                deps.append("    implementation(\"guiced.net.services:hibernate-jcache\")\n");
+                deps.append("    implementation(\"com.guicedee.services:ehcache\")\n");
+                deps.append("    implementation(\"com.guicedee.services:hibernate-jcache\")\n");
             }
         }
 
         if (moduleData.isMicroProfile()) {
-            if (moduleData.isMicroProfileHealth()) deps.append("    implementation(\"guiced.net:health\")\n");
-            if (moduleData.isMicroProfileConfig()) deps.append("    implementation(\"guiced.net:config\")\n");
-            if (moduleData.isMicroProfileMetrics()) deps.append("    implementation(\"guiced.net:metrics\")\n");
-            if (moduleData.isMicroProfileTelemetry()) deps.append("    implementation(\"guiced.net:telemetry\")\n");
-            if (moduleData.isMicroProfileOpenAPI()) deps.append("    implementation(\"guiced.net:openapi\")\n");
-            if (moduleData.isMicroProfileJwt()) deps.append("    implementation(\"guiced.net:jwt\")\n");
+            if (moduleData.isMicroProfileHealth()) deps.append("    implementation(\"com.guicedee:health\")\n");
+            if (moduleData.isMicroProfileConfig()) deps.append("    implementation(\"com.guicedee:config\")\n");
+            if (moduleData.isMicroProfileMetrics()) deps.append("    implementation(\"com.guicedee:metrics\")\n");
+            if (moduleData.isMicroProfileTelemetry()) deps.append("    implementation(\"com.guicedee:telemetry\")\n");
+            if (moduleData.isMicroProfileOpenAPI()) deps.append("    implementation(\"com.guicedee:openapi\")\n");
+            if (moduleData.isMicroProfileJwt()) deps.append("    implementation(\"com.guicedee:jwt\")\n");
         }
 
         if (moduleData.isCloud()) {
             if (moduleData.isCloudServiceDiscovery())
-                deps.append("    implementation(\"guiced.net:service-discovery\")\n");
+                deps.append("    implementation(\"com.guicedee:service-discovery\")\n");
             if (moduleData.isCloudRuntimeAutoconfigure())
-                deps.append("    implementation(\"guiced.net:runtime-autoconfigure\")\n");
+                deps.append("    implementation(\"com.guicedee:runtime-autoconfigure\")\n");
             if (moduleData.isCloudServiceRegistry())
-                deps.append("    implementation(\"guiced.net:service-registry\")\n");
-            if (moduleData.isCloudConsul()) deps.append("    implementation(\"guiced.net:consul\")\n");
+                deps.append("    implementation(\"com.guicedee:service-registry\")\n");
+            if (moduleData.isCloudConsul()) deps.append("    implementation(\"com.guicedee:consul\")\n");
             if (moduleData.isCloudConsulServiceResolver())
-                deps.append("    implementation(\"guiced.net:consul-service-resolver\")\n");
-            if (moduleData.isCloudFaultTolerance()) deps.append("    implementation(\"guiced.net:fault-tolerance\")\n");
-            if (moduleData.isCloudGraphQL()) deps.append("    implementation(\"guiced.net:graphql\")\n");
+                deps.append("    implementation(\"com.guicedee:consul-service-resolver\")\n");
+            if (moduleData.isCloudFaultTolerance()) deps.append("    implementation(\"com.guicedee:fault-tolerance\")\n");
+            if (moduleData.isCloudGraphQL()) deps.append("    implementation(\"com.guicedee:graphql\")\n");
         }
 
         if (moduleData.isAuthProvider()) {
             if (moduleData.isAuthOAuth2()) deps.append("    implementation(\"io.vertx:vertx-auth-oauth2\")\n");
-            if (moduleData.isAuthJwt()) deps.append("    implementation(\"guiced.net:jwt\")\n");
+            if (moduleData.isAuthJwt()) deps.append("    implementation(\"com.guicedee:jwt\")\n");
             if (moduleData.isAuthAbac()) deps.append("    implementation(\"io.vertx:vertx-auth-abac\")\n");
             if (moduleData.isAuthOtp()) deps.append("    implementation(\"io.vertx:vertx-auth-otp\")\n");
             if (moduleData.isAuthPropertyFile())
@@ -3453,7 +3453,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
             deps.append("    testRuntimeOnly(\"org.junit.platform:junit-platform-launcher\")\n");
         }
         if (moduleData.isTestsTestContainers()) {
-            deps.append("    testImplementation(\"guiced.net.services:testcontainers\")\n");
+            deps.append("    testImplementation(\"com.guicedee.services:testcontainers\")\n");
         }
         if (moduleData.isDatabase()) {
             deps.append("    testImplementation(\"org.junit.vintage:junit-vintage-engine\")\n");
@@ -3478,8 +3478,8 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                 + ReleaseRepositories.GRADLE.indent(4)
                 + "}\n\n"
                 + "dependencies {\n"
-                + "    implementation(platform(\"guiced.net:bom:2.7.0-SNAPSHOT\"))\n"
-                + "    implementation(platform(\"guiced.net:tests-bom:2.7.0-SNAPSHOT\"))\n"
+                + "    implementation(platform(\"com.guicedee:bom:2.7.0\"))\n"
+                + "    implementation(platform(\"com.guicedee:tests-bom:2.7.0\"))\n"
                 + deps
                 + "}\n\n"
                 + "tasks.withType<JavaCompile> {\n"
@@ -3515,8 +3515,8 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                 + ReleaseRepositories.GRADLE.indent(8)
                 + "    }\n\n"
                 + "    dependencies {\n"
-                + "        \"implementation\"(platform(\"guiced.net:bom:2.7.0-SNAPSHOT\"))\n"
-                + "        \"implementation\"(platform(\"guiced.net:tests-bom:2.7.0-SNAPSHOT\"))\n"
+                + "        \"implementation\"(platform(\"com.guicedee:bom:2.7.0\"))\n"
+                + "        \"implementation\"(platform(\"com.guicedee:tests-bom:2.7.0\"))\n"
                 + "    }\n\n"
                 + "    tasks.withType<JavaCompile> {\n"
                 + "        options.encoding = \"UTF-8\"\n"

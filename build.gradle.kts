@@ -3,8 +3,8 @@ plugins {
   id("org.jetbrains.intellij.platform") version "2.5.0"
 }
 
-group = "guiced.net.intellij"
-version = "2.7.0-SNAPSHOT"
+group = "com.guicedee.intellij"
+version = "2.7.0"
 
 repositories {
   mavenCentral()
@@ -49,14 +49,14 @@ intellijPlatform {
     }
 
     changeNotes = """
-      <h3>2.7.0-SNAPSHOT</h3>
+      <h3>2.7.0</h3>
       <ul>
         <li>Document the verified Maven browser fixture, supported Linux browsers and JVM service boundary in the plugin guide.</li>
-        <li>Document Guiced 2.7.0-SNAPSHOT Native image starter generation for Maven and Gradle application modules.</li>
+        <li>Document Guiced 2.7.0 Native image starter generation for Maven and Gradle application modules.</li>
       </ul>
       <h3>2.6.0</h3>
       <ul>
-        <li>Generated Maven and Gradle projects import the Guiced and test BOMs under the guiced.net group.</li>
+        <li>Generated Maven and Gradle projects import the Guiced and test BOMs under the com.guicedee group.</li>
         <li>Generated projects resolve Guiced artifacts from its public Maven repositories.</li>
         <li>Add HTTP Proxy, gRPC, Cerial and MicroProfile Metrics choices from the App Builder.</li>
         <li>Java/Kotlin project selection, 56 Kotlin file templates, mixed-source JPMS Maven/Gradle builds and generated Kotlin tests.</li>

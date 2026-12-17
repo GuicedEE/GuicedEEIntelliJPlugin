@@ -1,15 +1,15 @@
 # Guiced — IntelliJ IDEA Plugin
 
-Full **Google Guice** and **Guiced 2.7.0-SNAPSHOT** framework support for IntelliJ IDEA 2025.2+.
+Full **Google Guice** and **Guiced 2.7.0** framework support for IntelliJ IDEA 2025.2+.
 
 ## Features
 
 ### Guiced Framework Support
 
-- **Project creation** — scaffold Java or Kotlin projects targeting JDK 25 with Maven or Gradle BOMs at 2.7.0-SNAPSHOT and `module-info.java`.
+- **Project creation** — scaffold Java or Kotlin projects targeting JDK 25 with Maven or Gradle BOMs at 2.7.0 and `module-info.java`.
 - **App Builder modules** — select HTTP Proxy, gRPC, Cerial serial-port integration, and MicroProfile Metrics in the wizard.
-- **Cloud SDKs** — independently select Firebase Admin (Auth, Messaging, Firestore) and Commercetools (commerce API and GraphQL client). Maven and Gradle use the BOM-managed `guiced.net.services` wrappers and preserve `firebase.admin` and `commercetools.sdk.java.api` in JPMS descriptors.
-- **Native image starter** — select **Native image starter (SPI)** for a Guiced 2.7.0-SNAPSHOT Maven or Gradle project. The wizard clears the jlink choice and generates an SPI bootstrap, JPMS and service-file registrations, a modular argument-file helper, and a `NATIVE.md` guide in the application module. Use GraalVM for JDK 25 and add the reachability metadata required by your workload. [Verified Guiced native examples and launchers](https://github.com/GuicedEE/DevelopmentSuite/blob/d7025e45601470705507d9ff9c6e93ea861c210a/docs/native-image/verification/cross-product.json)
+- **Cloud SDKs** — independently select Firebase Admin (Auth, Messaging, Firestore) and Commercetools (commerce API and GraphQL client). Maven and Gradle use the BOM-managed `com.guicedee.services` wrappers and preserve `firebase.admin` and `commercetools.sdk.java.api` in JPMS descriptors.
+- **Native image starter** — select **Native image starter (SPI)** for a Guiced 2.7.0 Maven or Gradle project. The wizard clears the jlink choice and generates an SPI bootstrap, JPMS and service-file registrations, a modular argument-file helper, and a `NATIVE.md` guide in the application module. Use GraalVM for JDK 25 and add the reachability metadata required by your workload. [Verified Guiced native examples and launchers](https://github.com/GuicedEE/DevelopmentSuite/blob/d7025e45601470705507d9ff9c6e93ea861c210a/docs/native-image/verification/cross-product.json)
 - **Application startup** — basic and web entry points use `GuiceApplication.run(Runnable)`, register their JPMS module and enable scanning before injection. The runner awaits asynchronous startup and cleans up failed startup before an unsuccessful process exit.
 - **Java 25 compilation** — generated Maven module POMs pin Compiler Plugin 3.15.0; JPMS descriptors require `com.guicedee.guicedinjection` for the application runner.
 - **Explicit clustering** — separate Hazelcast cache-only and Vert.x cluster choices; generate TCP membership, advertised event-bus endpoints and local node examples
@@ -43,7 +43,7 @@ Full **Google Guice** and **Guiced 2.7.0-SNAPSHOT** framework support for Intell
 Selecting Hazelcast creates an owned embedded cache member with `clustered=false` and `joinType=NONE`.
 Selecting **Vert.x clustering (Hazelcast)** adds intentional TCP configuration in a dedicated `cluster/package-info.java`,
 along with `cluster-a.env.example`, `cluster-b.env.example`, `single-instance.env.example`, and `CLUSTERING.md`.
-Maven and Gradle use `guiced.net:hazelcast` and JPMS requires `com.guicedee.guicedhazelcast`.
+Maven and Gradle use `com.guicedee:hazelcast` and JPMS requires `com.guicedee.guicedhazelcast`.
 Example environment files must be loaded into separate processes explicitly; they are not automatically read.
 The single-instance example disables both cluster and client activation. Configure only one server annotation per assembled application.
 
@@ -117,19 +117,19 @@ The plugin detects conflicting standard and custom scopes marked with `@ScopeAnn
 `javax.inject.Scope`, or `jakarta.inject.Scope`. In Guiced projects, the existing lifetime
 inspections also check local request/session scopes on injected fields and constructor parameters.
 
-## Browser WebAssembly on Guiced 2.7.0-SNAPSHOT
+## Browser WebAssembly on Guiced 2.7.0
 
 The wizard generates JVM applications with Maven or Gradle and offers jlink and native-image packaging. For the qualified browser workflow, open the pinned experiment as a Maven project using JDK 25 and Node 24.22.1. From its root run `./browser/build.sh`, then run `npm ci`, `npx playwright install chromium firefox` and `npm test` in `browser/`. Chrome for Testing 159.0.8154.6 and Firefox 159.0 load the Wasm GC module on Linux. The JVM owns inbound servers and database operations. [Fixture, supported components and reproduction commands](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md)
 
-## Resolving Guiced 2.7.0-SNAPSHOT
+## Resolving Guiced 2.7.0
 
-Generated Maven and Gradle projects import `guiced.net:bom:2.7.0-SNAPSHOT` and configure the [public release repository](https://maven.guiced.net/releases/) and [snapshot repository](https://maven.guiced.net/snapshots/). For an unpublished build, use the Maven repository where you installed the Guiced artifacts.
+Generated Maven and Gradle projects import `com.guicedee:bom:2.7.0` and configure the [public release repository](https://maven.guiced.net/releases/) and [snapshot repository](https://maven.guiced.net/snapshots/). For an unpublished build, use the Maven repository where you installed the Guiced artifacts.
 
 ## Compatibility verification
 
 Plugin 2.4.1 replaces the `StdModuleTypes` class removed in IntelliJ IDEA 2026.3,
 uses public PSI APIs, and avoids the scheduled-for-removal `Query.iterator()` API.
-Generated projects use Guiced 2.7.0-SNAPSHOT.
+Generated projects use Guiced 2.7.0.
 
 Run the tests, build the ZIP and verify against the 2025.2 baseline and
 2026.3 EAP build 263.6800.24 with JDK 21:
@@ -141,7 +141,7 @@ $env:JAVA_HOME = 'C:/Software/jdk/21'
 
 Compatibility problems, deprecated API usage and scheduled-for-removal API usage
 fail verification. Reports are in `build/reports/pluginVerifier`; the upload ZIP
-is `build/distributions/GEEIntelliJPlugin-2.7.0-SNAPSHOT.zip`.
+is `build/distributions/GEEIntelliJPlugin-2.7.0.zip`.
 
 Verified on 14 October 2026 with Plugin Verifier 1.410: both IC-252.28539.33 and
 IU-263.6800.24 report `Compatible`, with no deprecated or scheduled-for-removal
@@ -159,7 +159,7 @@ See [LICENSE](LICENSE).
 ## Kotlin project and file templates
 
 Choose **Kotlin** beside Maven/Gradle in the project wizard. Single-module and multi-module projects include
-Kotlin 2.4.21, `guiced.net:kotlin:2.7.0-SNAPSHOT`, Kotlin source/test roots, compiler configuration, and JUnit tests.
+Kotlin 2.4.21, `com.guicedee:kotlin:2.7.0`, Kotlin source/test roots, compiler configuration, and JUnit tests.
 The New Guiced File dialog offers Kotlin variants for all 56 class/interface/annotation templates.
 The nine package-annotation templates remain Java `package-info.java` files; JPMS descriptors and native
 registration/build helpers also remain Java. Kotlin and Java compile into the same named application module.

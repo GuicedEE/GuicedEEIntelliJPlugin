@@ -1353,71 +1353,71 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             // Map templates to their required dependencies (groupId, artifactId, module-info requires name)
             java.util.Map<String, String[][]> templateToDependencies = new java.util.HashMap<>();
 
-            // Web / Router: guiced.net:web -> requires com.guicedee.vertx.web
-            String[][] webDeps = {{"guiced.net", "web", "com.guicedee.vertx.web"}};
+            // Web / Router: com.guicedee:web -> requires com.guicedee.vertx.web
+            String[][] webDeps = {{"com.guicedee", "web", "com.guicedee.vertx.web"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.ROUTER_CONFIGURATION_TEMPLATE, webDeps);
 
-            // REST: guiced.net:rest -> requires com.guicedee.rest
-            String[][] restDeps = {{"guiced.net", "rest", "com.guicedee.rest"}};
+            // REST: com.guicedee:rest -> requires com.guicedee.rest
+            String[][] restDeps = {{"com.guicedee", "rest", "com.guicedee.rest"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.REST_SERVICE_TEMPLATE, restDeps);
 
-            // REST Client: guiced.net:rest-client -> requires com.guicedee.rest.client
-            String[][] restClientDeps = {{"guiced.net", "rest-client", "com.guicedee.rest.client"}};
+            // REST Client: com.guicedee:rest-client -> requires com.guicedee.rest.client
+            String[][] restClientDeps = {{"com.guicedee", "rest-client", "com.guicedee.rest.client"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.REST_CLIENT_TEMPLATE, restClientDeps);
 
-            // Persistence / Database: guiced.net:persistence -> requires com.guicedee.persistence
-            String[][] persistDeps = {{"guiced.net", "persistence", "com.guicedee.persistence"}};
+            // Persistence / Database: com.guicedee:persistence -> requires com.guicedee.persistence
+            String[][] persistDeps = {{"com.guicedee", "persistence", "com.guicedee.persistence"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE, persistDeps);
 
-            // RabbitMQ: guiced.net:rabbitmq -> requires com.guicedee.rabbit
-            String[][] rabbitDeps = {{"guiced.net", "rabbitmq", "com.guicedee.rabbit"}};
+            // RabbitMQ: com.guicedee:rabbitmq -> requires com.guicedee.rabbit
+            String[][] rabbitDeps = {{"com.guicedee", "rabbitmq", "com.guicedee.rabbit"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.RABBITMQ_CONSUMER_TEMPLATE, rabbitDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.RABBITMQ_PUBLISHER_TEMPLATE, rabbitDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.RABBITMQ_CONNECTION_TEMPLATE, rabbitDeps);
 
-            // Kafka: guiced.net:kafka -> requires com.guicedee.kafka
-            String[][] kafkaDeps = {{"guiced.net", "kafka", "com.guicedee.kafka"}};
+            // Kafka: com.guicedee:kafka -> requires com.guicedee.kafka
+            String[][] kafkaDeps = {{"com.guicedee", "kafka", "com.guicedee.kafka"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.KAFKA_CONSUMER_TEMPLATE, kafkaDeps);
 
-            // IBM MQ: guiced.net:ibmmq -> requires com.guicedee.ibmmq
-            String[][] ibmmqDeps = {{"guiced.net", "ibmmq", "com.guicedee.ibmmq"}};
+            // IBM MQ: com.guicedee:ibmmq -> requires com.guicedee.ibmmq
+            String[][] ibmmqDeps = {{"com.guicedee", "ibmmq", "com.guicedee.ibmmq"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.IBMMQ_CONSUMER_TEMPLATE, ibmmqDeps);
 
-            // Auth: guiced.net:web -> requires com.guicedee.vertx.web
+            // Auth: com.guicedee:web -> requires com.guicedee.vertx.web
             templateToDependencies.put(GuicedEEFileTemplateProvider.AUTHENTICATION_PROVIDER_TEMPLATE, webDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.AUTHORIZATION_PROVIDER_TEMPLATE, webDeps);
 
-            // Mail: guiced.net:mail-client -> requires com.guicedee.mailclient
-            String[][] mailDeps = {{"guiced.net", "mail-client", "com.guicedee.mailclient"}};
+            // Mail: com.guicedee:mail-client -> requires com.guicedee.mailclient
+            String[][] mailDeps = {{"com.guicedee", "mail-client", "com.guicedee.mailclient"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.MAIL_CLIENT_TEMPLATE, mailDeps);
 
-            // Health: guiced.net:health -> requires com.guicedee.health
-            String[][] healthDeps = {{"guiced.net", "health", "com.guicedee.health"}};
+            // Health: com.guicedee:health -> requires com.guicedee.health
+            String[][] healthDeps = {{"com.guicedee", "health", "com.guicedee.health"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.HEALTH_CHECK_TEMPLATE, healthDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.READINESS_CHECK_TEMPLATE, healthDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.STARTUP_CHECK_TEMPLATE, healthDeps);
 
-            // Hazelcast: guiced.net:hazelcast -> requires com.guicedee.guicedhazelcast
-            String[][] hazelcastDeps = {{"guiced.net", "hazelcast", "com.guicedee.guicedhazelcast"}};
+            // Hazelcast: com.guicedee:hazelcast -> requires com.guicedee.guicedhazelcast
+            String[][] hazelcastDeps = {{"com.guicedee", "hazelcast", "com.guicedee.guicedhazelcast"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.HAZELCAST_SERVER_CONFIG_TEMPLATE, hazelcastDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.HAZELCAST_CLIENT_CONFIG_TEMPLATE, hazelcastDeps);
 
-            // WebSockets: guiced.net:websockets -> requires com.guicedee.vertx.sockets
-            String[][] wsDeps = {{"guiced.net", "websockets", "com.guicedee.vertx.sockets"}};
+            // WebSockets: com.guicedee:websockets -> requires com.guicedee.vertx.sockets
+            String[][] wsDeps = {{"com.guicedee", "websockets", "com.guicedee.vertx.sockets"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.WEBSOCKET_CHANNEL_TEMPLATE, wsDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.WEBSOCKET_MESSAGE_RECEIVER_TEMPLATE, wsDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.WEBSOCKET_PRE_CONFIGURATION_TEMPLATE, wsDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.WEBSOCKET_ON_PUBLISH_TEMPLATE, wsDeps);
 
-            // SOAP Web Services: guiced.net:web-services -> requires com.guicedee.webservices
+            // SOAP Web Services: com.guicedee:web-services -> requires com.guicedee.webservices
             String[][] soapDeps = {
-                {"guiced.net", "web-services", "com.guicedee.webservices"},
+                {"com.guicedee", "web-services", "com.guicedee.webservices"},
                 {"org.glassfish.jaxb", "jaxb-runtime", null}
             };
             templateToDependencies.put(GuicedEEFileTemplateProvider.SOAP_SERVICE_INTERFACE_TEMPLATE, soapDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.SOAP_SERVICE_IMPL_TEMPLATE, soapDeps);
 
-            // HTTP Proxy: guiced.net:vertx + io.vertx:vertx-http-proxy
+            // HTTP Proxy: com.guicedee:vertx + io.vertx:vertx-http-proxy
             String[][] proxyDeps = {{"io.vertx", "vertx-http-proxy", "io.vertx.httpproxy"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.HTTP_PROXY_MODULE_TEMPLATE, proxyDeps);
 
@@ -1428,8 +1428,8 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             };
             templateToDependencies.put(GuicedEEFileTemplateProvider.GRPC_MODULE_TEMPLATE, grpcDeps);
 
-            // GraphQL: guiced.net:graphql
-            String[][] graphqlDeps = {{"guiced.net", "graphql", "com.guicedee.vertx.graphql"}};
+            // GraphQL: com.guicedee:graphql
+            String[][] graphqlDeps = {{"com.guicedee", "graphql", "com.guicedee.vertx.graphql"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.GRAPHQL_SCHEMA_PROVIDER_TEMPLATE, graphqlDeps);
             templateToDependencies.put(GuicedEEFileTemplateProvider.GRAPHQL_DATALOADER_PROVIDER_TEMPLATE, graphqlDeps);
 
@@ -1438,7 +1438,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             templateToDependencies.put(GuicedEEFileTemplateProvider.REDIS_MODULE_TEMPLATE, redisDeps);
 
             // Cloud: Service Registry
-            String[][] serviceRegistryDeps = {{"guiced.net", "service-registry", "com.guicedee.service.registry"}};
+            String[][] serviceRegistryDeps = {{"com.guicedee", "service-registry", "com.guicedee.service.registry"}};
             templateToDependencies.put(
                     GuicedEEFileTemplateProvider.SERVICE_REGISTRY_PROVIDER_TEMPLATE, serviceRegistryDeps);
             templateToDependencies.put(
@@ -1446,7 +1446,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
 
             // Cloud: Runtime Autoconfigure
             String[][] runtimeAutoconfDeps = {
-                {"guiced.net", "runtime-autoconfigure", "com.guicedee.runtime.autoconfigure"}
+                {"com.guicedee", "runtime-autoconfigure", "com.guicedee.runtime.autoconfigure"}
             };
             templateToDependencies.put(
                     GuicedEEFileTemplateProvider.RUNTIME_ENVIRONMENT_PROVIDER_TEMPLATE, runtimeAutoconfDeps);
