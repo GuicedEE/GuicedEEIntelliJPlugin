@@ -1,6 +1,6 @@
 # Guiced — IntelliJ IDEA Plugin
 
-Full **Google Guice** and **Guiced 2.8.0-SNAPSHOT** framework support for IntelliJ IDEA 2025.2+.
+Full **Google Guice** and **Guiced 2.8.0-SNAPSHOT** framework support for IntelliJ IDEA 2025.2 through 2026.3.
 
 ## Create a project
 
@@ -8,7 +8,7 @@ In **New Project → Guiced Application**, use **App Builder** for the website p
 
 **Guiced snapshots** is selected by default. Clear it in App Builder to generate a 2.7.0 release project. Custom projects use the snapshot BOMs.
 
-Combine any of the 18 stacks and fine-tune the 61 choices under **Modules**. Enable module starters to include source examples. AI examples, APM skills and the WebAssembly skill are optional. Selecting Azure Container Apps, GCP Cloud Run, AWS ECS, Firebase Hosting or Kubernetes adds deployment files. Review the generated workflow before publishing the project.
+Search the 18 stacks by name or included module, then combine the ones you need. **Modules** lets you adjust the resulting selection and shows how many modules the wizard will use. Enable module starters to include source examples. AI examples, APM skills and the WebAssembly skill are optional. Selecting Azure Container Apps, GCP Cloud Run, AWS ECS, Firebase Hosting or Kubernetes adds deployment files. Review the generated workflow before publishing the project.
 
 Use **Preview files** to inspect the output, **Export ZIP** to save an archive or finish the wizard to write the files directly. Choose an empty destination to avoid file conflicts. Generation works offline. Building the project requires JDK 25 and access to the selected dependencies.
 
@@ -152,29 +152,32 @@ Generated Maven and Gradle projects import `com.guicedee:bom:2.8.0-SNAPSHOT` and
 
 ## Compatibility verification
 
-Plugin 2.4.1 replaces the `StdModuleTypes` class removed in IntelliJ IDEA 2026.3,
-uses public PSI APIs, and avoids the scheduled-for-removal `Query.iterator()` API.
 Generated modules inherit the project SDK unless a module SDK is selected. On IntelliJ IDEA 2025.2, the Maven 4 rc-7 wrapper can fail during IDE import with a closed terminal. For new wrapper projects on that IDE branch, the wizard switches the project importer from the wrapper to bundled Maven 3. The Maven 4 command-line wrapper remains available. Kotlin projects on 2025.2 delegate builds to Maven because its Kotlin JPS compiler cannot compile Kotlin 2.4.21. The older editor may still report unsupported Kotlin metadata. Use IDEA 2026.3.2 for Kotlin 2.4.21 editor support.
 
-Run the tests, build the ZIP and verify against the 2025.2 baseline and
-2026.3 EAP build 263.6800.24 with JDK 21:
+Run the wizard tests and JetBrains Plugin Verifier on the packaged plugin with JDK 21.
 
 ```powershell
 $env:JAVA_HOME = 'C:/Software/jdk/21'
-./gradlew.bat test buildPlugin verifyPlugin --console=plain
+./gradlew.bat test verifyPluginStructure verifyPluginProjectConfiguration verifyPlugin --console=plain
 ```
 
-Compatibility problems, deprecated API usage and scheduled-for-removal API usage
-fail verification. Reports are in `build/reports/pluginVerifier`; the upload ZIP
-is `build/distributions/GEEIntelliJPlugin-2.8.0-SNAPSHOT.zip`.
+The descriptor sets the minimum build to 252.23892.409. The releases below define the tested range. Later IDE branches need their own verification.
 
-Verified on 14 October 2026 with Plugin Verifier 1.410: both IC-252.28539.33 and
-IU-263.6800.24 report `Compatible`, with no deprecated or scheduled-for-removal
-API usages. All 20 tests passed.
+| Target | Versions checked |
+| --- | --- |
+| 2025.2 | 2025.2 Community and Ultimate, plus 2025.2.6.6 Community |
+| 2025.3 | 2025.3.6.4 |
+| 2026.1 | 2026.1.5.3 |
+| 2026.2 | 2026.2.7 |
+| 2026.3 | 2026.3.2 |
+
+The build fails for invalid plugins, missing dependencies, binary compatibility problems, and calls to deprecated, experimental, internal, or scheduled-for-removal APIs. Reports are in `build/reports/pluginVerifier`. The ZIP is at `build/distributions/GEEIntelliJPlugin-2.8.0-SNAPSHOT.zip`.
+
+Gradle downloads the pinned IDEs by default. The verifier resolves plugin dependencies from each IDE installation because Guiced only requires bundled plugins. To reuse an extracted copy of a target build, pass its IDE installation directory, for example `-PcompatibilityIde.263=C:/IDE/idea-2026.3.2`.
 
 ## Requirements
 
-- IntelliJ IDEA 2025.2+ (Community or Ultimate; since build 252)
+- IntelliJ IDEA 2025.2 (build 252.23892.409) or later. Verification covers branches through 2026.3.
 - Java, Maven, Gradle, and Properties plugins (bundled)
 
 ## License

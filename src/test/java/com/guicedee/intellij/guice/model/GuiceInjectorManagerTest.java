@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.intellij.guice.model;
 
 import com.guicedee.intellij.guice.constants.GuiceAnnotations;

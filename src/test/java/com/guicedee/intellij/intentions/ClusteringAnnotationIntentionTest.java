@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.intellij.intentions;
 
 import com.intellij.testFramework.fixtures.LightJavaCodeInsightFixtureTestCase;

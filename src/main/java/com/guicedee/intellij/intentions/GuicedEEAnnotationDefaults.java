@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.intellij.intentions;
 
 /** Shared safe defaults for the dedicated intentions and annotation picker. */

@@ -1,3 +1,7 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
+import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask
+import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask.FailureLevel
+
 plugins {
   id("java")
   id("org.jetbrains.intellij.platform") version "2.5.0"
@@ -21,6 +25,7 @@ dependencies {
 
   intellijPlatform {
     create("IC", "2025.2.6.1")
+    pluginVerifier("1.411")
     testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform)
     testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Plugin.Java)
 
@@ -35,18 +40,37 @@ dependencies {
 intellijPlatform {
   pluginVerification {
     failureLevel = listOf(
-      org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask.FailureLevel.COMPATIBILITY_PROBLEMS,
-      org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask.FailureLevel.DEPRECATED_API_USAGES,
-      org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask.FailureLevel.SCHEDULED_FOR_REMOVAL_API_USAGES
+      FailureLevel.INVALID_PLUGIN,
+      FailureLevel.MISSING_DEPENDENCIES,
+      FailureLevel.COMPATIBILITY_PROBLEMS,
+      FailureLevel.DEPRECATED_API_USAGES,
+      FailureLevel.EXPERIMENTAL_API_USAGES,
+      FailureLevel.INTERNAL_API_USAGES,
+      FailureLevel.SCHEDULED_FOR_REMOVAL_API_USAGES
     )
     ides {
-      ide(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaCommunity, "2025.2.6.1")
-      ide(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaUltimate, "263.6800.24")
+      val community = IntelliJPlatformType.IntellijIdeaCommunity
+      val idea = IntelliJPlatformType.IntellijIdeaUltimate
+      // 2025.2 had separate editions. Starting with 2025.3, IDEA ships one distribution.
+      val targets = listOf(
+        Triple(community, "2025.2", "252-ga"),
+        Triple(idea, "2025.2", "252-ultimate"),
+        Triple(community, "2025.2.6.6", "252-latest"),
+        Triple(idea, "2025.3.6.4", "253"),
+        Triple(idea, "2026.1.5.3", "261"),
+        Triple(idea, "2026.2.7", "262"),
+        Triple(idea, "2026.3.2", "263")
+      )
+      targets.forEach { (type, version, target) ->
+        val localPath = providers.gradleProperty("compatibilityIde.$target").orNull
+        if (localPath == null) ide(type, version) else local(file(localPath))
+      }
     }
   }
   pluginConfiguration {
     ideaVersion {
-      sinceBuild = "252"
+      sinceBuild = "252.23892.409"
+      untilBuild = provider { null }
     }
 
     changeNotes = """
@@ -160,6 +184,11 @@ intellijPlatform {
 }
 
 tasks {
+  named<VerifyPluginTask>("verifyPlugin") {
+    // All Guiced plugin dependencies ship with IDEA. Check the installed IDE without
+    // falling back to Marketplace plugins from a different build.
+    offline = true
+  }
   // Set the JVM compatibility versions
   withType<JavaCompile> {
     sourceCompatibility = "21"

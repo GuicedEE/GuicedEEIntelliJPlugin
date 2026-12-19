@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.intellij.wizard;
 
 import com.google.gson.Gson;
@@ -71,6 +72,7 @@ final class AppBuilder {
                 zip.write(file.getValue().getBytes(StandardCharsets.UTF_8));
                 zip.closeEntry();
             }
+            if (options.gradle()) GradleWrapper.export(zip, options.artifactId());
         }
     }
 

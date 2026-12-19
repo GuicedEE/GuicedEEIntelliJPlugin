@@ -1,14 +1,23 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.intellij.wizard;
 
 import com.intellij.openapi.ui.Messages;
+import com.intellij.ui.DocumentAdapter;
+import com.intellij.ui.SearchTextField;
+import com.intellij.ui.components.JBLabel;
+import com.intellij.util.ui.JBUI;
 import com.intellij.ui.components.JBScrollPane;
 import com.intellij.ui.components.JBTextField;
 import com.intellij.util.ui.FormBuilder;
 
 import javax.swing.*;
+import javax.swing.event.DocumentEvent;
 import java.awt.*;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 final class AppBuilderPanel extends JPanel {
     private final JTextField group = new JBTextField("com.example");
@@ -27,7 +36,7 @@ final class AppBuilderPanel extends JPanel {
     private final Map<String,JCheckBox> modules = new LinkedHashMap<>();
 
     AppBuilderPanel() {
-        super(new BorderLayout(0, 6));
+        super(new BorderLayout(0, JBUI.scale(8)));
         deployment.addItem(new AppBuilder.Target("none", "None"));
         AppBuilder.CATALOG.targets().forEach(deployment::addItem);
         wasm.setEnabled(false);
@@ -43,58 +52,67 @@ final class AppBuilderPanel extends JPanel {
         add(form, BorderLayout.NORTH);
 
         var tabs = new JTabbedPane();
-        var choices = new JPanel(new GridLayout(0, 2));
-        for (String name : AppBuilder.CATALOG.modules()) {
-            var box = new JCheckBox(name);
-            modules.put(name, box);
-            choices.add(box);
-        }
-        var presets = new JPanel(new GridLayout(0, 2));
-        Map<AppBuilder.Stack,JCheckBox> stacks = new LinkedHashMap<>();
+        var selection = new JBLabel();
+        var clear = new JButton("Clear selection");
+        var stacks = new LinkedHashMap<AppBuilder.Stack, JCheckBox>();
+        var overrides = new LinkedHashMap<String, Boolean>();
+        var stackRows = new LinkedHashMap<String, JComponent>();
+        var moduleRows = new LinkedHashMap<String, JComponent>();
         for (var stack : AppBuilder.CATALOG.stacks()) {
             var box = new JCheckBox(stack.name());
-            box.setToolTipText(String.join(", ", stack.modules()));
             stacks.put(stack, box);
-            presets.add(box);
+            String included = String.join(", ", stack.modules());
+            var description = new JTextArea(included);
+            description.setEditable(false);
+            description.setFocusable(false);
+            description.setOpaque(false);
+            description.setLineWrap(true);
+            description.setWrapStyleWord(true);
+            description.setFont(UIManager.getFont("Label.font"));
+            description.setForeground(com.intellij.util.ui.UIUtil.getContextHelpForeground());
+            description.setBorder(JBUI.Borders.empty(0, 26, 6, 8));
+            box.getAccessibleContext().setAccessibleDescription(included);
+            var row = new JPanel(new BorderLayout());
+            row.add(box, BorderLayout.NORTH);
+            row.add(description, BorderLayout.CENTER);
+            stackRows.put(stack.name() + " " + included, row);
         }
-        var manual = new java.util.HashSet<String>();
+        for (String name : AppBuilder.CATALOG.modules()) {
+            var box = new JCheckBox(name);
+            var row = new JPanel(new BorderLayout());
+            row.add(box, BorderLayout.WEST);
+            modules.put(name, box);
+            moduleRows.put(name, row);
+        }
+
+        tabs.addTab("Stacks", filterable("Search stacks by name or module", stackRows));
+        tabs.addTab("Modules", filterable("Search modules", moduleRows));
+        Runnable update = () -> {
+            Set<String> included = new HashSet<>();
+            stacks.forEach((stack, box) -> {
+                if (box.isSelected()) included.addAll(stack.modules());
+            });
+            // An exclusion applies while at least one selected stack supplies the module.
+            overrides.entrySet().removeIf(entry -> !entry.getValue() && !included.contains(entry.getKey()));
+            modules.forEach((name, box) -> box.setSelected(overrides.getOrDefault(name, included.contains(name))));
+            long count = modules.values().stream().filter(AbstractButton::isSelected).count();
+            long stackCount = stacks.values().stream().filter(AbstractButton::isSelected).count();
+            selection.setText(count == 1 ? "1 module selected" : count + " modules selected");
+            tabs.setTitleAt(0, stackCount == 0 ? "Stacks" : "Stacks (" + stackCount + ")");
+            clear.setEnabled(count > 0 || stackCount > 0);
+        };
+        stacks.values().forEach(box -> box.addActionListener(e -> update.run()));
         modules.forEach((name, box) -> box.addActionListener(e -> {
-            if (box.isSelected()) manual.add(name);
-            else manual.remove(name);
+            overrides.put(name, box.isSelected());
+            update.run();
         }));
-        stacks.forEach((stack, box) -> box.addActionListener(e -> {
-            for (var name : stack.modules()) {
-                if (box.isSelected()) modules.get(name).setSelected(true);
-                else if (!manual.contains(name) && stacks.entrySet().stream()
-                        .noneMatch(s -> s.getValue().isSelected() && s.getKey().modules().contains(name)))
-                    modules.get(name).setSelected(false);
-            }
-        }));
-        tabs.addTab("Stacks", scroll(presets));
-        var search = new com.intellij.ui.SearchTextField();
-        search.setToolTipText("Filter modules");
-        search.addDocumentListener(new com.intellij.ui.DocumentAdapter() {
-            @Override protected void textChanged(javax.swing.event.DocumentEvent event) {
-                String filter = search.getText().trim().toLowerCase(java.util.Locale.ROOT);
-                choices.removeAll();
-                modules.forEach((name, box) -> {
-                    if (name.toLowerCase(java.util.Locale.ROOT).contains(filter)) choices.add(box);
-                });
-                choices.revalidate();
-                choices.repaint();
-            }
-        });
-        var modulePanel = new JPanel(new BorderLayout());
-        modulePanel.add(search, BorderLayout.NORTH);
-        modulePanel.add(scroll(choices));
-        tabs.addTab("Modules", modulePanel);
-        add(tabs);
-        var clear = new JButton("Clear selection");
         clear.addActionListener(e -> {
-            manual.clear();
+            overrides.clear();
             stacks.values().forEach(box -> box.setSelected(false));
-            modules.values().forEach(box -> box.setSelected(false));
+            update.run();
         });
+        update.run();
+        add(tabs, BorderLayout.CENTER);
         var preview = new JButton("Preview files");
         preview.addActionListener(e -> preview());
         var export = new JButton("Export ZIP");
@@ -112,15 +130,50 @@ final class AppBuilderPanel extends JPanel {
                 Messages.showErrorDialog(this, ex.getMessage(), "Cannot Export Project");
             }
         });
-        add(row(clear, preview, export), BorderLayout.SOUTH);
+        var footer = new JPanel(new BorderLayout(JBUI.scale(8), 0));
+        footer.add(selection, BorderLayout.WEST);
+        footer.add(row(clear, preview, export), BorderLayout.EAST);
+        add(footer, BorderLayout.SOUTH);
     }
 
-    private static JComponent scroll(JPanel content) {
-        var panel = new JPanel(new BorderLayout());
-        panel.add(content, BorderLayout.NORTH);
-        var scroll = new JBScrollPane(panel);
-        scroll.setPreferredSize(new Dimension(520, 210));
-        return scroll;
+    private static JComponent filterable(String prompt, Map<String, JComponent> rows) {
+        var search = new SearchTextField();
+        search.getTextEditor().getEmptyText().setText(prompt);
+        search.getTextEditor().getAccessibleContext().setAccessibleName(prompt);
+        var content = new JPanel(new GridBagLayout());
+        var constraints = new GridBagConstraints();
+        constraints.gridx = 0;
+        constraints.weightx = 1;
+        constraints.fill = GridBagConstraints.HORIZONTAL;
+        var topAligned = new JPanel(new BorderLayout());
+        topAligned.add(content, BorderLayout.NORTH);
+        var scroll = new JBScrollPane(topAligned);
+        scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        scroll.setPreferredSize(JBUI.size(520, 240));
+        Runnable filter = () -> {
+            String[] words = search.getText().strip().toLowerCase(Locale.ROOT).split("\\s+");
+            content.removeAll();
+            rows.forEach((keywords, row) -> {
+                String value = keywords.toLowerCase(Locale.ROOT);
+                if (java.util.Arrays.stream(words).allMatch(value::contains)) content.add(row, constraints);
+            });
+            if (content.getComponentCount() == 0) {
+                var empty = new JBLabel("No matches");
+                empty.setBorder(JBUI.Borders.empty(8));
+                content.add(empty, constraints);
+            }
+            scroll.getVerticalScrollBar().setValue(0);
+            content.revalidate();
+            content.repaint();
+        };
+        search.addDocumentListener(new DocumentAdapter() {
+            @Override protected void textChanged(DocumentEvent event) { filter.run(); }
+        });
+        filter.run();
+        var panel = new JPanel(new BorderLayout(0, JBUI.scale(4)));
+        panel.add(search, BorderLayout.NORTH);
+        panel.add(scroll, BorderLayout.CENTER);
+        return panel;
     }
 
     private static JPanel row(Component... components) {

@@ -8,7 +8,12 @@ const read = file => fs.readFileSync(path.join(root,'src/app/com/guicedee/websit
 // embedded template snapshot predates this correction in the IDE templates.
 const page = read('pages/AppBuilderPage/AppBuilderPage.ts')
     .replaceAll('import jakarta.inject.Named', 'import com.google.inject.name.Named')
-    .replaceAll('import jakarta.inject.Inject', 'import com.google.inject.Inject');
+    .replaceAll('import jakarta.inject.Inject', 'import com.google.inject.Inject')
+    // Supply the BOM's modular MongoDB driver for Gradle JVM builds as well as jlink.
+    .replace(
+        "if (this.runtimeTarget !== 'jlink') return deps;",
+        "if (this.runtimeTarget !== 'jlink' && !(this.app.useGradle() && name === 'MongoDB')) return deps;"
+    );
 const app = read('App/App.ts');
 function section(source, start, end) {
     const i = source.indexOf(start), j = source.indexOf(end, i);

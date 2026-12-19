@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.intellij.wizard;
 
 import com.intellij.testFramework.fixtures.LightJavaCodeInsightFixtureTestCase;
@@ -32,10 +33,7 @@ public class KotlinWizardGenerationTest extends LightJavaCodeInsightFixtureTestC
                     module.setCaching(true);
                     module.setCachingHazelcast(true);
                 }
-                Path root = Path.of("build/generated-kotlin/" + (gradle ? "gradle" : "maven")
-                                + (nativeImage ? "-native-sdk" : "-features"))
-                        .toAbsolutePath();
-                Files.createDirectories(root);
+                Path root = com.intellij.openapi.util.io.FileUtil.createTempDirectory("guiced-kotlin", null, true).toPath();
                 var method = GuicedEEProjectTemplateBuilder.class.getDeclaredMethod(
                         "createSingleModuleProject", java.io.File.class);
                 method.setAccessible(true);
@@ -72,9 +70,7 @@ public class KotlinWizardGenerationTest extends LightJavaCodeInsightFixtureTestC
                 var module = data.addModule("Application", "kotlin-app");
                 module.setWebReactive(true);
                 module.setWebReactiveRest(true);
-                Path root = Path.of("build/generated-kotlin/" + (gradle ? "gradle" : "maven") + (multi ? "-multi" : ""))
-                        .toAbsolutePath();
-                Files.createDirectories(root);
+                Path root = com.intellij.openapi.util.io.FileUtil.createTempDirectory("guiced-kotlin", null, true).toPath();
                 var method = GuicedEEProjectTemplateBuilder.class.getDeclaredMethod(
                         multi ? "createMultiModuleProject" : "createSingleModuleProject", java.io.File.class);
                 method.setAccessible(true);

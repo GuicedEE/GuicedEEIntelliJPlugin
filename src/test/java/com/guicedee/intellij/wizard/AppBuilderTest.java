@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.intellij.wizard;
 
 import org.junit.Test;
@@ -49,6 +50,25 @@ public class AppBuilderTest {
                 var entry = archive.getEntry("sample/" + file.getKey());
                 assertEquals(file.getValue(), new String(archive.getInputStream(entry).readAllBytes(),
                         java.nio.charset.StandardCharsets.UTF_8));
+            }
+        }
+    }
+
+    @Test public void gradleSnapshotArchiveIncludesRunnableWrapper() throws Exception {
+        for (boolean kotlin : new boolean[] {false, true}) {
+            var config = new AppBuilder.Options("org.example", "sample", "1.0", "org.example.demo",
+                    true, kotlin, true, "jvm", "none", false, false, false, false, List.of("REST Services", "MongoDB"));
+            var files = AppBuilder.generate(config);
+            assertTrue(files.get("build.gradle.kts").contains("com.guicedee:bom:2.8.0-SNAPSHOT"));
+            assertTrue(files.get("build.gradle.kts").contains("https://maven.guiced.net/snapshots/"));
+            assertTrue(files.get("build.gradle.kts").contains("com.guicedee.services:mongodb-driver-reactivestreams"));
+            var path = temp.newFolder().toPath().resolve("sample.zip");
+            AppBuilder.exportZip(path, config);
+            try (var archive = new java.util.zip.ZipFile(path.toFile())) {
+                for (String name : List.of("gradlew", "gradlew.bat", "gradle/wrapper/gradle-wrapper.properties",
+                        "gradle/wrapper/gradle-wrapper.jar")) {
+                    assertNotNull(archive.getEntry("sample/" + name));
+                }
             }
         }
     }

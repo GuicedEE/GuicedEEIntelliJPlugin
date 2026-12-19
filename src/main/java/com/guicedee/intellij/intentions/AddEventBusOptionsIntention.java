@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.intellij.intentions;
 
 /** Adds transport options independently of cluster activation. */

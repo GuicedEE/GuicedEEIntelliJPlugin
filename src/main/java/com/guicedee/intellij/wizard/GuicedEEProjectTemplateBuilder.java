@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.intellij.wizard;
 
 import com.intellij.ide.util.projectWizard.ModuleBuilder;
@@ -137,6 +138,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
 
             if (myWizardData.builderOptions != null) {
                 AppBuilder.write(baseDir.toPath(), AppBuilder.generate(myWizardData.builderOptions));
+                if (myWizardData.builderOptions.gradle()) GradleWrapper.write(baseDir.toPath());
             } else if (myWizardData.isMultiModuleProject()) {
                 // Create multi-module project
                 createMultiModuleProject(baseDir);
@@ -181,21 +183,14 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
 
                 // The first template lookup scans the installed plugins. Do it before
                 // New File needs a template inside its UI-thread write command.
-                com.intellij.openapi.application.ReadAction.nonBlocking(() -> {
-                    com.intellij.ide.fileTemplates.FileTemplateManager.getInstance(project).getJ2eeTemplate(
-                            com.guicedee.intellij.template.GuicedEEFileTemplateProvider.GUICE_MODULE_TEMPLATE);
-                }).expireWith(project).submit(com.intellij.util.concurrency.AppExecutorUtil.getAppExecutorService());
+                com.intellij.openapi.application.ReadAction.nonBlocking(() ->
+                        com.intellij.ide.fileTemplates.FileTemplateManager.getInstance(project).getJ2eeTemplate(
+                                com.guicedee.intellij.template.GuicedEEFileTemplateProvider.GUICE_MODULE_TEMPLATE))
+                        .expireWith(project).submit(com.intellij.util.concurrency.AppExecutorUtil.getAppExecutorService());
 
                 // Load the project as a Maven or Gradle project
                 if (myWizardData.isUseGradle()) {
-                    VirtualFile buildFile = baseVirtualDir.findChild("build.gradle.kts");
-                    if (buildFile != null) {
-                        System.out.println("[DEBUG_LOG] Found build.gradle.kts file: " + buildFile.getPath());
-                        // Gradle projects are auto-detected by IntelliJ when build.gradle.kts exists
-                    } else {
-                        System.out.println(
-                                "[DEBUG_LOG] No build.gradle.kts file found in: " + baseVirtualDir.getPath());
-                    }
+                    project.getService(GradleProjectSync.class).linkAfterStartup(project, baseVirtualDir);
                 } else {
                     VirtualFile pomFile = baseVirtualDir.findChild("pom.xml");
                     if (pomFile != null) {
@@ -225,10 +220,10 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                                             manager.addManagedFilesOrUnignoreNoUpdate(poms);
                                             settings.setMavenHomeType(home instanceof org.jetbrains.idea.maven.project.MavenWrapper
                                                     ? org.jetbrains.idea.maven.project.BundledMaven3.INSTANCE : home);
-                                            manager.forceUpdateProjects();
-                                        } else {
-                                            manager.addManagedFiles(poms);
+                                            // Registration initialized the manager. Adding the same POM is
+                                            // idempotent and schedules the normal import with the restored home.
                                         }
+                                        manager.addManagedFiles(poms);
                                     } catch (Exception e) {
                                         // Log the exception but don't rethrow it
                                         System.out.println(
@@ -273,7 +268,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (myWizardData.isUseGradle()) {
             createGradleBuildFile(baseDir, moduleData);
             createGradleSettingsFile(baseDir);
-            createGradleWrapperProperties(baseDir);
+            GradleWrapper.write(baseDir.toPath());
         } else {
             createPomXml(baseDir, moduleData);
         }
@@ -327,7 +322,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (myWizardData.isUseGradle()) {
             createGradleRootBuildFile(baseDir);
             createGradleMultiModuleSettingsFile(baseDir);
-            createGradleWrapperProperties(baseDir);
+            GradleWrapper.write(baseDir.toPath());
         } else {
             createParentPom(baseDir);
             if (myWizardData.isKotlin()) KotlinProjectSupport.writeMavenWrapper(baseDir.toPath());
@@ -3577,14 +3572,4 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         FileUtil.writeToFile(new File(moduleDir, "build.gradle.kts"), buildGradle);
     }
 
-    private void createGradleWrapperProperties(File baseDir) throws IOException {
-        File wrapperDir = new File(baseDir, "gradle/wrapper");
-        FileUtil.createDirectory(wrapperDir);
-        String props = "distributionBase=GRADLE_USER_HOME\n" + "distributionPath=wrapper/dists\n"
-                + "distributionUrl=https\\://services.gradle.org/distributions/gradle-9.4.1-bin.zip\n"
-                + "networkTimeout=10000\n"
-                + "zipStoreBase=GRADLE_USER_HOME\n"
-                + "zipStorePath=wrapper/dists\n";
-        FileUtil.writeToFile(new File(wrapperDir, "gradle-wrapper.properties"), props);
-    }
 }

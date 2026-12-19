@@ -1811,7 +1811,7 @@ var Builder = (function () {
     Builder.prototype.moduleDependencies = function (name) {
         var _a;
         var deps = __spreadArray([this.moduleMap[name]], __read(((_a = this.additionalDeps[name]) !== null && _a !== void 0 ? _a : [])), false);
-        if (this.runtimeTarget !== 'jlink')
+        if (this.runtimeTarget !== 'jlink' && !(this.app.useGradle() && name === 'MongoDB'))
             return deps;
         switch (name) {
             case 'htpasswd':
