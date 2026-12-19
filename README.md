@@ -119,7 +119,7 @@ inspections also check local request/session scopes on injected fields and const
 
 ## Browser WebAssembly on Guiced 2.7.0
 
-The wizard generates JVM applications with Maven or Gradle and offers jlink and native-image packaging. For the qualified browser workflow, open the pinned experiment as a Maven project using JDK 25 and Node 24.22.1. From its root run `./browser/build.sh`, then run `npm ci`, `npx playwright install chromium firefox` and `npm test` in `browser/`. Chrome for Testing 159.0.8154.6 and Firefox 159.0 load the Wasm GC module on Linux. The JVM owns inbound servers and database operations. [Fixture, supported components and reproduction commands](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md)
+The wizard generates JVM applications with Maven or Gradle and offers jlink and native-image packaging. For the core GuicedEE WebAssembly browser workflow, open the [WebAssembly repository](https://github.com/GuicedEE/WebAssembly) as a Maven project using JDK 25 and Node 24.22.1. From its root run `./browser/build.sh`, then run `npm ci`, `npx playwright install chromium firefox` and `npm test` in `browser/`. Chrome for Testing 159.0.8154.6 and Firefox 159.0 load the Wasm GC module on Linux. The JVM owns inbound servers and database operations. [Browser example and supported components](https://github.com/GuicedEE/WebAssembly/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md)
 
 ## Resolving Guiced 2.7.0
 
