@@ -1,7 +1,7 @@
 /**
  * RabbitMQ connection and exchange configuration.
  */
-@Verticle
+@Verticle("${CONNECTION_NAME}")
 @RabbitConnectionOptions(
     value = "${CONNECTION_NAME}",
     host = "${RABBIT_HOST}",
@@ -23,4 +23,3 @@ package ${PACKAGE_NAME};
 import com.guicedee.rabbit.RabbitConnectionOptions;
 import com.guicedee.rabbit.QueueExchange;
 import com.guicedee.vertx.spi.Verticle;
-

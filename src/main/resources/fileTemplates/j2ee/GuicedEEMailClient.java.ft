@@ -1,25 +1,19 @@
-#if (${PACKAGE_NAME} && ${PACKAGE_NAME} != "")package ${PACKAGE_NAME};#end
+package ${PACKAGE_NAME};
 
-import com.guicedee.guicedservlets.services.mailing.GuicedMail;
-import com.guicedee.guicedservlets.services.mailing.EmailMessage;
+import com.guicedee.mailclient.MailService;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import com.google.inject.name.Named;
+import io.vertx.core.Future;
+import io.vertx.ext.mail.MailResult;
 
-/**
- * A mail client service for sending emails.
- */
 @Singleton
 public class ${NAME} {
-
     @Inject
-    private GuicedMail mailClient;
+    @Named("default")
+    private MailService mailClient;
 
-    public void sendEmail(String to, String subject, String body) {
-        EmailMessage message = new EmailMessage()
-                .setTo(to)
-                .setSubject(subject)
-                .setBody(body);
-        mailClient.send(message);
+    public Future<MailResult> sendEmail(String to, String subject, String body) {
+        return mailClient.sendText(to, subject, body);
     }
 }
-

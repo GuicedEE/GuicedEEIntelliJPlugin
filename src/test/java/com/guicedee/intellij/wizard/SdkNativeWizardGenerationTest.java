@@ -6,6 +6,20 @@ import java.nio.file.Path;
 import javax.xml.parsers.DocumentBuilderFactory;
 
 public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTestCase {
+    public void testAppBuilderAndCustomWizardModes() throws Exception {
+        var data = new GuicedEEProjectWizardData();
+        var step = new GuicedEEProjectWizardStep(null, data);
+        var tabs = (javax.swing.JTabbedPane) step.getComponent();
+        assertTrue(step.validate());
+        step.updateDataModel();
+        assertEquals("my-service", data.builderOptions.artifactId());
+        assertTrue(data.builderOptions.snapshot());
+        assertTrue(AppBuilder.generate(data.builderOptions).containsKey("pom.xml"));
+        tabs.setSelectedIndex(1);
+        step.updateDataModel();
+        assertNull(data.builderOptions);
+    }
+
     public void testPackagingChoicesAreExclusiveAndSdkControlsPersist() throws Exception {
         var data = new GuicedEEProjectWizardData();
         var step = new GuicedEEProjectWizardStep(null, data);
@@ -79,13 +93,13 @@ public class SdkNativeWizardGenerationTest extends LightJavaCodeInsightFixtureTe
                 Path packageDir =
                         app.resolve("src/main/java").resolve(data.getGroupId().replace('.', '/'));
                 assertTrue(Files.exists(packageDir.resolve("WebApplication.java")));
-                assertTrue(rootBuild.contains("2.7.0"));
+                assertTrue(rootBuild.contains("2.8.0-SNAPSHOT"));
                 assertTrue(rootBuild.contains(
                         gradle
-                                ? "platform(\"com.guicedee:bom:2.7.0\")"
+                                ? "platform(\"com.guicedee:bom:2.8.0-SNAPSHOT\")"
                                 : "<groupId>com.guicedee</groupId>\n                <artifactId>bom</artifactId>"));
                 if (!gradle) {
-                    assertTrue(rootBuild.contains("<guiced.version>2.7.0</guiced.version>"));
+                    assertTrue(rootBuild.contains("<guiced.version>2.8.0-SNAPSHOT</guiced.version>"));
                     assertTrue(rootBuild.contains("<version>${guiced.version}</version>"));
                 }
                 int central = rootBuild.indexOf(gradle ? "mavenCentral()" : "<id>central</id>");

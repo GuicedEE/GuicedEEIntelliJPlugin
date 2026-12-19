@@ -19,9 +19,7 @@ public class ${NAME} extends MongoModule<${NAME}> {
                 .setName("${CONNECTION_NAME}")
                 .setHost(host)
                 .setPort(port)
-                .setDbName("${DATABASE_NAME}")
+                .setDatabaseName("${DATABASE_NAME}")
                 .setDefaultConnection(true);
     }
 }
-
-

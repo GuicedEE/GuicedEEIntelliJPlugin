@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.guicedee.intellij"
-version = "2.7.0"
+version = "2.8.0-SNAPSHOT"
 
 repositories {
   mavenCentral()
@@ -16,6 +16,7 @@ repositories {
 // Configure Gradle IntelliJ Plugin
 // Read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html
 dependencies {
+  implementation("org.mozilla:rhino:1.8.1")
   testImplementation("junit:junit:4.13.2")
 
   intellijPlatform {
@@ -49,6 +50,11 @@ intellijPlatform {
     }
 
     changeNotes = """
+      <h3>2.8.0-SNAPSHOT</h3>
+      <ul>
+        <li>Use Guiced snapshots by default in App Builder and custom projects.</li>
+        <li>Generate projects from website stacks and prefer Kotlin templates in Kotlin source roots.</li>
+      </ul>
       <h3>2.7.0</h3>
       <ul>
         <li>Document the verified Maven browser fixture, supported Linux browsers and JVM service boundary in the plugin guide.</li>

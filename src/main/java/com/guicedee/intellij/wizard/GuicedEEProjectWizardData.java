@@ -7,6 +7,7 @@ import java.util.List;
  * Data class to store Guiced project wizard settings.
  */
 public class GuicedEEProjectWizardData {
+    AppBuilder.Options builderOptions;
 
     /**
      * Data class to store module-specific settings.

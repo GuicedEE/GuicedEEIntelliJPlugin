@@ -167,7 +167,7 @@ final class KotlinProjectSupport {
                             .replaceFirst(
                                     "<dependencies>",
                                     "<dependencies>\n"
-                                            + "<dependency><groupId>com.guicedee</groupId><artifactId>kotlin</artifactId><version>2.7.0</version></dependency>\n"
+                                            + "<dependency><groupId>com.guicedee</groupId><artifactId>kotlin</artifactId><version>2.8.0-SNAPSHOT</version></dependency>\n"
                                             + "<dependency><groupId>org.mockito</groupId><artifactId>mockito-core</artifactId><version>5.24.0</version><scope>test</scope></dependency>\n"
                                             + "<dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>6.0.3</version><scope>test</scope></dependency>");
             String plugins = resource("/kotlin-starter/maven-plugins.xml.txt");
@@ -182,7 +182,7 @@ final class KotlinProjectSupport {
             else text = "plugins {\n" + plugin + "}\n" + text;
             text = text.replace(
                     "dependencies {",
-                    "dependencies {\n    implementation(\"com.guicedee:kotlin:2.7.0\")\n"
+                    "dependencies {\n    implementation(\"com.guicedee:kotlin:2.8.0-SNAPSHOT\")\n"
                             + "    testImplementation(\"org.junit.jupiter:junit-jupiter:6.0.3\")\n    testRuntimeOnly(\"org.junit.platform:junit-platform-launcher:6.0.3\")\n");
             Files.writeString(
                     gradle,

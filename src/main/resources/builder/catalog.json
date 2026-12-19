@@ -1,0 +1,287 @@
+{
+  "modules": [
+    "Firebase Admin",
+    "Commercetools SDK",
+    "REST Services",
+    "REST Client",
+    "WebSockets",
+    "OpenAPI",
+    "Swagger UI",
+    "Web Services (SOAP)",
+    "HTTP Proxy",
+    "gRPC",
+    "Persistence (Hibernate Reactive)",
+    "PostgreSQL",
+    "MySQL",
+    "Oracle",
+    "DB2",
+    "SQL Server",
+    "JDBC (generic)",
+    "MongoDB",
+    "Cassandra",
+    "Redis",
+    "RabbitMQ",
+    "Kafka",
+    "IBM MQ",
+    "GraphQL",
+    "Hazelcast",
+    "Vert.x clustering (Hazelcast)",
+    "EhCache",
+    "OAuth2 / OIDC",
+    "JWT",
+    "ABAC",
+    "OTP / TOTP / HOTP",
+    "Property File",
+    "LDAP",
+    "htpasswd",
+    "htdigest",
+    "Health",
+    "Config",
+    "Metrics",
+    "Telemetry",
+    "Fault Tolerance",
+    "Mail Client",
+    "Apache POI (XLS)",
+    "Apache POI OOXML (XLSX, DOCX, PPTX)",
+    "OpenPDF",
+    "Apache Commons CSV",
+    "JSON (org.json)",
+    "Okio",
+    "Zstandard compression",
+    "Apache Commons Collections",
+    "Apache Commons Math",
+    "jSerialComm",
+    "nrjavaserial",
+    "Azure Identity",
+    "CloudEvents",
+    "Cerial",
+    "Service Registry",
+    "Service Discovery",
+    "Consul",
+    "Consul Service Resolver",
+    "Runtime Autoconfigure",
+    "TestContainers"
+  ],
+  "stacks": [
+    {
+      "name": "Cloud Microservices",
+      "modules": [
+        "REST Services",
+        "OpenAPI",
+        "Swagger UI",
+        "REST Client",
+        "Service Registry",
+        "Runtime Autoconfigure",
+        "Health",
+        "Telemetry",
+        "Fault Tolerance"
+      ]
+    },
+    {
+      "name": "Modulith",
+      "modules": [
+        "REST Services",
+        "OpenAPI",
+        "Swagger UI",
+        "Persistence (Hibernate Reactive)",
+        "PostgreSQL",
+        "Health"
+      ]
+    },
+    {
+      "name": "Enterprise Service Bus (ESB)",
+      "modules": [
+        "REST Services",
+        "OpenAPI",
+        "Swagger UI",
+        "REST Client",
+        "Web Services (SOAP)",
+        "IBM MQ",
+        "Fault Tolerance",
+        "Telemetry"
+      ]
+    },
+    {
+      "name": "Event-Driven Worker",
+      "modules": [
+        "Kafka",
+        "CloudEvents",
+        "Health",
+        "Metrics",
+        "Telemetry"
+      ]
+    },
+    {
+      "name": "JWT REST API",
+      "modules": [
+        "REST Services",
+        "OpenAPI",
+        "Swagger UI",
+        "JWT",
+        "Health",
+        "Metrics"
+      ]
+    },
+    {
+      "name": "Live Dashboard",
+      "modules": [
+        "REST Services",
+        "OpenAPI",
+        "Swagger UI",
+        "WebSockets",
+        "Hazelcast",
+        "Health",
+        "Metrics"
+      ]
+    },
+    {
+      "name": "Serial Device Gateway",
+      "modules": [
+        "Cerial",
+        "jSerialComm",
+        "WebSockets",
+        "RabbitMQ",
+        "Health"
+      ]
+    },
+    {
+      "name": "Reporting Service",
+      "modules": [
+        "REST Services",
+        "OpenAPI",
+        "Swagger UI",
+        "Apache Commons CSV",
+        "Apache POI OOXML (XLSX, DOCX, PPTX)",
+        "OpenPDF",
+        "Mail Client"
+      ]
+    },
+    {
+      "name": "API Gateway",
+      "modules": [
+        "REST Services",
+        "OpenAPI",
+        "Swagger UI",
+        "REST Client",
+        "JWT",
+        "Fault Tolerance",
+        "Telemetry"
+      ]
+    },
+    {
+      "name": "Commerce API",
+      "modules": [
+        "REST Services",
+        "OpenAPI",
+        "Swagger UI",
+        "Commercetools SDK",
+        "OAuth2 / OIDC",
+        "Health",
+        "Telemetry"
+      ]
+    },
+    {
+      "name": "Notification Worker",
+      "modules": [
+        "RabbitMQ",
+        "Mail Client",
+        "Fault Tolerance",
+        "Health",
+        "Metrics"
+      ]
+    },
+    {
+      "name": "Clustered Messaging",
+      "modules": [
+        "Vert.x clustering (Hazelcast)",
+        "WebSockets",
+        "Kafka",
+        "Health",
+        "Telemetry"
+      ]
+    },
+    {
+      "name": "gRPC Service",
+      "modules": [
+        "gRPC",
+        "Service Discovery",
+        "Health",
+        "Telemetry"
+      ]
+    },
+    {
+      "name": "Audit Trail",
+      "modules": [
+        "Kafka",
+        "CloudEvents",
+        "Cassandra",
+        "Metrics"
+      ]
+    },
+    {
+      "name": "Mobile Backend",
+      "modules": [
+        "REST Services",
+        "OpenAPI",
+        "Swagger UI",
+        "Firebase Admin",
+        "MongoDB",
+        "JWT",
+        "Health"
+      ]
+    },
+    {
+      "name": "Inventory Sync",
+      "modules": [
+        "REST Client",
+        "RabbitMQ",
+        "Persistence (Hibernate Reactive)",
+        "MySQL",
+        "Fault Tolerance"
+      ]
+    },
+    {
+      "name": "Access Control API",
+      "modules": [
+        "REST Services",
+        "OpenAPI",
+        "Swagger UI",
+        "OAuth2 / OIDC",
+        "ABAC",
+        "LDAP"
+      ]
+    },
+    {
+      "name": "Live Chat",
+      "modules": [
+        "WebSockets",
+        "JWT",
+        "Redis",
+        "MongoDB",
+        "Metrics"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "azure",
+      "name": "Azure Container Apps"
+    },
+    {
+      "id": "gcp",
+      "name": "GCP Cloud Run"
+    },
+    {
+      "id": "aws",
+      "name": "AWS ECS on Fargate"
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase Hosting"
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes"
+    }
+  ]
+}

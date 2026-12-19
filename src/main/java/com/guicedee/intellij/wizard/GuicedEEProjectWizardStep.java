@@ -27,6 +27,8 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
     private final GuicedEEProjectWizardData myWizardData;
 
     private JPanel myMainPanel;
+    private final AppBuilderPanel builder = new AppBuilderPanel();
+    private final JTabbedPane modes = new JTabbedPane();
     private JBTextField myGroupIdField;
     private JBTextField myArtifactIdField;
     private JBTextField myVersionField;
@@ -358,12 +360,27 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
     @Override
     public JComponent getComponent() {
         System.out.println("[DEBUG_LOG] GuicedEEProjectWizardStep.getComponent() called");
-        return myMainPanel;
+        if (modes.getTabCount() == 0) {
+            modes.addTab("App Builder", builder);
+            modes.addTab("Custom / multi-module", new JBScrollPane(myMainPanel));
+        }
+        return modes;
     }
 
     @Override
     public void updateDataModel() {
         System.out.println("[DEBUG_LOG] GuicedEEProjectWizardStep.updateDataModel() called");
+        myWizardData.builderOptions = null;
+        if (modes.getSelectedIndex() == 0) {
+            var options = builder.options();
+            myWizardData.builderOptions = options;
+            myWizardData.setUseGradle(options.gradle());
+            myWizardData.setKotlin(options.kotlin());
+            myWizardData.setArtifactId(options.artifactId());
+            myWizardData.setGroupId(options.groupId());
+            myWizardData.setVersion(options.version());
+            return;
+        }
         // Required fields
         myWizardData.setGroupId(myGroupIdField.getText());
         myWizardData.setVersion(myVersionField.getText());
@@ -415,7 +432,15 @@ public class GuicedEEProjectWizardStep extends ModuleWizardStep {
     }
 
     @Override
-    public boolean validate() {
+    public boolean validate() throws ConfigurationException {
+        if (modes.getSelectedIndex() == 0) {
+            try {
+                builder.options().validate();
+                return super.validate();
+            } catch (IllegalArgumentException e) {
+                throw new ConfigurationException(e.getMessage());
+            }
+        }
         System.out.println("[DEBUG_LOG] GuicedEEProjectWizardStep.validate() called");
         try {
             boolean superValidate = super.validate();

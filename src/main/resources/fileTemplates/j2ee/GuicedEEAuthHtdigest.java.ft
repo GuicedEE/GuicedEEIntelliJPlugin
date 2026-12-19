@@ -1,6 +1,4 @@
 @com.guicedee.vertx.auth.htdigest.HtdigestAuthOptions(
-    htdigestFile = "${HTDIGEST_FILE}"
+    path = "${HTDIGEST_FILE}"
 )
 package ${PACKAGE_NAME};
-
-

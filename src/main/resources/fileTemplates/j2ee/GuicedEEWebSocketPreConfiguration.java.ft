@@ -8,6 +8,11 @@ import com.guicedee.client.services.websocket.IWebSocketPreConfiguration;
 public class ${NAME} implements IWebSocketPreConfiguration<${NAME}> {
 
     @Override
+    public boolean enabled() {
+        return true;
+    }
+
+    @Override
     public void configure() {
         // Add your WebSocket configuration logic here
     }

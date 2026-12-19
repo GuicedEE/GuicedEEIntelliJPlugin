@@ -1,8 +1,6 @@
 @com.guicedee.vertx.auth.ldap.LdapAuthOptions(
     url = "${LDAP_URL}",
-    baseDn = "${LDAP_BASE_DN}",
+    authenticationQuery = "uid={0},${LDAP_BASE_DN}",
     authenticationMechanism = "simple"
 )
 package ${PACKAGE_NAME};
-
-

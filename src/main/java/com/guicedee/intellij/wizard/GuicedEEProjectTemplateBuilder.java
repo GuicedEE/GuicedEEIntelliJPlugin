@@ -127,13 +127,17 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
     public void setupRootModel(@NotNull ModifiableRootModel rootModel) {
         System.out.println("[DEBUG_LOG] GuicedEEProjectTemplateBuilder.setupRootModel() called");
         Project project = rootModel.getProject();
+        if (getModuleJdk() == null) rootModel.inheritSdk();
+        else rootModel.setSdk(getModuleJdk());
         String contentEntryPath = FileUtil.toSystemIndependentName(getContentEntryPath());
         System.out.println("[DEBUG_LOG] contentEntryPath: " + contentEntryPath);
 
         try {
             File baseDir = new File(contentEntryPath);
 
-            if (myWizardData.isMultiModuleProject()) {
+            if (myWizardData.builderOptions != null) {
+                AppBuilder.write(baseDir.toPath(), AppBuilder.generate(myWizardData.builderOptions));
+            } else if (myWizardData.isMultiModuleProject()) {
                 // Create multi-module project
                 createMultiModuleProject(baseDir);
             } else {
@@ -163,19 +167,24 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
 
                         VirtualFile resourcesDir = mainDir.findChild("resources");
                         if (resourcesDir != null) {
-                            contentEntry.addSourceFolder(resourcesDir, true);
+                            contentEntry.addSourceFolder(resourcesDir, org.jetbrains.jps.model.java.JavaResourceRootType.RESOURCE);
                         }
                     }
-                    if (myWizardData.isKotlin()) {
-                        VirtualFile testDir = srcDir.findChild("test");
-                        if (testDir != null) {
-                            for (String language : new String[] {"java", "kotlin"}) {
-                                VirtualFile testSource = testDir.findChild(language);
-                                if (testSource != null) contentEntry.addSourceFolder(testSource, true);
-                            }
+                    VirtualFile testDir = srcDir.findChild("test");
+                    if (testDir != null) {
+                        for (String language : new String[] {"java", "kotlin"}) {
+                            VirtualFile testSource = testDir.findChild(language);
+                            if (testSource != null) contentEntry.addSourceFolder(testSource, true);
                         }
                     }
                 }
+
+                // The first template lookup scans the installed plugins. Do it before
+                // New File needs a template inside its UI-thread write command.
+                com.intellij.openapi.application.ReadAction.nonBlocking(() -> {
+                    com.intellij.ide.fileTemplates.FileTemplateManager.getInstance(project).getJ2eeTemplate(
+                            com.guicedee.intellij.template.GuicedEEFileTemplateProvider.GUICE_MODULE_TEMPLATE);
+                }).expireWith(project).submit(com.intellij.util.concurrency.AppExecutorUtil.getAppExecutorService());
 
                 // Load the project as a Maven or Gradle project
                 if (myWizardData.isUseGradle()) {
@@ -191,6 +200,13 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                     VirtualFile pomFile = baseVirtualDir.findChild("pom.xml");
                     if (pomFile != null) {
                         System.out.println("[DEBUG_LOG] Found pom.xml file: " + pomFile.getPath());
+                        boolean wrapperOn252 = com.intellij.openapi.application.ApplicationInfo.getInstance()
+                                .getBuild().getBaselineVersion() == 252 && baseVirtualDir.findChild("mvnw") != null;
+                        if (wrapperOn252 && myWizardData.isKotlin() && !project.isDefault()) {
+                            // The bundled Kotlin JPS compiler on 252 cannot build Kotlin 2.4.21.
+                            org.jetbrains.idea.maven.execution.MavenRunner.getInstance(project)
+                                    .getSettings().setDelegateBuildToMaven(true);
+                        }
                         // Schedule Maven project loading in a background task to avoid blocking the EDT
                         final VirtualFile finalPomFile = pomFile;
                         ApplicationManager.getApplication().executeOnPooledThread(() -> {
@@ -198,11 +214,21 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                                 // Check if project is disposed before accessing it
                                 if (!project.isDisposed()) {
                                     try {
-                                        MavenProjectsManager mavenProjectsManager =
-                                                MavenProjectsManager.getInstance(project);
-                                        mavenProjectsManager.addManagedFiles(Collections.singletonList(finalPomFile));
-                                        // Don't call scheduleImportAndResolve() here, let the user manually import if
-                                        // needed
+                                        var manager = MavenProjectsManager.getInstance(project);
+                                        var poms = Collections.singletonList(finalPomFile);
+                                        if (wrapperOn252) {
+                                            // IDEA 252 selects the wrapper while registering the first POM.
+                                            // Its Maven 4 importer reads a closed terminal with rc-7. Restore
+                                            // the configured importer before resolving, keeping mvnw for CLI builds.
+                                            var settings = manager.getGeneralSettings();
+                                            var home = settings.getMavenHomeType();
+                                            manager.addManagedFilesOrUnignoreNoUpdate(poms);
+                                            settings.setMavenHomeType(home instanceof org.jetbrains.idea.maven.project.MavenWrapper
+                                                    ? org.jetbrains.idea.maven.project.BundledMaven3.INSTANCE : home);
+                                            manager.forceUpdateProjects();
+                                        } else {
+                                            manager.addManagedFiles(poms);
+                                        }
                                     } catch (Exception e) {
                                         // Log the exception but don't rethrow it
                                         System.out.println(
@@ -764,7 +790,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin()) dependencies.append(sdkDependency("firebase-admin"));
         if (moduleData.isCloud() && moduleData.isCommercetools()) dependencies.append(sdkDependency("commercetools"));
         if (myWizardData.isNativeImagePackaging()) dependencies.append("""
-                    <dependency><groupId>com.guicedee</groupId><artifactId>native-image</artifactId><version>2.7.0</version></dependency>
+                    <dependency><groupId>com.guicedee</groupId><artifactId>native-image</artifactId><version>2.8.0-SNAPSHOT</version></dependency>
                     <dependency><groupId>org.graalvm.sdk</groupId><artifactId>nativeimage</artifactId><version>25.0.4.1</version><scope>provided</scope></dependency>
                 """);
         variables.put("DEPENDENCIES", dependencies.toString());
@@ -933,7 +959,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         }
 
         if (moduleData.isAuthLdap()) {
-            annotations.append("@LdapAuthOptions\n");
+            annotations.append("@LdapAuthOptions(url = \"ldap://localhost:389\", authenticationQuery = \"uid={0},dc=example,dc=com\")\n");
             imports.append("import com.guicedee.vertx.auth.ldap.LdapAuthOptions;\n");
         }
 
@@ -2133,7 +2159,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                 + "    <properties>\n"
                 + "        <maven.compiler.release>25</maven.compiler.release>\n"
                 + "        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n"
-                + "        <guiced.version>2.7.0</guiced.version>\n"
+                + "        <guiced.version>2.8.0-SNAPSHOT</guiced.version>\n"
                 + "    </properties>\n"
                 + "\n"
                 + ReleaseRepositories.MAVEN
@@ -2890,7 +2916,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isCloud() && moduleData.isFirebaseAdmin()) dependencies.append(sdkDependency("firebase-admin"));
         if (moduleData.isCloud() && moduleData.isCommercetools()) dependencies.append(sdkDependency("commercetools"));
         if (myWizardData.isNativeImagePackaging()) dependencies.append("""
-                    <dependency><groupId>com.guicedee</groupId><artifactId>native-image</artifactId><version>2.7.0</version></dependency>
+                    <dependency><groupId>com.guicedee</groupId><artifactId>native-image</artifactId><version>2.8.0-SNAPSHOT</version></dependency>
                     <dependency><groupId>org.graalvm.sdk</groupId><artifactId>nativeimage</artifactId><version>25.0.4.1</version><scope>provided</scope></dependency>
                 """);
         variables.put("DEPENDENCIES", dependencies.toString());
@@ -3082,7 +3108,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                 + "    <properties>\n"
                 + "        <maven.compiler.release>25</maven.compiler.release>\n"
                 + "        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n"
-                + "        <guiced.version>2.7.0</guiced.version>\n"
+                + "        <guiced.version>2.8.0-SNAPSHOT</guiced.version>\n"
                 + "    </properties>\n"
                 + "\n"
                 + modules.toString()
@@ -3360,7 +3386,7 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
         if (moduleData.isCloud() && moduleData.isCommercetools())
             deps.append("    implementation(\"com.guicedee.services:commercetools\")\n");
         if (myWizardData.isNativeImagePackaging()) {
-            deps.append("    implementation(\"com.guicedee:native-image:2.7.0\")\n");
+            deps.append("    implementation(\"com.guicedee:native-image:2.8.0-SNAPSHOT\")\n");
             deps.append("    compileOnly(\"org.graalvm.sdk:nativeimage:25.0.4.1\")\n");
         }
         deps.append("    implementation(\"com.guicedee:inject\")\n");
@@ -3478,8 +3504,8 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                 + ReleaseRepositories.GRADLE.indent(4)
                 + "}\n\n"
                 + "dependencies {\n"
-                + "    implementation(platform(\"com.guicedee:bom:2.7.0\"))\n"
-                + "    implementation(platform(\"com.guicedee:tests-bom:2.7.0\"))\n"
+                + "    implementation(platform(\"com.guicedee:bom:2.8.0-SNAPSHOT\"))\n"
+                + "    implementation(platform(\"com.guicedee:tests-bom:2.8.0-SNAPSHOT\"))\n"
                 + deps
                 + "}\n\n"
                 + "tasks.withType<JavaCompile> {\n"
@@ -3515,8 +3541,8 @@ public class GuicedEEProjectTemplateBuilder extends ModuleBuilder {
                 + ReleaseRepositories.GRADLE.indent(8)
                 + "    }\n\n"
                 + "    dependencies {\n"
-                + "        \"implementation\"(platform(\"com.guicedee:bom:2.7.0\"))\n"
-                + "        \"implementation\"(platform(\"com.guicedee:tests-bom:2.7.0\"))\n"
+                + "        \"implementation\"(platform(\"com.guicedee:bom:2.8.0-SNAPSHOT\"))\n"
+                + "        \"implementation\"(platform(\"com.guicedee:tests-bom:2.8.0-SNAPSHOT\"))\n"
                 + "    }\n\n"
                 + "    tasks.withType<JavaCompile> {\n"
                 + "        options.encoding = \"UTF-8\"\n"

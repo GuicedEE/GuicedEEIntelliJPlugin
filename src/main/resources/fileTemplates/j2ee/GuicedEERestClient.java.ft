@@ -6,7 +6,7 @@ import com.guicedee.rest.client.annotations.Endpoint;
 import com.guicedee.rest.client.annotations.EndpointOptions;
 import com.guicedee.rest.client.RestClient;
 import io.smallrye.mutiny.Uni;
-import jakarta.inject.Named;
+import com.google.inject.name.Named;
 
 /**
  * A REST client service that makes outbound HTTP calls using @Endpoint declarations.

@@ -1,6 +1,4 @@
 @com.guicedee.vertx.auth.abac.AbacOptions(
-    policyPath = "${ABAC_POLICY_PATH}"
+    policyFiles = "${ABAC_POLICY_PATH}"
 )
 package ${PACKAGE_NAME};
-
-

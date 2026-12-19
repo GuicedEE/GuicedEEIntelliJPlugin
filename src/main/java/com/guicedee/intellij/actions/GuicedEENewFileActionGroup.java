@@ -386,6 +386,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 if (text.contains("requires")
                         && (text.contains("com.guicedee.client")
                                 || text.contains("com.guicedee.vertx")
+                                || text.contains("com.guicedee.guicedinjection")
                                 || text.contains("com.guicedee.inject"))) {
                     return true;
                 }
@@ -394,7 +395,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
 
         // If no module-info.java files with Guiced dependencies, check for class existence
         JavaPsiFacade javaPsiFacade = JavaPsiFacade.getInstance(project);
-        GlobalSearchScope scope = GlobalSearchScope.projectScope(project);
+        GlobalSearchScope scope = GlobalSearchScope.allScope(project);
 
         // Check for GuiceContext or IGuiceContext
         boolean hasGuiceContext = javaPsiFacade.findClass("com.guicedee.guicedinjection.GuiceContext", scope) != null
@@ -602,7 +603,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
     /**
      * Action for creating a new Guiced file from a template.
      */
-    private static class CreateGuicedEEFileAction extends CreateFileFromTemplateAction {
+    static class CreateGuicedEEFileAction extends CreateFileFromTemplateAction {
         private final String templateName;
         private boolean isProjectStructureAction = false;
 
@@ -629,14 +630,15 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         @Override
         protected void buildDialog(
                 Project project, PsiDirectory directory, CreateFileFromTemplateDialog.Builder builder) {
-            builder.setTitle("Create New " + getActionName())
-                    .addKind(getActionName() + " (Java)", GUICEDEE_ICON, templateName);
-            if (getClass()
-                            .getClassLoader()
-                            .getResource("fileTemplates/j2ee/" + templateName.replace(".java", ".kt") + ".ft")
-                    != null) {
-                builder.addKind(getActionName() + " (Kotlin)", GUICEDEE_ICON, templateName.replace(".java", ".kt"));
-            }
+            builder.setTitle("Create New " + getActionName());
+            String kotlinTemplate = templateName.replace(".java", ".kt");
+            boolean hasKotlin = getClass().getClassLoader()
+                    .getResource("fileTemplates/j2ee/" + kotlinTemplate + ".ft") != null;
+            VirtualFile root = findSourceRoot(directory.getVirtualFile());
+            boolean kotlinFirst = hasKotlin && root != null && "kotlin".equals(root.getName());
+            if (kotlinFirst) builder.addKind(getActionName() + " (Kotlin)", GUICEDEE_ICON, kotlinTemplate);
+            builder.addKind(getActionName() + " (Java)", GUICEDEE_ICON, templateName);
+            if (hasKotlin && !kotlinFirst) builder.addKind(getActionName() + " (Kotlin)", GUICEDEE_ICON, kotlinTemplate);
 
             // For REST Service, show options dialog before the name dialog
             if (templateName.equals(GuicedEEFileTemplateProvider.REST_SERVICE_TEMPLATE)) {
@@ -673,6 +675,25 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 FileTemplateManager fileTemplateManager = FileTemplateManager.getInstance(dir.getProject());
                 Properties defaultProperties = fileTemplateManager.getDefaultProperties();
                 defaultProperties.setProperty("PACKAGE_NAME", packageName);
+
+                for (String[] field : new String[][]{
+                        {"DATABASE_NAME", "application"}, {"KEYSPACE", "application"}, {"MAX_POOL_SIZE", "8"},
+                        {"GRPC_NAME", "default"}, {"GRPC_HOST", "localhost"}, {"GRPC_PORT", "9090"},
+                        {"PROXY_NAME", "default"}, {"PROXY_PORT", "8080"}, {"ORIGIN_HOST", "localhost"},
+                        {"ORIGIN_PORT", "8081"}, {"REDIS_DATABASE", "0"}, {"REDIS_NAME", "default"},
+                        {"REDIS_HOST", "localhost"}, {"REDIS_PORT", "6379"}, {"TOPIC_NAME", "example-topic"},
+                        {"CONNECTION_NAME", "connection-1"}, {"QUEUE_NAME", "example-queue"}}) {
+                    defaultProperties.putIfAbsent(field[0], field[1]);
+                }
+                VirtualFile root = findSourceRoot(dir.getVirtualFile());
+                if (root != null) {
+                    var descriptor = root.getParent().findFileByRelativePath("java/module-info.java");
+                    if (descriptor != null && PsiManager.getInstance(dir.getProject()).findFile(descriptor)
+                            instanceof PsiJavaFile java && java.getModuleDeclaration() != null) {
+                        defaultProperties.setProperty("MODULE_NAME", java.getModuleDeclaration().getName());
+                    }
+                }
+                defaultProperties.putIfAbsent("MODULE_NAME", packageName);
 
                 // REST service options — use values captured in buildDialog
                 String actualRestTemplateName = templateName;
@@ -757,7 +778,6 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                     defaultProperties.setProperty("OAUTH2_CLIENT_ID", "${OAUTH2_CLIENT_ID}");
                     defaultProperties.setProperty("OAUTH2_CLIENT_SECRET", "${OAUTH2_CLIENT_SECRET}");
                     defaultProperties.setProperty("OAUTH2_SITE", "https://accounts.google.com");
-                    defaultProperties.setProperty("OAUTH2_DISCOVERY_URL", "${OAUTH2_DISCOVERY_URL}");
                 }
                 if (templateName.equals(GuicedEEFileTemplateProvider.AUTH_JWT_TEMPLATE)) {
                     defaultProperties.setProperty("JWT_KEYSTORE_PATH", "keystore.jceks");
@@ -766,9 +786,6 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 }
                 if (templateName.equals(GuicedEEFileTemplateProvider.AUTH_ABAC_TEMPLATE)) {
                     defaultProperties.setProperty("ABAC_POLICY_PATH", "policies/policy.json");
-                }
-                if (templateName.equals(GuicedEEFileTemplateProvider.AUTH_OTP_TEMPLATE)) {
-                    defaultProperties.setProperty("OTP_ISSUER", "MyApp");
                 }
                 if (templateName.equals(GuicedEEFileTemplateProvider.AUTH_PROPERTY_FILE_TEMPLATE)) {
                     defaultProperties.setProperty("PROPERTY_FILE_PATH", "auth.properties");
@@ -849,10 +866,11 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 // Create the file with the default properties
                 PsiFile file;
                 try {
-                    file = super.createFile(
-                            name,
-                            kotlin ? actualRestTemplateName.replace(".java", ".kt") : actualRestTemplateName,
-                            dir);
+                    String selected = kotlin ? actualRestTemplateName.replace(".java", ".kt") : actualRestTemplateName;
+                    FileTemplate template = fileTemplateManager.getJ2eeTemplate(selected);
+                    defaultProperties.setProperty("NAME", name);
+                    PsiElement created = FileTemplateUtil.createFromTemplate(template, name, defaultProperties, dir);
+                    file = created == null ? null : created.getContainingFile();
                     if (file == null) {
                         Messages.showErrorDialog(
                                 dir.getProject(),
@@ -906,6 +924,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
 
                         Properties properties = new Properties(defaultProperties);
                         String serviceImplName = name + "Service";
+                        properties.setProperty("NAME", serviceImplName);
                         properties.setProperty("SERVICE_NAME", serviceImplName);
                         properties.setProperty("REST_SERVICE_NAME", name);
 
@@ -945,6 +964,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                                         : GuicedEEFileTemplateProvider.SOAP_SERVICE_IMPL_TEMPLATE);
                         if (implTemplate != null) {
                             Properties implProps = new Properties(defaultProperties);
+                            implProps.setProperty("NAME", implName);
                             implProps.setProperty("INTERFACE_NAME", name);
                             FileTemplateUtil.createFromTemplate(implTemplate, implName, implProps, dir);
                         }
@@ -981,7 +1001,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                         driverGroupId = "io.vertx";
                         driverArtifactId = "vertx-pg-client";
                     }
-                    ensureDriverDependency(dir.getProject(), driverGroupId, driverArtifactId, dir);
+                    ensureBuildDependency(dir.getProject(), driverGroupId, driverArtifactId, dir);
                 }
 
                 return file;
@@ -1091,6 +1111,17 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             templateToInterface.put(
                     GuicedEEFileTemplateProvider.GRAPHQL_DATALOADER_PROVIDER_TEMPLATE,
                     "com.guicedee.vertx.graphql.services.IGraphQLDataLoaderProvider");
+
+            for (var module : java.util.List.of(GuicedEEFileTemplateProvider.MONGODB_MODULE_TEMPLATE,
+                    GuicedEEFileTemplateProvider.CASSANDRA_MODULE_TEMPLATE, GuicedEEFileTemplateProvider.REDIS_MODULE_TEMPLATE)) {
+                templateToInterface.put(module, "com.guicedee.client.services.lifecycle.IGuiceModule");
+            }
+            templateToInterface.put(GuicedEEFileTemplateProvider.RUNTIME_ENVIRONMENT_PROVIDER_TEMPLATE,
+                    "com.guicedee.runtime.autoconfigure.RuntimeEnvironmentProvider");
+            templateToInterface.put(GuicedEEFileTemplateProvider.SERVICE_REGISTRY_PROVIDER_TEMPLATE,
+                    "com.guicedee.service.registry.IServiceRegistryProvider");
+            templateToInterface.put(GuicedEEFileTemplateProvider.SERVICE_STATUS_CHANGE_LISTENER_TEMPLATE,
+                    "com.guicedee.service.registry.IServiceStatusChangeListener");
 
             // Check if this template corresponds to a service interface
             String interfaceName = templateToInterface.get(templateName);
@@ -1217,114 +1248,33 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             return resourcesDir;
         }
 
-        /**
-         * Updates module-info.java with provides entry.
-         * Finds the correct module-info.java in the same source root as where the file was created.
-         */
+        private com.intellij.openapi.editor.Document moduleDocument(PsiDirectory dir) {
+            var root = findSourceRoot(dir.getVirtualFile());
+            if (root == null || !"main".equals(root.getParent().getName())) return null;
+            var file = root.getParent().findFileByRelativePath("java/module-info.java");
+            return file == null ? null : com.intellij.openapi.fileEditor.FileDocumentManager.getInstance().getDocument(file);
+        }
+
         private void updateModuleInfoFile(
                 Project project, String interfaceName, String fullClassName, PsiDirectory dir) {
-            try {
-                // Find module-info.java files
-                PsiManager psiManager = PsiManager.getInstance(project);
-                Collection<VirtualFile> moduleInfoVFiles = FilenameIndex.getVirtualFilesByName(
-                        "module-info.java", GlobalSearchScope.projectScope(project));
-
-                if (moduleInfoVFiles.isEmpty()) {
-                    return; // No module-info.java found
+            var doc = moduleDocument(dir);
+            if (doc == null) return;
+            WriteCommandAction.runWriteCommandAction(project, () -> {
+                String source = doc.getText();
+                var provides = java.util.regex.Pattern.compile("(?m)^\\h*provides\\s+"
+                        + java.util.regex.Pattern.quote(interfaceName) + "\\s+with\\s+([^;]+);").matcher(source);
+                if (provides.find()) {
+                    for (String provider : provides.group(1).split(",")) {
+                        if (provider.trim().equals(fullClassName)) return;
+                    }
+                    doc.insertString(provides.end(1), ",\n        " + fullClassName);
+                } else {
+                    int end = source.lastIndexOf('}');
+                    if (end < 0) return;
+                    doc.insertString(end, "\n    provides " + interfaceName + " with " + fullClassName + ";\n");
                 }
-
-                // Find the source root for the directory where the file was created
-                VirtualFile dirFile = dir.getVirtualFile();
-                VirtualFile sourceRoot = findSourceRoot(dirFile);
-
-                for (VirtualFile vf : moduleInfoVFiles) {
-                    PsiFile moduleInfoFile = psiManager.findFile(vf);
-                    if (!(moduleInfoFile instanceof PsiJavaFile)) {
-                        continue;
-                    }
-
-                    // Skip test module-info.java files
-                    String path = moduleInfoFile.getVirtualFile().getPath();
-                    if (path.contains("/test/") || path.contains("\\test\\")) {
-                        continue;
-                    }
-
-                    // If we found a source root, only update module-info.java in the same source tree
-                    if (sourceRoot != null) {
-                        VirtualFile moduleInfoRoot = findSourceRoot(moduleInfoFile.getVirtualFile());
-                        if (moduleInfoRoot != null && !sourceRoot.equals(moduleInfoRoot)) {
-                            // Check if they share the same parent (same module in a multi-module project)
-                            VirtualFile dirMainDir = sourceRoot.getParent(); // src/main
-                            VirtualFile moduleMainDir = moduleInfoRoot.getParent();
-                            if (dirMainDir == null || !dirMainDir.equals(moduleMainDir)) {
-                                continue; // Different module
-                            }
-                        }
-                    }
-
-                    PsiJavaFile javaFile = (PsiJavaFile) moduleInfoFile;
-                    String fileText = javaFile.getText();
-
-                    // Check if the implementation is already registered
-                    String providesStatement = "provides " + interfaceName + " with " + fullClassName;
-                    if (fileText.contains(providesStatement)) {
-                        continue; // Already has the exact provides statement
-                    }
-
-                    // Check if there's already a provides statement for this interface
-                    String providesPrefix = "provides " + interfaceName + " with ";
-                    int providesIndex = fileText.indexOf(providesPrefix);
-
-                    if (providesIndex != -1) {
-                        // Find the end of the existing provides statement
-                        int semicolonIndex = fileText.indexOf(";", providesIndex);
-                        if (semicolonIndex != -1) {
-                            // Extract the existing implementations
-                            String existingImplementations =
-                                    fileText.substring(providesIndex + providesPrefix.length(), semicolonIndex);
-
-                            // Append the new implementation
-                            String newImplementations = existingImplementations.trim() + ",\n\t\t\t" + fullClassName;
-
-                            // Replace the existing provides statement with the updated one
-                            String newFileText = fileText.substring(0, providesIndex)
-                                    + providesPrefix
-                                    + newImplementations
-                                    + fileText.substring(semicolonIndex);
-
-                            // Update the file
-                            WriteCommandAction.runWriteCommandAction(project, () -> {
-                                javaFile.getViewProvider().getDocument().setText(newFileText);
-                            });
-
-                            return; // Done updating
-                        }
-                    }
-
-                    // If we get here, there's no existing provides statement for this interface
-                    // Find the closing brace of the module declaration
-                    int closingBraceIndex = fileText.lastIndexOf("}");
-                    if (closingBraceIndex == -1) {
-                        continue; // Invalid module-info.java
-                    }
-
-                    // Insert the provides statement before the closing brace
-                    String newFileText = fileText.substring(0, closingBraceIndex) + "\tprovides " + interfaceName
-                            + " with " + fullClassName + ";\n" + fileText.substring(closingBraceIndex);
-
-                    // Update the file
-                    WriteCommandAction.runWriteCommandAction(project, () -> {
-                        javaFile.getViewProvider().getDocument().setText(newFileText);
-                    });
-
-                    return; // Only update the first matching module-info.java
-                }
-            } catch (Exception e) {
-                Messages.showErrorDialog(
-                        project,
-                        "Error updating module-info.java: " + e.getMessage(),
-                        "Error Creating Service Registration");
-            }
+                com.intellij.psi.PsiDocumentManager.getInstance(project).commitDocument(doc);
+            });
         }
 
         /**
@@ -1345,7 +1295,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
         }
 
         /**
-         * Ensures required Maven dependencies are present in the pom.xml for the given template.
+         * Ensures required build dependencies are present for the given template.
          * If a dependency is missing, it is added automatically.
          * Also adds the corresponding requires statement to module-info.java.
          */
@@ -1368,6 +1318,11 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             // Persistence / Database: com.guicedee:persistence -> requires com.guicedee.persistence
             String[][] persistDeps = {{"com.guicedee", "persistence", "com.guicedee.persistence"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.PERSISTENCE_MODULE_TEMPLATE, persistDeps);
+
+            templateToDependencies.put(GuicedEEFileTemplateProvider.MONGODB_MODULE_TEMPLATE, new String[][]{
+                    persistDeps[0], {"io.vertx", "vertx-mongo-client", "io.vertx.mongo.client"}});
+            templateToDependencies.put(GuicedEEFileTemplateProvider.CASSANDRA_MODULE_TEMPLATE, new String[][]{
+                    persistDeps[0], {"com.guicedee.services", "vertx-cassandra", "io.vertx.cassandra.client"}});
 
             // RabbitMQ: com.guicedee:rabbitmq -> requires com.guicedee.rabbit
             String[][] rabbitDeps = {{"com.guicedee", "rabbitmq", "com.guicedee.rabbit"}};
@@ -1418,11 +1373,15 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             templateToDependencies.put(GuicedEEFileTemplateProvider.SOAP_SERVICE_IMPL_TEMPLATE, soapDeps);
 
             // HTTP Proxy: com.guicedee:vertx + io.vertx:vertx-http-proxy
-            String[][] proxyDeps = {{"io.vertx", "vertx-http-proxy", "io.vertx.httpproxy"}};
+            String[] vertx = {"com.guicedee", "vertx", "com.guicedee.vertx"};
+            templateToDependencies.put(GuicedEEFileTemplateProvider.VERTX_STARTUP_TEMPLATE, new String[][]{vertx});
+            templateToDependencies.put(GuicedEEFileTemplateProvider.VERTX_CONFIGURATOR_TEMPLATE, new String[][]{vertx});
+            String[][] proxyDeps = {vertx, {"io.vertx", "vertx-http-proxy", "io.vertx.httpproxy"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.HTTP_PROXY_MODULE_TEMPLATE, proxyDeps);
 
             // gRPC: io.vertx:vertx-grpc-server + io.vertx:vertx-grpc-client
             String[][] grpcDeps = {
+                vertx, {"io.vertx", "vertx-codegen-api", "io.vertx.codegen.api"},
                 {"io.vertx", "vertx-grpc-server", "io.vertx.grpc.server"},
                 {"io.vertx", "vertx-grpc-client", "io.vertx.grpc.client"}
             };
@@ -1434,7 +1393,7 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
             templateToDependencies.put(GuicedEEFileTemplateProvider.GRAPHQL_DATALOADER_PROVIDER_TEMPLATE, graphqlDeps);
 
             // Redis: io.vertx:vertx-redis-client
-            String[][] redisDeps = {{"io.vertx", "vertx-redis-client", "io.vertx.redis.client"}};
+            String[][] redisDeps = {vertx, {"io.vertx", "vertx-redis-client", "io.vertx.redis.client"}};
             templateToDependencies.put(GuicedEEFileTemplateProvider.REDIS_MODULE_TEMPLATE, redisDeps);
 
             // Cloud: Service Registry
@@ -1488,208 +1447,76 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
                 return; // No special dependency needed (core inject/vertx already present)
             }
 
-            // Find the pom.xml for the module where the file was created
-            VirtualFile pomFile = findPomXml(dir);
-            if (pomFile == null) {
-                return;
+            if (templateName.startsWith("GuicedEEAuth") && !templateName.endsWith("Provider.java")) {
+                ensureBuildDependency(project, vertx[0], vertx[1], dir);
+                addRequiresToModuleInfo(project, vertx[2], dir);
             }
-
-            try {
-                String pomContent = new String(pomFile.contentsToByteArray());
-
-                java.util.List<String[]> missingDeps = new java.util.ArrayList<>();
-                for (String[] dep : deps) {
-                    String artifactId = dep[1];
-                    // Check if the dependency already exists in the pom
-                    if (!pomContent.contains("<artifactId>" + artifactId + "</artifactId>")) {
-                        missingDeps.add(dep);
-                    }
-                }
-
-                if (missingDeps.isEmpty()) {
-                    return; // All dependencies present
-                }
-
-                // Build the dependency XML to insert
-                StringBuilder depXml = new StringBuilder();
-                for (String[] dep : missingDeps) {
-                    depXml.append("\n        <dependency>\n");
-                    depXml.append("            <groupId>").append(dep[0]).append("</groupId>\n");
-                    depXml.append("            <artifactId>").append(dep[1]).append("</artifactId>\n");
-                    depXml.append("        </dependency>");
-                }
-
-                // Find the insertion point: before </dependencies>
-                String insertionMarker = "</dependencies>";
-                int insertionIndex = pomContent.lastIndexOf(insertionMarker);
-                if (insertionIndex == -1) {
-                    return; // No dependencies section found
-                }
-
-                String newPomContent = pomContent.substring(0, insertionIndex)
-                        + depXml
-                        + "\n    " + pomContent.substring(insertionIndex);
-
-                // Write the updated pom.xml
-                final String finalContent = newPomContent;
-                WriteCommandAction.runWriteCommandAction(project, () -> {
-                    try {
-                        pomFile.setBinaryContent(finalContent.getBytes());
-                    } catch (IOException e) {
-                        // Silently fail - dependency can be added manually
-                    }
-                });
-
-                // Also add requires statements to module-info.java for each missing dependency
-                for (String[] dep : missingDeps) {
-                    if (dep.length >= 3 && dep[2] != null) {
-                        addRequiresToModuleInfo(project, dep[2], dir);
-                    }
-                }
-            } catch (IOException e) {
-                // Silently fail - dependency can be added manually
+            for (String[] dep : deps) {
+                ensureBuildDependency(project, dep[0], dep[1], dir);
+                if (dep[2] != null) addRequiresToModuleInfo(project, dep[2], dir);
             }
         }
 
-        /**
-         * Adds a "requires transitive" statement to the module-info.java if not already present.
-         */
         private void addRequiresToModuleInfo(Project project, String moduleName, PsiDirectory dir) {
-            try {
-                PsiManager psiManager = PsiManager.getInstance(project);
-                Collection<VirtualFile> moduleInfoVFiles = FilenameIndex.getVirtualFilesByName(
-                        "module-info.java", GlobalSearchScope.projectScope(project));
+            var doc = moduleDocument(dir);
+            if (doc == null) return;
+            WriteCommandAction.runWriteCommandAction(project, () -> {
+                String text = doc.getText();
+                var requires = java.util.regex.Pattern.compile("(?:^|[;{])\\s*requires\\s+(?:(?:static|transitive)\\s+)*"
+                        + java.util.regex.Pattern.quote(moduleName) + "\\s*;", java.util.regex.Pattern.MULTILINE);
+                if (requires.matcher(text).find()) return;
+                int start = text.indexOf('{');
+                if (start < 0) return;
+                doc.insertString(start + 1, "\n    requires transitive " + moduleName + ";\n");
+                com.intellij.psi.PsiDocumentManager.getInstance(project).commitDocument(doc);
+            });
+        }
 
-                if (moduleInfoVFiles.isEmpty()) {
+        // Use the nearest module build file, including unsaved editor changes.
+        private void ensureBuildDependency(Project project, String group, String artifact, PsiDirectory dir) {
+            for (var current = dir.getVirtualFile(); current != null; current = current.getParent()) {
+                var pom = current.findChild("pom.xml");
+                if (pom != null) {
+                    if (PsiManager.getInstance(project).findFile(pom) instanceof com.intellij.psi.xml.XmlFile xml) {
+                        WriteCommandAction.runWriteCommandAction(project, () -> addMavenDependency(xml, group, artifact));
+                    }
                     return;
                 }
-
-                VirtualFile dirFile = dir.getVirtualFile();
-                VirtualFile sourceRoot = findSourceRoot(dirFile);
-
-                for (VirtualFile vf : moduleInfoVFiles) {
-                    PsiFile moduleInfoFile = psiManager.findFile(vf);
-                    if (!(moduleInfoFile instanceof PsiJavaFile)) continue;
-
-                    String path = moduleInfoFile.getVirtualFile().getPath();
-                    if (path.contains("/test/") || path.contains("\\test\\")) continue;
-
-                    // Match to same source tree
-                    if (sourceRoot != null) {
-                        VirtualFile moduleInfoRoot = findSourceRoot(moduleInfoFile.getVirtualFile());
-                        if (moduleInfoRoot != null && !sourceRoot.equals(moduleInfoRoot)) {
-                            VirtualFile dirMainDir = sourceRoot.getParent();
-                            VirtualFile moduleMainDir = moduleInfoRoot.getParent();
-                            if (dirMainDir == null || !dirMainDir.equals(moduleMainDir)) {
-                                continue;
-                            }
-                        }
-                    }
-
-                    PsiJavaFile javaFile = (PsiJavaFile) moduleInfoFile;
-                    String fileText = javaFile.getText();
-
-                    // Check if requires already exists
-                    String requiresStatement = "requires " + moduleName;
-                    if (fileText.contains(requiresStatement)) {
-                        return; // Already present
-                    }
-
-                    // Find a good insertion point — after the last "requires" line, or after the module declaration
-                    int lastRequiresIndex = fileText.lastIndexOf("requires ");
-                    int insertIndex;
-                    if (lastRequiresIndex != -1) {
-                        // Find end of that requires statement (next semicolon + newline)
-                        int semiIndex = fileText.indexOf(";", lastRequiresIndex);
-                        if (semiIndex != -1) {
-                            insertIndex = semiIndex + 1;
-                            // Skip past the newline if present
-                            if (insertIndex < fileText.length() && fileText.charAt(insertIndex) == '\n') {
-                                insertIndex++;
-                            } else if (insertIndex + 1 < fileText.length()
-                                    && fileText.charAt(insertIndex) == '\r'
-                                    && fileText.charAt(insertIndex + 1) == '\n') {
-                                insertIndex += 2;
-                            }
-                        } else {
-                            insertIndex = -1;
-                        }
-                    } else {
-                        // No requires found, insert after the opening brace
-                        int braceIndex = fileText.indexOf("{");
-                        insertIndex = braceIndex != -1 ? braceIndex + 1 : -1;
-                    }
-
-                    if (insertIndex == -1) return;
-
-                    String newFileText = fileText.substring(0, insertIndex)
-                            + "\trequires transitive " + moduleName + ";\n"
-                            + fileText.substring(insertIndex);
-
-                    WriteCommandAction.runWriteCommandAction(project, () -> {
-                        javaFile.getViewProvider().getDocument().setText(newFileText);
-                    });
-
-                    return; // Only update the first matching module-info.java
-                }
-            } catch (Exception e) {
-                // Silently fail
-            }
-        }
-
-        /**
-         * Ensures a specific database driver dependency is present in the pom.xml.
-         */
-        private void ensureDriverDependency(Project project, String groupId, String artifactId, PsiDirectory dir) {
-            VirtualFile pomFile = findPomXml(dir);
-            if (pomFile == null) return;
-
-            try {
-                String pomContent = new String(pomFile.contentsToByteArray());
-                if (pomContent.contains("<artifactId>" + artifactId + "</artifactId>")) {
-                    return; // Already present
-                }
-
-                String depXml = "\n        <dependency>\n" + "            <groupId>"
-                        + groupId + "</groupId>\n" + "            <artifactId>"
-                        + artifactId + "</artifactId>\n" + "        </dependency>";
-
-                String insertionMarker = "</dependencies>";
-                int insertionIndex = pomContent.lastIndexOf(insertionMarker);
-                if (insertionIndex == -1) return;
-
-                String newPomContent = pomContent.substring(0, insertionIndex) + depXml + "\n    "
-                        + pomContent.substring(insertionIndex);
-
-                final String finalContent = newPomContent;
+                var gradle = current.findChild("build.gradle.kts");
+                if (gradle == null) gradle = current.findChild("build.gradle");
+                if (gradle == null) continue;
+                var doc = com.intellij.openapi.fileEditor.FileDocumentManager.getInstance().getDocument(gradle);
+                if (doc == null) return;
                 WriteCommandAction.runWriteCommandAction(project, () -> {
-                    try {
-                        pomFile.setBinaryContent(finalContent.getBytes());
-                    } catch (IOException e) {
-                        // Silently fail
-                    }
+                    String coordinate = group + ":" + artifact;
+                    String text = doc.getText();
+                    var existing = java.util.regex.Pattern.compile("(?m)^\\h*(?:implementation|api)\\h*\\(?\\h*[\"']"
+                            + java.util.regex.Pattern.quote(coordinate) + "[:\"']");
+                    if (existing.matcher(text).find()) return;
+                    var block = java.util.regex.Pattern.compile("(?m)^\\h*dependencies\\h*\\{").matcher(text);
+                    String line = "\n    implementation(\"" + coordinate + "\")";
+                    if (block.find()) doc.insertString(block.end(), line);
+                    else doc.insertString(text.length(), "\ndependencies {" + line + "\n}\n");
+                    com.intellij.psi.PsiDocumentManager.getInstance(project).commitDocument(doc);
                 });
-            } catch (IOException e) {
-                // Silently fail
+                return;
             }
         }
 
-        /**
-         * Finds the pom.xml for the module where the file is being created.
-         * Walks up from the source root to find the nearest pom.xml.
-         */
-        private VirtualFile findPomXml(PsiDirectory dir) {
-            VirtualFile current = dir.getVirtualFile();
-
-            // Walk up to find pom.xml
-            while (current != null) {
-                VirtualFile pom = current.findChild("pom.xml");
-                if (pom != null) {
-                    return pom;
-                }
-                current = current.getParent();
+        private void addMavenDependency(com.intellij.psi.xml.XmlFile file, String group, String artifact) {
+            var root = file.getRootTag();
+            if (root == null || !"project".equals(root.getLocalName())) return;
+            var dependencies = root.findFirstSubTag("dependencies");
+            if (dependencies == null) {
+                dependencies = root.addSubTag(root.createChildTag("dependencies", root.getNamespace(), null, false), false);
             }
-            return null;
+            for (var dep : dependencies.findSubTags("dependency")) {
+                if (group.equals(dep.getSubTagText("groupId")) && artifact.equals(dep.getSubTagText("artifactId"))) return;
+            }
+            var entry = dependencies.createChildTag("dependency", dependencies.getNamespace(), null, false);
+            entry.addSubTag(entry.createChildTag("groupId", entry.getNamespace(), group, false), false);
+            entry.addSubTag(entry.createChildTag("artifactId", entry.getNamespace(), artifact, false), false);
+            dependencies.addSubTag(entry, false);
         }
 
         /**
@@ -1697,17 +1524,18 @@ public class GuicedEENewFileActionGroup extends DefaultActionGroup implements Du
          * If the directory is not a package, returns a base package name.
          */
         private String getPackageNameFromDirectory(Project project, PsiDirectory directory) {
-            // Try to get the package name from the directory
-            PsiPackage psiPackage = JavaDirectoryService.getInstance().getPackage(directory);
-            if (psiPackage != null && !psiPackage.getQualifiedName().isEmpty()) {
-                return psiPackage.getQualifiedName();
-            }
-
+            // Before project import IntelliJ may report src.main.kotlin as part of the package.
             VirtualFile sourceRoot = findSourceRoot(directory.getVirtualFile());
             if (sourceRoot != null) {
                 String relative = com.intellij.openapi.vfs.VfsUtilCore.getRelativePath(
                         directory.getVirtualFile(), sourceRoot, '.');
                 if (relative != null && !relative.isEmpty()) return relative;
+            }
+
+            // Try to get the package name from the directory
+            PsiPackage psiPackage = JavaDirectoryService.getInstance().getPackage(directory);
+            if (psiPackage != null && !psiPackage.getQualifiedName().isEmpty()) {
+                return psiPackage.getQualifiedName();
             }
 
             // If no package found, try to find a base package name from the project
